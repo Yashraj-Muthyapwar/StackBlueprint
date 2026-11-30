@@ -35,6 +35,8 @@ import { Route as SqlIndexRouteImport } from './routes/sql/index'
 import { Route as SystemDesignIndexRouteImport } from './routes/system-design/index'
 import { Route as TerraformIndexRouteImport } from './routes/terraform/index'
 import { Route as TracksTrackRouteImport } from './routes/tracks/$track'
+import { Route as TransformersIndexRouteImport } from './routes/transformers/index'
+import { Route as TransformersTopicRouteImport } from './routes/transformers/$topic'
 import { Route as WebScrapingIndexRouteImport } from './routes/web-scraping/index'
 import { Route as AiEngineeringTopicIndexRouteImport } from './routes/ai-engineering/$topic/index'
 import { Route as AiEngineeringTopicLessonRouteImport } from './routes/ai-engineering/$topic/$lesson'
@@ -64,6 +66,8 @@ import { Route as SqlWindowFunctionsTopicRouteImport } from './routes/sql/window
 import { Route as SystemDesignDistributedSystemsTopicRouteImport } from './routes/system-design/distributed-systems/$topic'
 import { Route as SystemDesignFoundationsTopicRouteImport } from './routes/system-design/foundations/$topic'
 import { Route as SystemDesignFundamentalsTopicRouteImport } from './routes/system-design/fundamentals/$topic'
+import { Route as TransformersTopicIndexRouteImport } from './routes/transformers/$topic/index'
+import { Route as TransformersTopicLessonRouteImport } from './routes/transformers/$topic/$lesson'
 import { Route as WebScrapingFoundationsTopicRouteImport } from './routes/web-scraping/foundations/$topic'
 import { Route as DataWarehousesCloudWarehousesTopicIndexRouteImport } from './routes/data-warehouses/cloud-warehouses/$topic/index'
 import { Route as DataWarehousesCloudWarehousesTopicLessonRouteImport } from './routes/data-warehouses/cloud-warehouses/$topic/$lesson'
@@ -228,6 +232,16 @@ const TracksTrackRoute = TracksTrackRouteImport.update({
   path: '/tracks/$track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransformersIndexRoute = TransformersIndexRouteImport.update({
+  id: '/transformers/',
+  path: '/transformers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransformersTopicRoute = TransformersTopicRouteImport.update({
+  id: '/transformers/$topic',
+  path: '/transformers/$topic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WebScrapingIndexRoute = WebScrapingIndexRouteImport.update({
   id: '/web-scraping/',
   path: '/web-scraping/',
@@ -385,6 +399,16 @@ const SystemDesignFundamentalsTopicRoute =
     path: '/system-design/fundamentals/$topic',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TransformersTopicIndexRoute = TransformersTopicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TransformersTopicRoute,
+} as any)
+const TransformersTopicLessonRoute = TransformersTopicLessonRouteImport.update({
+  id: '/$lesson',
+  path: '/$lesson',
+  getParentRoute: () => TransformersTopicRoute,
+} as any)
 const WebScrapingFoundationsTopicRoute =
   WebScrapingFoundationsTopicRouteImport.update({
     id: '/web-scraping/foundations/$topic',
@@ -584,6 +608,7 @@ export interface FileRoutesByFullPath {
   '/patterns/$pattern': typeof PatternsPatternRouteWithChildren
   '/sandbox/python': typeof SandboxPythonRoute
   '/tracks/$track': typeof TracksTrackRoute
+  '/transformers/$topic': typeof TransformersTopicRouteWithChildren
   '/ai-engineering/': typeof AiEngineeringIndexRoute
   '/aws-cloud-practitioner/': typeof AwsCloudPractitionerIndexRoute
   '/data-engineering/': typeof DataEngineeringIndexRoute
@@ -597,6 +622,7 @@ export interface FileRoutesByFullPath {
   '/sql/': typeof SqlIndexRoute
   '/system-design/': typeof SystemDesignIndexRoute
   '/terraform/': typeof TerraformIndexRoute
+  '/transformers/': typeof TransformersIndexRoute
   '/web-scraping/': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
@@ -619,6 +645,7 @@ export interface FileRoutesByFullPath {
   '/system-design/distributed-systems/$topic': typeof SystemDesignDistributedSystemsTopicRouteWithChildren
   '/system-design/foundations/$topic': typeof SystemDesignFoundationsTopicRouteWithChildren
   '/system-design/fundamentals/$topic': typeof SystemDesignFundamentalsTopicRouteWithChildren
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/web-scraping/foundations/$topic': typeof WebScrapingFoundationsTopicRouteWithChildren
   '/ai-engineering/$topic/': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
@@ -627,6 +654,7 @@ export interface FileRoutesByFullPath {
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
   '/python/$topic/': typeof PythonTopicIndexRoute
+  '/transformers/$topic/': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -680,6 +708,7 @@ export interface FileRoutesByTo {
   '/sql': typeof SqlIndexRoute
   '/system-design': typeof SystemDesignIndexRoute
   '/terraform': typeof TerraformIndexRoute
+  '/transformers': typeof TransformersIndexRoute
   '/web-scraping': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
@@ -689,6 +718,7 @@ export interface FileRoutesByTo {
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
   '/patterns/category/$category': typeof PatternsCategoryCategoryRoute
   '/python/$topic/$lesson': typeof PythonTopicLessonRoute
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/ai-engineering/$topic': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic': typeof DataEngineeringTopicIndexRoute
@@ -696,6 +726,7 @@ export interface FileRoutesByTo {
   '/pandas/$topic': typeof PandasTopicIndexRoute
   '/patterns/$pattern': typeof PatternsPatternIndexRoute
   '/python/$topic': typeof PythonTopicIndexRoute
+  '/transformers/$topic': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -742,6 +773,7 @@ export interface FileRoutesById {
   '/patterns/$pattern': typeof PatternsPatternRouteWithChildren
   '/sandbox/python': typeof SandboxPythonRoute
   '/tracks/$track': typeof TracksTrackRoute
+  '/transformers/$topic': typeof TransformersTopicRouteWithChildren
   '/ai-engineering/': typeof AiEngineeringIndexRoute
   '/aws-cloud-practitioner/': typeof AwsCloudPractitionerIndexRoute
   '/data-engineering/': typeof DataEngineeringIndexRoute
@@ -755,6 +787,7 @@ export interface FileRoutesById {
   '/sql/': typeof SqlIndexRoute
   '/system-design/': typeof SystemDesignIndexRoute
   '/terraform/': typeof TerraformIndexRoute
+  '/transformers/': typeof TransformersIndexRoute
   '/web-scraping/': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
@@ -777,6 +810,7 @@ export interface FileRoutesById {
   '/system-design/distributed-systems/$topic': typeof SystemDesignDistributedSystemsTopicRouteWithChildren
   '/system-design/foundations/$topic': typeof SystemDesignFoundationsTopicRouteWithChildren
   '/system-design/fundamentals/$topic': typeof SystemDesignFundamentalsTopicRouteWithChildren
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/web-scraping/foundations/$topic': typeof WebScrapingFoundationsTopicRouteWithChildren
   '/ai-engineering/$topic/': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
@@ -785,6 +819,7 @@ export interface FileRoutesById {
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
   '/python/$topic/': typeof PythonTopicIndexRoute
+  '/transformers/$topic/': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -832,6 +867,7 @@ export interface FileRouteTypes {
     | '/patterns/$pattern'
     | '/sandbox/python'
     | '/tracks/$track'
+    | '/transformers/$topic'
     | '/ai-engineering/'
     | '/aws-cloud-practitioner/'
     | '/data-engineering/'
@@ -845,6 +881,7 @@ export interface FileRouteTypes {
     | '/sql/'
     | '/system-design/'
     | '/terraform/'
+    | '/transformers/'
     | '/web-scraping/'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
@@ -867,6 +904,7 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic'
     | '/system-design/foundations/$topic'
     | '/system-design/fundamentals/$topic'
+    | '/transformers/$topic/$lesson'
     | '/web-scraping/foundations/$topic'
     | '/ai-engineering/$topic/'
     | '/aws-cloud-practitioner/$topic/'
@@ -875,6 +913,7 @@ export interface FileRouteTypes {
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
     | '/python/$topic/'
+    | '/transformers/$topic/'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -928,6 +967,7 @@ export interface FileRouteTypes {
     | '/sql'
     | '/system-design'
     | '/terraform'
+    | '/transformers'
     | '/web-scraping'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
@@ -937,6 +977,7 @@ export interface FileRouteTypes {
     | '/patterns/$pattern/$lesson'
     | '/patterns/category/$category'
     | '/python/$topic/$lesson'
+    | '/transformers/$topic/$lesson'
     | '/ai-engineering/$topic'
     | '/aws-cloud-practitioner/$topic'
     | '/data-engineering/$topic'
@@ -944,6 +985,7 @@ export interface FileRouteTypes {
     | '/pandas/$topic'
     | '/patterns/$pattern'
     | '/python/$topic'
+    | '/transformers/$topic'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -989,6 +1031,7 @@ export interface FileRouteTypes {
     | '/patterns/$pattern'
     | '/sandbox/python'
     | '/tracks/$track'
+    | '/transformers/$topic'
     | '/ai-engineering/'
     | '/aws-cloud-practitioner/'
     | '/data-engineering/'
@@ -1002,6 +1045,7 @@ export interface FileRouteTypes {
     | '/sql/'
     | '/system-design/'
     | '/terraform/'
+    | '/transformers/'
     | '/web-scraping/'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
@@ -1024,6 +1068,7 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic'
     | '/system-design/foundations/$topic'
     | '/system-design/fundamentals/$topic'
+    | '/transformers/$topic/$lesson'
     | '/web-scraping/foundations/$topic'
     | '/ai-engineering/$topic/'
     | '/aws-cloud-practitioner/$topic/'
@@ -1032,6 +1077,7 @@ export interface FileRouteTypes {
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
     | '/python/$topic/'
+    | '/transformers/$topic/'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -1078,6 +1124,7 @@ export interface RootRouteChildren {
   PatternsPatternRoute: typeof PatternsPatternRouteWithChildren
   SandboxPythonRoute: typeof SandboxPythonRoute
   TracksTrackRoute: typeof TracksTrackRoute
+  TransformersTopicRoute: typeof TransformersTopicRouteWithChildren
   AiEngineeringIndexRoute: typeof AiEngineeringIndexRoute
   AwsCloudPractitionerIndexRoute: typeof AwsCloudPractitionerIndexRoute
   DataEngineeringIndexRoute: typeof DataEngineeringIndexRoute
@@ -1091,6 +1138,7 @@ export interface RootRouteChildren {
   SqlIndexRoute: typeof SqlIndexRoute
   SystemDesignIndexRoute: typeof SystemDesignIndexRoute
   TerraformIndexRoute: typeof TerraformIndexRoute
+  TransformersIndexRoute: typeof TransformersIndexRoute
   WebScrapingIndexRoute: typeof WebScrapingIndexRoute
   DataWarehousesCloudWarehousesTopicRoute: typeof DataWarehousesCloudWarehousesTopicRouteWithChildren
   DataWarehousesFoundationsTopicRoute: typeof DataWarehousesFoundationsTopicRouteWithChildren
@@ -1299,6 +1347,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TracksTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/transformers/': {
+      id: '/transformers/'
+      path: '/transformers'
+      fullPath: '/transformers/'
+      preLoaderRoute: typeof TransformersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transformers/$topic': {
+      id: '/transformers/$topic'
+      path: '/transformers/$topic'
+      fullPath: '/transformers/$topic'
+      preLoaderRoute: typeof TransformersTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/web-scraping/': {
       id: '/web-scraping/'
       path: '/web-scraping'
@@ -1501,6 +1563,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/system-design/fundamentals/$topic'
       preLoaderRoute: typeof SystemDesignFundamentalsTopicRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/transformers/$topic/': {
+      id: '/transformers/$topic/'
+      path: '/'
+      fullPath: '/transformers/$topic/'
+      preLoaderRoute: typeof TransformersTopicIndexRouteImport
+      parentRoute: typeof TransformersTopicRoute
+    }
+    '/transformers/$topic/$lesson': {
+      id: '/transformers/$topic/$lesson'
+      path: '/$lesson'
+      fullPath: '/transformers/$topic/$lesson'
+      preLoaderRoute: typeof TransformersTopicLessonRouteImport
+      parentRoute: typeof TransformersTopicRoute
     }
     '/web-scraping/foundations/$topic': {
       id: '/web-scraping/foundations/$topic'
@@ -1792,6 +1868,19 @@ const PatternsPatternRouteWithChildren = PatternsPatternRoute._addFileChildren(
   PatternsPatternRouteChildren,
 )
 
+interface TransformersTopicRouteChildren {
+  TransformersTopicLessonRoute: typeof TransformersTopicLessonRoute
+  TransformersTopicIndexRoute: typeof TransformersTopicIndexRoute
+}
+
+const TransformersTopicRouteChildren: TransformersTopicRouteChildren = {
+  TransformersTopicLessonRoute: TransformersTopicLessonRoute,
+  TransformersTopicIndexRoute: TransformersTopicIndexRoute,
+}
+
+const TransformersTopicRouteWithChildren =
+  TransformersTopicRoute._addFileChildren(TransformersTopicRouteChildren)
+
 interface DataWarehousesCloudWarehousesTopicRouteChildren {
   DataWarehousesCloudWarehousesTopicLessonRoute: typeof DataWarehousesCloudWarehousesTopicLessonRoute
   DataWarehousesCloudWarehousesTopicIndexRoute: typeof DataWarehousesCloudWarehousesTopicIndexRoute
@@ -2029,6 +2118,7 @@ const rootRouteChildren: RootRouteChildren = {
   PatternsPatternRoute: PatternsPatternRouteWithChildren,
   SandboxPythonRoute: SandboxPythonRoute,
   TracksTrackRoute: TracksTrackRoute,
+  TransformersTopicRoute: TransformersTopicRouteWithChildren,
   AiEngineeringIndexRoute: AiEngineeringIndexRoute,
   AwsCloudPractitionerIndexRoute: AwsCloudPractitionerIndexRoute,
   DataEngineeringIndexRoute: DataEngineeringIndexRoute,
@@ -2042,6 +2132,7 @@ const rootRouteChildren: RootRouteChildren = {
   SqlIndexRoute: SqlIndexRoute,
   SystemDesignIndexRoute: SystemDesignIndexRoute,
   TerraformIndexRoute: TerraformIndexRoute,
+  TransformersIndexRoute: TransformersIndexRoute,
   WebScrapingIndexRoute: WebScrapingIndexRoute,
   DataWarehousesCloudWarehousesTopicRoute:
     DataWarehousesCloudWarehousesTopicRouteWithChildren,

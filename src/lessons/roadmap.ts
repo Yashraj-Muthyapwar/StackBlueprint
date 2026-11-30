@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   ArrowLeftRight,
+  BrainCircuit,
   Boxes,
   Braces,
   Calculator,
@@ -519,6 +520,31 @@ const unlockedAIPattern = (
       slug: lSlug,
       path: `/ai-engineering/${slug}/${lSlug}`,
       icon: Bot,
+    };
+  }),
+  locked: false,
+});
+
+const unlockedTransformerPattern = (
+  title: string,
+  slug: string,
+  blurb: string,
+  lessonsList: string[],
+): RoadmapPattern => ({
+  title,
+  slug,
+  path: `/transformers/${slug}`,
+  blurb,
+  lessons: lessonsList.map((lTitle) => {
+    const lSlug = lTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    return {
+      title: lTitle,
+      slug: lSlug,
+      path: `/transformers/${slug}/${lSlug}`,
+      icon: BrainCircuit,
     };
   }),
   locked: false,
@@ -3805,7 +3831,8 @@ export const roadmap: RoadmapCategory[] = [
     iconColor: "text-amber-500",
     locked: false,
     overviewPath: "/aws-cloud-practitioner",
-    blurb: "Prepare for the AWS Cloud Practitioner exam, from cloud concepts to Well-Architected solutions.",
+    blurb:
+      "Prepare for the AWS Cloud Practitioner exam, from cloud concepts to Well-Architected solutions.",
     patterns: [],
     sections: [
       {
@@ -3816,18 +3843,46 @@ export const roadmap: RoadmapCategory[] = [
             "Module 1: Introduction to the Cloud",
             "introduction-to-the-cloud",
             "Cloud computing basics, AWS benefits, global infrastructure, and the shared responsibility model.",
-            ["What is Cloud Computing?", "Traditional IT vs Cloud Computing", "Benefits of Cloud Computing", "IaaS vs PaaS vs SaaS", "Public, Private, and Hybrid Cloud", "Introduction to Amazon Web Services (AWS)", "Module 1 Final Quiz", "Module 1 Cheat Sheet"],
+            [
+              "What is Cloud Computing?",
+              "Traditional IT vs Cloud Computing",
+              "Benefits of Cloud Computing",
+              "IaaS vs PaaS vs SaaS",
+              "Public, Private, and Hybrid Cloud",
+              "Introduction to Amazon Web Services (AWS)",
+              "Module 1 Final Quiz",
+              "Module 1 Cheat Sheet",
+            ],
           ),
           unlockedAwsPattern(
             "Module 2: Global Infrastructure",
             "global-infrastructure",
             "AWS Regions, Availability Zones, Edge Locations, and designing for high availability and fault tolerance.",
-            ["AWS Regions", "Availability Zones", "Edge Locations", "High Availability and Fault Tolerance", "Module 2 Final Quiz", "Module 2 Cheat Sheet"],
+            [
+              "AWS Regions",
+              "Availability Zones",
+              "Edge Locations",
+              "High Availability and Fault Tolerance",
+              "Module 2 Final Quiz",
+              "Module 2 Cheat Sheet",
+            ],
           ),
-          lockedPattern(
-            "Module 3: Exploring Compute Services",
-            "exploring-compute-services",
-            "Choosing between EC2, containers, and serverless compute.",
+          unlockedAwsPattern(
+            "Module 3: AWS Security and IAM",
+            "aws-security-and-iam",
+            "The shared responsibility model, IAM identities and policies, MFA, credentials, encryption, and security services.",
+            [
+              "AWS Shared Responsibility Model",
+              "IAM Users and Groups",
+              "IAM Policies and Least Privilege",
+              "IAM Roles and Temporary Credentials",
+              "Root Account, Password Policies, and MFA",
+              "AWS CLI, SDK, and Credentials",
+              "Encryption and AWS KMS",
+              "Security Monitoring and Auditing",
+              "AWS Security Services",
+              "IAM Best Practices and Permissions Boundaries",
+            ],
           ),
           lockedPattern(
             "Module 4: Going Global",
@@ -4138,6 +4193,192 @@ export const roadmap: RoadmapCategory[] = [
             "capstone-4",
             "Deploy an Enterprise Agent System with Tracing, Custom Evaluators, Guardrails, and a Fine-Tuned LoRA Adapter.",
             ["Project Setup & Architecture", "Implementation & Testing"],
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    title: "Transformers",
+    slug: "transformers",
+    icon: BrainCircuit,
+    iconColor: "text-violet-500",
+    locked: false,
+    overviewPath: "/transformers",
+    blurb:
+      "Understand and build Transformers from first principles, from tokens and attention to training, fine-tuning and production inference.",
+    patterns: [],
+    sections: [
+      {
+        title: "Beginner",
+        blurb: "Core ideas, tokenization and embeddings, plus the math and PyTorch you need.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Foundations and prerequisites",
+            "foundations",
+            "Foundations and prerequisites.",
+            [
+              "What Is a Transformer?",
+              "Sequence data and language modeling",
+              "Limitations of RNNs and LSTMs",
+              "Vectors, matrices and tensor dimensions",
+              "Matrix multiplication, dot product and softmax",
+              "PyTorch fundamentals, autograd and neural networks",
+              "Hands-on project: Build a simple neural network for next-token prediction",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Tokenization and embeddings",
+            "tokenization-embeddings",
+            "Tokenization and embeddings.",
+            [
+              "Tokens, vocabulary and token IDs",
+              "Word, character and subword tokenization",
+              "BPE and WordPiece",
+              "One-hot encoding vs dense embeddings",
+              "Token embeddings in PyTorch",
+              "Positional embeddings and sinusoidal encoding",
+              "Hands-on project: Build a tokenizer and an embedding pipeline using Python and PyTorch",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Intermediate",
+        blurb: "Attention, multi-head attention, Transformer blocks and the full architecture.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Attention mechanism",
+            "attention-mechanism",
+            "Attention mechanism.",
+            [
+              "What is attention?",
+              "Query, Key and Value intuition",
+              "Attention scores and dot products",
+              "Scaled dot-product attention",
+              "Softmax and attention weights",
+              "Implement attention from scratch",
+              "Hands-on project: Build and visualize an attention mechanism",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Self-attention and multi-head attention",
+            "self-multi-head-attention",
+            "Self-attention and multi-head attention.",
+            [
+              "Self-attention",
+              "Cross-attention",
+              "Attention masks and padding masks",
+              "Causal self-attention",
+              "Multi-head attention",
+              "Implement multi-head attention from scratch",
+              "Hands-on project: Build a reusable masked multi-head attention module",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Transformer building blocks",
+            "building-blocks",
+            "Transformer building blocks.",
+            [
+              "Position-wise feed-forward networks",
+              "Activation functions: ReLU, GELU and SwiGLU",
+              "Residual connections",
+              "Layer normalization and RMSNorm",
+              "Pre-normalization vs post-normalization",
+              "Dropout and regularization",
+              "Hands-on project: Build a complete Transformer block using torch.nn.Module",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Complete Transformer architecture",
+            "complete-architecture",
+            "Complete Transformer architecture.",
+            [
+              "Original Transformer architecture",
+              "Transformer encoder",
+              "Transformer decoder",
+              "Encoder-decoder interaction",
+              "Encoder-only, decoder-only and encoder-decoder architectures",
+              "Output projection and token probabilities",
+              "Hands-on project: Implement a small encoder-decoder Transformer",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Advanced",
+        blurb: "Build, train and adapt a GPT-style model, and survey modern architectures.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Build a Transformer from scratch",
+            "build-from-scratch",
+            "Build a Transformer from scratch.",
+            [
+              "Dataset and data loader preparation",
+              "Input embeddings and positional information",
+              "Integrating masked multi-head attention",
+              "Building and stacking decoder blocks",
+              "Language modeling head and forward pass",
+              "Autoregressive text generation",
+              "Hands-on project: Build a miniature GPT-style language model from scratch",
+            ],
+          ),
+          unlockedTransformerPattern("Transformer training", "training", "Transformer training.", [
+            "Language modeling objectives",
+            "Cross-entropy loss and perplexity",
+            "Backpropagation and gradient flow",
+            "AdamW and weight decay",
+            "Learning rate scheduling, warmup and gradient clipping",
+            "Training loops, validation and checkpointing",
+            "Hands-on project: Train the miniature GPT model on a text dataset",
+          ]),
+          unlockedTransformerPattern(
+            "Modern Transformer architectures",
+            "modern-architectures",
+            "Modern Transformer architectures.",
+            [
+              "BERT and bidirectional attention",
+              "GPT and autoregressive architectures",
+              "T5 and text-to-text architecture",
+              "RoPE and relative positional information",
+              "Multi-query and grouped-query attention",
+              "Mixture of Experts architecture",
+              "Hands-on project: Compare BERT-style and GPT-style models through practical experiments",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Fine-tuning and adaptation",
+            "fine-tuning-adaptation",
+            "Fine-tuning and adaptation.",
+            [
+              "Pretraining vs fine-tuning",
+              "Transfer learning with pretrained Transformers",
+              "Supervised fine-tuning",
+              "Parameter-efficient fine-tuning and LoRA",
+              "Quantization and QLoRA",
+              "Preference optimization fundamentals: RLHF and DPO",
+              "Hands-on project: Fine-tune a small pretrained Transformer using LoRA",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Expert",
+        blurb: "Optimize Transformers for speed, memory and production.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Optimization and production engineering",
+            "optimization-production",
+            "Optimization and production engineering.",
+            [
+              "Time and space complexity of attention",
+              "FlashAttention fundamentals",
+              "KV caching and inference optimization",
+              "Mixed precision and gradient accumulation",
+              "Distributed training and memory optimization",
+              "Model deployment, batching and monitoring",
+              "Hands-on project: Benchmark and optimize Transformer inference latency and memory",
+            ],
           ),
         ],
       },
