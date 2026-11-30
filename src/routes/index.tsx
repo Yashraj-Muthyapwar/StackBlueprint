@@ -31,42 +31,25 @@ function Landing() {
   const categorizedRoadmap = [
     {
       title: "Software Engineering",
-      tracks: [
-        "patterns-dsa",
-        "python",
-        "system-design",
-        "web-scraping",
-      ]
+      tracks: ["patterns-dsa", "python", "system-design", "web-scraping"]
         .map((slug) => roadmap.find((c) => c.slug === slug))
         .filter(Boolean) as typeof roadmap,
     },
     {
       title: "Data & Databases",
-      tracks: [
-        "sql-mastery",
-        "mongodb",
-        "data-engineering",
-        "data-warehouses",
-      ]
+      tracks: ["sql-mastery", "mongodb", "data-engineering", "data-warehouses"]
         .map((slug) => roadmap.find((c) => c.slug === slug))
         .filter(Boolean) as typeof roadmap,
     },
     {
       title: "AI & Data Science",
-      tracks: [
-        "ai-engineering",
-        "pandas",
-      ]
+      tracks: ["ai-engineering", "transformers", "pandas"]
         .map((slug) => roadmap.find((c) => c.slug === slug))
         .filter(Boolean) as typeof roadmap,
     },
     {
       title: "DevOps & Cloud",
-      tracks: [
-        "docker",
-        "terraform",
-        "git-github",
-      ]
+      tracks: ["docker", "terraform", "aws-cloud-practitioner", "git-github"]
         .map((slug) => roadmap.find((c) => c.slug === slug))
         .filter(Boolean) as typeof roadmap,
     },
@@ -82,7 +65,7 @@ function Landing() {
       {/* Hero Section */}
       <section className="relative flex min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center border-b border-hairline px-4 pt-8 pb-16 text-center sm:px-6 sm:pt-10 sm:pb-20 lg:px-8 lg:pt-12 lg:pb-24">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-mint/15 via-background/0 to-background/0" />
-        
+
         <div className="relative z-10 mx-auto flex max-w-5xl w-full flex-col items-center">
           <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-mint/20 bg-mint/5 px-3 py-1 shadow-[0_0_15px_-3px_rgba(94,234,212,0.2)] backdrop-blur-md sm:mb-3.5 sm:px-3.5">
             <span className="relative flex size-2 shrink-0">
@@ -100,7 +83,11 @@ function Landing() {
             </span>
           </h1>
           <p className="mt-2.5 max-w-xl text-balance text-xs sm:text-sm text-muted-foreground sm:mt-3">
-            Interactive, animated deep dives into the concepts top engineers actually get tested on: <strong className="font-semibold text-foreground">DSA patterns</strong>, <strong className="font-semibold text-foreground">SQL mastery</strong>, <strong className="font-semibold text-foreground">system design</strong>, and <strong className="font-semibold text-foreground">data architecture</strong>.
+            Interactive, animated deep dives into the concepts top engineers actually get tested on:{" "}
+            <strong className="font-semibold text-foreground">DSA patterns</strong>,{" "}
+            <strong className="font-semibold text-foreground">SQL mastery</strong>,{" "}
+            <strong className="font-semibold text-foreground">system design</strong>, and{" "}
+            <strong className="font-semibold text-foreground">data architecture</strong>.
           </p>
           <div className="mt-3.5 flex w-full max-w-xs flex-col items-stretch gap-2 sm:mt-4 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-3">
             <Link
@@ -158,8 +145,12 @@ function Landing() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-mint/5 via-background/0 to-background/0" />
         <div className="mx-auto max-w-5xl">
           <div className="mb-10 sm:mb-12 text-center">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">Built for visual learners</h2>
-            <p className="mt-3 sm:mt-4 text-base sm:text-lg text-muted-foreground">Interactive elements that make complex concepts click.</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+              Built for visual learners
+            </h2>
+            <p className="mt-3 sm:mt-4 text-base sm:text-lg text-muted-foreground">
+              Interactive elements that make complex concepts click.
+            </p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
             {[
@@ -179,7 +170,10 @@ function Landing() {
                 d: "Step, autoplay, scrub, and feed in your own inputs to see the algorithm react.",
               },
             ].map((s) => (
-              <div key={s.k} className="group relative overflow-hidden rounded-2xl border border-hairline/60 bg-surface/20 p-8 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-mint/30 hover:bg-surface/40 hover:shadow-[0_8px_30px_-5px_rgba(94,234,212,0.15)]">
+              <div
+                key={s.k}
+                className="group relative overflow-hidden rounded-2xl border border-hairline/60 bg-surface/20 p-8 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-mint/30 hover:bg-surface/40 hover:shadow-[0_8px_30px_-5px_rgba(94,234,212,0.15)]"
+              >
                 <div className="absolute -right-10 -top-10 -z-10 size-32 rounded-full bg-mint/5 blur-[40px] transition-all duration-500 group-hover:bg-mint/20" />
                 <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-mint/10 text-mint ring-1 ring-mint/20 transition-transform duration-500 group-hover:scale-110">
                   <span className="font-mono text-base font-bold">{s.k}</span>
