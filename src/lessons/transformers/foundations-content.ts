@@ -1,10 +1,10 @@
 import type { TransformerLesson } from "./types";
 
-const SLUG = "what-is-a-transformer";
+const SLUG = "introduction-to-llms-and-transformers";
 
 export const whatIsATransformer: TransformerLesson = {
-  slug: "what-is-a-transformer",
-  title: "What Is a Transformer?",
+  slug: "introduction-to-llms-and-transformers",
+  title: "Introduction to LLMs and Transformers",
   subtitle: "Attention, context and the architecture behind modern language models",
   sections: [
     {
