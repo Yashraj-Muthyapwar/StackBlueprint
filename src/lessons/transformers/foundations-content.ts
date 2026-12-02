@@ -1,4 +1,39 @@
-import type { TransformerLesson } from "./types";
+import type { Section } from "@/lessons/types";
+
+export type TransformerVisualId =
+  | "rnn-vs-transformer"
+  | "word-in-context"
+  | "transformer-pipeline"
+  | "weighted-sum"
+  | "tensor-shape"
+  | "quadratic-growth";
+
+/** Generic sections reuse the shared lesson renderer; `visual` adds the track's own animations. */
+export type TransformerSection =
+  | Extract<
+      Section,
+      {
+        kind:
+          | "prose"
+          | "code"
+          | "interactive-code"
+          | "table"
+          | "callout"
+          | "list"
+          | "image"
+          | "image-carousel"
+          | "takeaways"
+          | "quiz";
+      }
+    >
+  | { kind: "visual"; id: TransformerVisualId; caption?: string };
+
+export type TransformerLesson = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  sections: TransformerSection[];
+};
 
 const SLUG = "introduction-to-llms-and-transformers";
 
@@ -276,4 +311,12 @@ print(output.shape)`,
       ],
     },
   ],
+};
+
+/**
+ * Lesson content for the Transformers track, keyed by module slug.
+ * A lesson with no entry here renders the global "Lesson Content Coming Soon" state.
+ */
+export const TRANSFORMER_TOPICS: Record<string, { lessons: TransformerLesson[] }> = {
+  foundations: { lessons: [whatIsATransformer] },
 };
