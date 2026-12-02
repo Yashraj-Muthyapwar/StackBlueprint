@@ -1,12 +1,13 @@
 import type { Section } from "@/lessons/types";
 
 export type TransformerVisualId =
+  | "ai-nesting"
+  | "prompting-modes"
   | "rnn-vs-transformer"
-  | "word-in-context"
+  | "attention-he"
   | "transformer-pipeline"
-  | "weighted-sum"
-  | "tensor-shape"
-  | "quadratic-growth";
+  | "transformer-types"
+  | "next-token";
 
 /** Generic sections reuse the shared lesson renderer; `visual` adds the track's own animations. */
 export type TransformerSection =
@@ -40,225 +41,233 @@ const SLUG = "introduction-to-llms-and-transformers";
 export const whatIsATransformer: TransformerLesson = {
   slug: "introduction-to-llms-and-transformers",
   title: "Introduction to LLMs and Transformers",
-  subtitle: "Attention, context and the architecture behind modern language models",
+  subtitle: "Understand LLMs, Transformers, the problem they solve, and their basic internal operation.",
   sections: [
     {
       kind: "prose",
+      heading: "1. WHAT: What is a Large Language Model (LLM)?",
       body: [
-        "A **Transformer** is a neural network architecture that uses **attention** to learn relationships between tokens and produce context-dependent representations.",
-        "It was introduced in 2017 in the paper Attention Is All You Need.",
-        "GPT, BERT, and T5 are examples of Transformer-based model families.",
+        "A **Large Language Model** is a neural network trained on large amounts of text data to learn language patterns and perform language-related tasks.",
+        "Examples include GPT, Llama and Qwen.",
+        "The word **large** refers primarily to the number of parameters in the model.",
+        "A **parameter** is a numerical value that the model adjusts during training to improve its predictions.",
       ],
     },
     {
+      kind: "visual",
+      id: "ai-nesting",
+      caption: "Where Transformers and LLMs sit inside AI",
+    },
+    {
       kind: "prose",
-      heading: "1. WHY: Where RNNs and LSTMs fall short",
+      heading: "What is a Transformer?",
       body: [
-        "Before Transformers, RNNs and LSTMs were commonly used to process sequence data.",
-        "They have two major limitations:",
+        "A **Transformer** is a neural network architecture that uses attention mechanisms to learn relationships between elements in a sequence.",
+        "Researchers introduced the Transformer architecture in the 2017 paper Attention Is All You Need. Its original purpose was machine translation.",
+        "Many modern LLMs use this architecture.",
+      ],
+    },
+    {
+      kind: "callout",
+      tone: "info",
+      title: "Important",
+      body: "A Transformer is an architecture. An LLM is a language model. Not all Transformers are LLMs, and not all LLMs use Transformers.",
+    },
+    {
+      kind: "prose",
+      body: [
+        "A GPT-style LLM can complete text, follow an instruction, or follow examples placed in its input.",
+      ],
+    },
+    {
+      kind: "visual",
+      id: "prompting-modes",
+      caption: "Text completion, zero-shot and few-shot prompts",
+    },
+    {
+      kind: "prose",
+      heading: "2. WHY: Why do Transformers exist?",
+      body: [
+        "Before Transformers, developers commonly used Recurrent Neural Networks (RNNs) and Long Short-Term Memory networks (LSTMs) to process sequence data.",
+        "These architectures have three important limitations:",
       ],
     },
     {
       kind: "list",
       items: [
-        "Sequential processing limits training parallelism.",
-        "Relationships between distant tokens can be difficult to learn.",
+        "Sequential processing restricts training parallelism.",
+        "Long-distance relationships can be difficult to learn.",
+        "Information must pass through multiple recurrent steps.",
       ],
     },
     {
       kind: "prose",
       body: [
-        "Transformers address these problems using **attention** and parallel processing of token positions during training.",
+        "Transformers address these limitations with a mechanism called **attention**.",
+        "Attention enables a token to interact directly with other permitted tokens in the sequence.",
+        "This design enables Transformers to process many token positions in parallel during training.",
       ],
     },
     {
       kind: "visual",
       id: "rnn-vs-transformer",
-      caption: "An RNN waits for each token, a Transformer sees every position at once",
+      caption: "Sequential flow in an RNN versus direct flow in a Transformer",
     },
     {
       kind: "prose",
-      heading: "2. INTUITION: The same word in two contexts",
-      body: ["Consider two sentences:"],
-    },
-    {
-      kind: "list",
-      items: ["Tony deposited money in the bank.", "Tony sat near the river bank."],
-    },
-    {
-      kind: "prose",
+      heading: "3. INTUITION: Understand attention",
       body: [
-        "The same word has different meanings depending on its context.",
-        "**Attention** helps a Transformer obtain relevant information from other tokens to build a contextual representation.",
+        "Consider this sentence:",
+        "**Thor dropped his hammer because he was tired.**",
+        "To interpret the word **he**, the model must identify the relevant context.",
+        "An attention mechanism can assign more importance to \"Thor\" than to \"hammer\" when processing \"he.\"",
+        "The model learns these contextual relationships during training.",
       ],
     },
     {
       kind: "visual",
-      id: "word-in-context",
-      caption: "One token, two contexts, two representations",
+      id: "attention-he",
+      caption: "Attention from the word he to every token",
+    },
+    {
+      kind: "callout",
+      tone: "info",
+      title: "Mental model",
+      body: "Attention helps a model determine which information is relevant to the token it processes.",
     },
     {
       kind: "prose",
-      heading: "3. HOW: The basic steps",
-      body: ["A Transformer processes input through these basic steps."],
+      heading: "4. HOW: How does a Transformer-based LLM work?",
+      body: ["A GPT-style language model processes text through the following stages."],
+    },
+    {
+      kind: "table",
+      caption: "The stages of a GPT-style model",
+      headers: ["Component", "Function"],
+      rows: [
+        ["Tokenizer", "Divides text into tokens and assigns numerical IDs."],
+        ["Embedding layer", "Converts token IDs into numerical vectors."],
+        ["Positional information", "Provides information about token order."],
+        ["Attention", "Learns contextual relationships between tokens."],
+        ["Feed-forward network", "Transforms token representations."],
+        ["Output layer", "Calculates scores for possible next tokens."],
+        ["Softmax", "Converts scores into probabilities."],
+      ],
     },
     {
       kind: "visual",
       id: "transformer-pipeline",
-      caption: "Following 'The dog is hungry' through a simplified Transformer",
-    },
-    {
-      kind: "callout",
-      tone: "info",
-      title: "A simplified view",
-      body: "This is a simplified architecture. We will study each component separately.",
-    },
-    {
-      kind: "prose",
-      heading: "4. EXAMPLE: From a weighted sum to a Transformer layer",
-      body: ["### A. Pure Python"],
+      caption: "Following \"I love learning\" through the stages",
     },
     {
       kind: "prose",
       body: [
-        "**Attention** combines information using calculated weights. For now, we assign these weights manually.",
+        "After the model selects a token, it adds that token to the input sequence. It then repeats the process.",
+        "This is called **autoregressive generation**.",
       ],
+    },
+    {
+      kind: "prose",
+      heading: "Types of Transformers",
+      body: [],
+    },
+    {
+      kind: "visual",
+      id: "transformer-types",
+      caption: "Encoder-only, decoder-only and encoder-decoder Transformers",
+    },
+    {
+      kind: "prose",
+      body: ["Our primary project will use a **decoder-only Transformer**, similar to GPT."],
+    },
+    {
+      kind: "prose",
+      heading: "5. EXAMPLE: Next-token prediction",
+      body: [
+        "Suppose an LLM receives the following input:",
+        "**I love learning**",
+        "The model calculates probabilities for possible next tokens.",
+      ],
+    },
+    {
+      kind: "table",
+      caption: "Hypothetical probability distribution",
+      headers: ["Token", "Probability"],
+      rows: [
+        ["AI", "45%"],
+        ["Python", "30%"],
+        ["Math", "15%"],
+        ["Science", "8%"],
+        ["Cooking", "2%"],
+      ],
+    },
+    {
+      kind: "prose",
+      body: ["### Python implementation"],
     },
     {
       kind: "interactive-code",
-      caption: "Weighted aggregation in pure Python",
-      code: `values = [2.0, 10.0, 4.0]
-weights = [0.1, 0.7, 0.2]
+      caption: "Greedy decoding over a hypothetical distribution",
+      code: `probabilities = {
+    "AI": 0.45,
+    "Python": 0.30,
+    "Math": 0.15,
+    "Science": 0.08,
+    "Cooking": 0.02,
+}
 
-context = sum(
-    v * w for v, w in zip(values, weights)
-)
+next_token = max(probabilities, key=probabilities.get)
 
-print(context)`,
+print(next_token)`,
     },
-    { kind: "code", language: "text", caption: "Output", code: "8.0" },
+    { kind: "code", language: "text", caption: "Output", code: "AI" },
     {
       kind: "prose",
-      body: ["The value with a higher weight has a greater influence on the result."],
-    },
-    {
-      kind: "visual",
-      id: "weighted-sum",
-      caption: "Weighted aggregation, one step at a time",
-    },
-    {
-      kind: "prose",
-      body: ["### B. PyTorch", "Perform the same operation using tensors."],
-    },
-    {
-      kind: "code",
-      language: "python",
-      caption: "The same weighted sum with PyTorch tensors",
-      code: `import torch
-
-values = torch.tensor([2.0, 10.0, 4.0])
-weights = torch.tensor([0.1, 0.7, 0.2])
-
-context = torch.sum(values * weights)
-
-print(context.item())`,
-    },
-    { kind: "code", language: "text", caption: "Output", code: "8.0" },
-    {
-      kind: "callout",
-      tone: "warn",
-      title: "Not the full mechanism",
-      body: "These examples demonstrate weighted aggregation, not the complete attention mechanism.",
-    },
-    {
-      kind: "prose",
-      body: ["### C. Your first Transformer layer"],
-    },
-    {
-      kind: "code",
-      language: "python",
-      caption: "An untrained Transformer encoder layer",
-      code: `import torch
-import torch.nn as nn
-
-# One sequence, four tokens, eight features
-x = torch.randn(1, 4, 8)
-
-transformer = nn.TransformerEncoderLayer(
-    d_model=8,
-    nhead=2,
-    batch_first=True
-)
-
-output = transformer(x)
-
-print(output.shape)`,
-    },
-    { kind: "code", language: "text", caption: "Output", code: "torch.Size([1, 4, 8])" },
-    {
-      kind: "table",
-      caption: "Reading the shape",
-      headers: ["Dimension", "Meaning"],
-      rows: [
-        ["1", "Batch size"],
-        ["4", "Number of tokens"],
-        ["8", "Representation dimension"],
+      body: [
+        "The program selects the token with the highest probability. This method is called **greedy decoding**.",
+        "The updated sequence becomes:",
+        "**I love learning AI**",
+        "The model can then predict the next token.",
       ],
     },
     {
-      kind: "prose",
-      body: ["The Transformer changes the numerical representations without changing their shape."],
-    },
-    {
       kind: "visual",
-      id: "tensor-shape",
-      caption: "Same shape in, same shape out",
+      id: "next-token",
+      caption: "Choosing a token and extending the sequence",
     },
     {
       kind: "callout",
-      tone: "info",
-      title: "Untrained on purpose",
-      body: "This is an untrained encoder layer with random input. You do not need to understand its internal parameters yet.",
+      tone: "warn",
+      title: "Token selection only",
+      body: "This example demonstrates token selection only. A real Transformer calculates these probabilities through trained neural network layers.",
     },
     {
       kind: "prose",
-      heading: "5. TRADE-OFFS: RNN/LSTM vs Transformer",
+      heading: "6. TRADE-OFFS",
       body: [],
     },
     {
       kind: "table",
-      caption: "RNN/LSTM vs Transformer",
-      headers: ["Feature", "RNN/LSTM", "Transformer"],
+      caption: "Advantages and limitations",
+      headers: ["Advantages", "Limitations"],
       rows: [
-        ["Processing", "Sequential", "Parallelizable"],
-        ["Long-distance relationships", "More difficult", "Direct attention"],
-        ["Training parallelism", "Limited", "High"],
-        ["Long-sequence computation", "Lower attention-related cost", "Potentially expensive"],
+        ["Captures long-distance relationships", "Standard full attention is computationally expensive."],
+        ["Supports parallel processing during training", "Can require significant memory."],
+        ["Scales to large models", "Large-scale training requires extensive resources."],
+        ["Learns contextual representations", "Can generate incorrect information."],
+        ["Supports multiple language tasks", "Autoregressive generation is sequential."],
       ],
-    },
-    {
-      kind: "prose",
-      body: ["Standard full self-attention calculates n² attention scores for n tokens."],
-    },
-    {
-      kind: "visual",
-      id: "quadratic-growth",
-      caption: "Attention scores per head, per layer: O(n²) growth",
-    },
-    {
-      kind: "prose",
-      body: ["This makes standard attention expensive for long sequences."],
     },
     {
       kind: "takeaways",
       items: [
-        "A **Transformer** uses **attention** to learn relationships between tokens and produce context-dependent representations.",
-        "It was introduced in 2017, and GPT, BERT, and T5 are Transformer-based model families.",
-        "RNNs and LSTMs process tokens one after another, which limits training parallelism and makes distant relationships harder to learn.",
-        "Attention gives a token direct access to relevant information from other tokens, so the same word can get different representations in different contexts.",
-        "Attention combines information with weights. The weights decide which values influence the result most.",
-        "A Transformer layer changes the numerical representations without changing their shape.",
-        "Full self-attention computes n² scores for n tokens, so it becomes expensive for long sequences.",
+        "**LLM**: A large neural language model.",
+        "**Transformer**: A neural network architecture.",
+        "**Parameter**: A numerical value adjusted during training.",
+        "**Token**: A unit of text processed by the model.",
+        "**Attention**: A mechanism that combines relevant contextual information.",
+        "**Autoregressive generation**: Generates new tokens based on preceding tokens.",
+        "**Core mental model**: A GPT-style LLM uses the Transformer architecture to process contextual information and predict the next token in a sequence.",
       ],
     },
     {
@@ -266,47 +275,52 @@ print(output.shape)`,
       questions: [
         {
           id: `${SLUG}-q1`,
-          question: "What does attention let a Transformer do?",
+          question: "Which statement is correct?",
           options: [
-            "Read the text strictly from left to right, one token per step",
-            "Obtain relevant information from other tokens to build a contextual representation",
-            "Replace tokens with their one-hot encodings",
-            "Remove the need for token IDs",
+            "A Transformer is a language model and an LLM is an architecture",
+            "A Transformer is an architecture and an LLM is a language model",
+            "Every LLM uses a Transformer, and every Transformer is an LLM",
+            "Transformers can only be used for translation",
           ],
           correctIndex: 1,
           explanation:
-            "Attention exchanges relevant information between tokens, which is how the same word can get different representations in different contexts.",
+            "A Transformer is an architecture. An LLM is a language model. Not all Transformers are LLMs, and not all LLMs use Transformers.",
         },
         {
           id: `${SLUG}-q2`,
           question: "Why can a Transformer be trained with more parallelism than an RNN?",
           options: [
             "It has fewer parameters than an RNN",
-            "It ignores word order completely",
-            "It can process all token positions in the same pass during training",
-            "It only looks at the first and last token",
+            "Attention lets many token positions be processed in parallel during training",
+            "It ignores the order of tokens completely",
+            "It only reads the first and last token",
           ],
-          correctIndex: 2,
+          correctIndex: 1,
           explanation:
-            "An RNN needs the hidden state from the previous step, so positions are processed one after another. A Transformer handles all positions together during training.",
+            "An RNN needs the hidden state from the previous step, so positions run one after another. Attention lets a token interact directly with other permitted tokens, so many positions are processed together during training.",
         },
         {
           id: `${SLUG}-q3`,
           question:
-            "An input of shape (1, 4, 8) goes through nn.TransformerEncoderLayer(d_model=8, nhead=2, batch_first=True). What shape does the output have?",
-          options: ["(1, 4, 8)", "(1, 8, 4)", "(4, 8)", "(1, 4, 2)"],
-          correctIndex: 0,
+            "In \"Thor dropped his hammer because he was tired\", what should attention do when processing \"he\"?",
+          options: [
+            "Give equal importance to every token",
+            "Ignore every other token",
+            "Give more importance to the relevant context, such as \"Thor\"",
+            "Replace \"he\" with \"hammer\"",
+          ],
+          correctIndex: 2,
           explanation:
-            "The layer changes the numerical representations but keeps the shape: 1 sequence, 4 tokens, 8 features.",
+            "Attention helps the model decide which information is relevant to the token it processes. The model learns these relationships during training.",
         },
         {
           id: `${SLUG}-q4`,
           question:
-            "Full self-attention over 40 tokens computes 1,600 scores per head, per layer. How many does it compute over 80 tokens?",
-          options: ["3,200", "6,400", "12,800", "1,600"],
-          correctIndex: 1,
+            "A model's probabilities for the next token are AI 45%, Python 30%, Math 15%, Science 8%, Cooking 2%. Greedy decoding selects which token?",
+          options: ["Cooking", "Python", "AI", "Math"],
+          correctIndex: 2,
           explanation:
-            "The count is n², so doubling the tokens multiplies the scores by four: 80 x 80 = 6,400.",
+            "Greedy decoding selects the token with the highest probability, which is AI. The token is then added to the sequence and the process repeats.",
         },
       ],
     },
