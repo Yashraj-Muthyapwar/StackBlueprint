@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useProgress } from "@/hooks/use-progress";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
-import { TRANSFORMER_TOPICS } from "@/lessons/transformers/content";
+import { TRANSFORMER_TOPICS } from "@/lessons/transformers/foundations-content";
 import { SectionRenderer } from "@/components/transformers/SectionRenderer";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
