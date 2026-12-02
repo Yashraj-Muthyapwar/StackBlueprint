@@ -1,20 +1,22 @@
 import { SectionRenderer as BaseSectionRenderer } from "@/components/python/SectionRenderer";
 import type { TransformerSection } from "@/lessons/transformers/foundations-content";
 import { CodeBlock } from "./CodeBlock";
-import { PipelineVisual } from "./what-is-a-transformer/PipelineVisual";
-import { QuadraticGrowthVisual } from "./what-is-a-transformer/QuadraticGrowthVisual";
-import { RnnVsTransformerVisual } from "./what-is-a-transformer/RnnVsTransformerVisual";
-import { TensorShapeVisual } from "./what-is-a-transformer/TensorShapeVisual";
-import { WeightedSumVisual } from "./what-is-a-transformer/WeightedSumVisual";
-import { WordInContextVisual } from "./what-is-a-transformer/WordInContextVisual";
+import { AiNestingVisual } from "./intro-llms-transformers/AiNestingVisual";
+import { AttentionHeVisual } from "./intro-llms-transformers/AttentionHeVisual";
+import { NextTokenVisual } from "./intro-llms-transformers/NextTokenVisual";
+import { PipelineVisual } from "./intro-llms-transformers/PipelineVisual";
+import { PromptingModesVisual } from "./intro-llms-transformers/PromptingModesVisual";
+import { RnnVsTransformerVisual } from "./intro-llms-transformers/RnnVsTransformerVisual";
+import { TransformerTypesVisual } from "./intro-llms-transformers/TransformerTypesVisual";
 
 const VISUALS = {
+  "ai-nesting": AiNestingVisual,
+  "prompting-modes": PromptingModesVisual,
   "rnn-vs-transformer": RnnVsTransformerVisual,
-  "word-in-context": WordInContextVisual,
+  "attention-he": AttentionHeVisual,
   "transformer-pipeline": PipelineVisual,
-  "weighted-sum": WeightedSumVisual,
-  "tensor-shape": TensorShapeVisual,
-  "quadratic-growth": QuadraticGrowthVisual,
+  "transformer-types": TransformerTypesVisual,
+  "next-token": NextTokenVisual,
 } as const;
 
 export function SectionRenderer({
