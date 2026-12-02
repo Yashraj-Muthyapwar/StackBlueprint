@@ -1,5 +1,5 @@
 import { SectionRenderer as BaseSectionRenderer } from "@/components/python/SectionRenderer";
-import type { TransformerSection } from "@/lessons/transformers/types";
+import type { TransformerSection } from "@/lessons/transformers/foundations-content";
 import { CodeBlock } from "./CodeBlock";
 import { PipelineVisual } from "./what-is-a-transformer/PipelineVisual";
 import { QuadraticGrowthVisual } from "./what-is-a-transformer/QuadraticGrowthVisual";
