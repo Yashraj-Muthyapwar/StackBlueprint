@@ -2,18 +2,9 @@
 // Every part is auto-graded. Section A: mini-quiz. Section B: predictions plus a multiple
 // choice explanation for each. Section C: SQL challenge. Section D: interview multiple choice.
 
-export type ChoiceQuestion = {
-  id: string;
-  /** Points for a correct answer. Defaults to POINTS.choice. */
-  points?: number;
-  prompt: string;
-  /** SQL shown between the prompt and the options. */
-  code?: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-};
+import type { ChoiceQuestion } from "@/lessons/choice-question";
 
+export type { ChoiceQuestion };
 export const POINTS = {
   choice: 4,
   predictionValue: 1,
@@ -45,7 +36,8 @@ export const SECTION_A: ChoiceQuestion[] = [
       "SELECT employee_id, salary, SUM(salary) FROM employees",
     ],
     correctIndex: 1,
-    explanation: "The partition separates departments, and the window calculation keeps each employee row.",
+    explanation:
+      "The partition separates departments, and the window calculation keeps each employee row.",
   },
   {
     id: "a2",
@@ -53,7 +45,8 @@ export const SECTION_A: ChoiceQuestion[] = [
       "PostgreSQL has one account's rows: (txn_id=1, day=1, amount=10), (txn_id=2, day=2, amount=20), (txn_id=3, day=2, amount=30). What is the result of SUM(amount) OVER (ORDER BY day) on the row with txn_id=2?",
     options: ["60", "10", "50", "30"],
     correctIndex: 0,
-    explanation: "The default RANGE frame includes all earlier ordering values and all peers on day 2: 10 + 20 + 30 = 60.",
+    explanation:
+      "The default RANGE frame includes all earlier ordering values and all peers on day 2: 10 + 20 + 30 = 60.",
   },
   {
     id: "a3",
@@ -66,7 +59,8 @@ export const SECTION_A: ChoiceQuestion[] = [
       "Put the window AVG directly into GROUP BY at the same query level",
     ],
     correctIndex: 1,
-    explanation: "The inner query calculates window values. The outer query can filter the resulting column.",
+    explanation:
+      "The inner query calculates window values. The outer query can filter the resulting column.",
   },
   {
     id: "a4",
@@ -74,7 +68,8 @@ export const SECTION_A: ChoiceQuestion[] = [
       "For PostgreSQL SUM(amount) OVER (), with no PARTITION BY, ORDER BY, or frame clause, the aggregate uses the entire available partition for every result row.",
     options: ["True", "False"],
     correctIndex: 0,
-    explanation: "The aggregate uses the entire available partition, so every row receives that partition's total.",
+    explanation:
+      "The aggregate uses the entire available partition, so every row receives that partition's total.",
   },
   {
     id: "a5",
@@ -180,7 +175,8 @@ export const C_RULES: CheckRule[] = [
     id: "avg",
     text: "AVG(amount) OVER (PARTITION BY account_id) gives the account average",
     points: 4,
-    pattern: "\\bavg\\s*\\(\\s*amount\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by\\s+account_id\\s*\\)",
+    pattern:
+      "\\bavg\\s*\\(\\s*amount\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by\\s+account_id\\s*\\)",
   },
   {
     id: "sum-partition",

@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   ArrowLeftRight,
+  BrainCircuit,
   Boxes,
   Braces,
   Calculator,
@@ -524,6 +525,35 @@ const unlockedAIPattern = (
   locked: false,
 });
 
+const unlockedTransformerPattern = (
+  title: string,
+  slug: string,
+  blurb: string,
+  lessonsList: string[],
+): RoadmapPattern => ({
+  title,
+  slug,
+  path: `/transformers/${slug}`,
+  blurb,
+  lessons: lessonsList.map((lTitle) => {
+    const lSlug = lTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    return {
+      title: lTitle,
+      slug: lSlug,
+      path: `/transformers/${slug}/${lSlug}`,
+      icon: /final quiz$/i.test(lTitle)
+        ? HelpCircle
+        : /cheatsheet$/i.test(lTitle)
+          ? FileText
+          : BrainCircuit,
+    };
+  }),
+  locked: false,
+});
+
 const unlockedMongoPattern = (
   title: string,
   slug: string,
@@ -544,6 +574,31 @@ const unlockedMongoPattern = (
       slug: lSlug,
       path: `/mongodb/${slug}/${lSlug}`,
       icon: Database,
+    };
+  }),
+  locked: false,
+});
+
+const unlockedAwsPattern = (
+  title: string,
+  slug: string,
+  blurb: string,
+  lessonsList: string[],
+): RoadmapPattern => ({
+  title,
+  slug,
+  path: `/aws-cloud-practitioner/${slug}`,
+  blurb,
+  lessons: lessonsList.map((lTitle) => {
+    const lSlug = lTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    return {
+      title: lTitle,
+      slug: lSlug,
+      path: `/aws-cloud-practitioner/${slug}/${lSlug}`,
+      icon: Cloud,
     };
   }),
   locked: false,
@@ -1265,6 +1320,63 @@ export const roadmap: RoadmapCategory[] = [
                 title: "Ranking & Distribution: Cheatsheet",
                 slug: "ranking-distribution-cheatsheet",
                 path: "/sql/window-functions/ranking-distribution/ranking-distribution-cheatsheet",
+                icon: FileText,
+              },
+            ],
+          },
+          {
+            title: "Aggregate Window Functions",
+            slug: "aggregate-window-functions",
+            path: "/sql/window-functions/aggregate-window-functions",
+            blurb:
+              "Use SUM, AVG, COUNT, MIN and MAX over windows for running totals, rolling metrics, percentages of total and conditional aggregates.",
+            lessons: [
+              {
+                title: "Basic aggregate windows: SUM, AVG, COUNT",
+                slug: "basic-aggregate-windows",
+                path: "/sql/window-functions/aggregate-window-functions/basic-aggregate-windows",
+                icon: FunctionSquare,
+              },
+              {
+                title: "MIN(), MAX(), and Partition Comparisons",
+                slug: "min-max-partition-comparisons",
+                path: "/sql/window-functions/aggregate-window-functions/min-max-partition-comparisons",
+                icon: FunctionSquare,
+              },
+              {
+                title: "Running totals",
+                slug: "running-totals",
+                path: "/sql/window-functions/aggregate-window-functions/running-totals",
+                icon: FunctionSquare,
+              },
+              {
+                title: "Rolling averages and counts",
+                slug: "rolling-averages-counts",
+                path: "/sql/window-functions/aggregate-window-functions/rolling-averages-counts",
+                icon: FunctionSquare,
+              },
+              {
+                title: "Percentage of total",
+                slug: "percentage-of-total",
+                path: "/sql/window-functions/aggregate-window-functions/percentage-of-total",
+                icon: FunctionSquare,
+              },
+              {
+                title: "Conditional Window Aggregates",
+                slug: "conditional-window-aggregates",
+                path: "/sql/window-functions/aggregate-window-functions/conditional-window-aggregates",
+                icon: FunctionSquare,
+              },
+              {
+                title: "Aggregate Window Functions: Final Quiz",
+                slug: "aggregate-windows-quiz",
+                path: "/sql/window-functions/aggregate-window-functions/aggregate-windows-quiz",
+                icon: HelpCircle,
+              },
+              {
+                title: "Aggregate Window Functions: Cheatsheet",
+                slug: "aggregate-windows-cheatsheet",
+                path: "/sql/window-functions/aggregate-window-functions/aggregate-windows-cheatsheet",
                 icon: FileText,
               },
             ],
@@ -3717,6 +3829,120 @@ export const roadmap: RoadmapCategory[] = [
     ],
   },
   {
+    title: "AWS Cloud Practitioner",
+    slug: "aws-cloud-practitioner",
+    icon: Cloud,
+    iconColor: "text-amber-500",
+    locked: false,
+    overviewPath: "/aws-cloud-practitioner",
+    blurb:
+      "Prepare for the AWS Cloud Practitioner exam, from cloud concepts to Well-Architected solutions.",
+    patterns: [],
+    sections: [
+      {
+        title: "Modules",
+        blurb: "Thirteen modules covering the AWS Cloud Practitioner syllabus.",
+        patterns: [
+          unlockedAwsPattern(
+            "Module 1: Introduction to the Cloud",
+            "introduction-to-the-cloud",
+            "Cloud computing basics, AWS benefits, global infrastructure, and the shared responsibility model.",
+            [
+              "What is Cloud Computing?",
+              "Traditional IT vs Cloud Computing",
+              "Benefits of Cloud Computing",
+              "IaaS vs PaaS vs SaaS",
+              "Public, Private, and Hybrid Cloud",
+              "Introduction to Amazon Web Services (AWS)",
+              "Module 1 Final Quiz",
+              "Module 1 Cheat Sheet",
+            ],
+          ),
+          unlockedAwsPattern(
+            "Module 2: Global Infrastructure",
+            "global-infrastructure",
+            "AWS Regions, Availability Zones, Edge Locations, and designing for high availability and fault tolerance.",
+            [
+              "AWS Regions",
+              "Availability Zones",
+              "Edge Locations",
+              "High Availability and Fault Tolerance",
+              "Module 2 Final Quiz",
+              "Module 2 Cheat Sheet",
+            ],
+          ),
+          unlockedAwsPattern(
+            "Module 3: AWS Security and IAM",
+            "aws-security-and-iam",
+            "The shared responsibility model, IAM identities and policies, MFA, credentials, encryption, and security services.",
+            [
+              "AWS Shared Responsibility Model",
+              "IAM Users and Groups",
+              "IAM Policies and Least Privilege",
+              "IAM Roles and Temporary Credentials",
+              "Root Account, Password Policies, and MFA",
+              "AWS CLI, SDK, and Credentials",
+              "Encryption and AWS KMS",
+              "Security Monitoring and Auditing",
+              "AWS Security Services",
+              "IAM Best Practices and Permissions Boundaries",
+            ],
+          ),
+          lockedPattern(
+            "Module 4: Going Global",
+            "going-global",
+            "Regions, Availability Zones, edge locations, and global delivery.",
+          ),
+          lockedPattern(
+            "Module 5: Networking",
+            "networking",
+            "Virtual networks, connectivity, and traffic control on AWS.",
+          ),
+          lockedPattern(
+            "Module 6: Storage",
+            "storage",
+            "Block, object, and file storage options on AWS.",
+          ),
+          lockedPattern(
+            "Module 7: Databases",
+            "databases",
+            "Managed relational and non-relational databases on AWS.",
+          ),
+          lockedPattern(
+            "Module 8: AI, ML, and Data Analytics",
+            "ai-ml-and-data-analytics",
+            "AWS services for machine learning, AI, and analytics.",
+          ),
+          lockedPattern(
+            "Module 9: Security",
+            "security",
+            "Identity, access, and protecting workloads on AWS.",
+          ),
+          lockedPattern(
+            "Module 10: Monitoring, Compliance, and Governance",
+            "monitoring-compliance-and-governance",
+            "Observing, auditing, and governing AWS environments.",
+          ),
+          lockedPattern(
+            "Module 11: Pricing and Support",
+            "pricing-and-support",
+            "Pricing models, cost tools, and AWS support plans.",
+          ),
+          lockedPattern(
+            "Module 12: Migrating to the AWS Cloud",
+            "migrating-to-the-aws-cloud",
+            "Migration strategies and tools for moving to AWS.",
+          ),
+          lockedPattern(
+            "Module 13: Well-Architected Solutions",
+            "well-architected-solutions",
+            "Design principles from the AWS Well-Architected Framework.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     title: "AI Engineering",
     slug: "ai-engineering",
     icon: Bot,
@@ -3971,6 +4197,171 @@ export const roadmap: RoadmapCategory[] = [
             "capstone-4",
             "Deploy an Enterprise Agent System with Tracing, Custom Evaluators, Guardrails, and a Fine-Tuned LoRA Adapter.",
             ["Project Setup & Architecture", "Implementation & Testing"],
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    title: "Transformers",
+    slug: "transformers",
+    icon: BrainCircuit,
+    iconColor: "text-violet-500",
+    locked: false,
+    overviewPath: "/transformers",
+    blurb:
+      "Transformers from zero to advanced: tokens and attention, building and pretraining a GPT, fine-tuning, and production inference.",
+    patterns: [],
+    sections: [
+      {
+        title: "Beginner",
+        blurb: "Core ideas, the math and PyTorch you need, and the text and embedding pipeline.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Foundations and prerequisites",
+            "foundations",
+            "Test what you learned about LLMs, tensors, matrix operations, softmax and training a neural network.",
+            [
+              "Introduction to LLMs and Transformers",
+              "Sequence data and next-token prediction",
+              "Limitations of RNNs and LSTMs",
+              "LLM applications, datasets and development lifecycle",
+              "PyTorch, vectors, matrices and tensor dimensions",
+              "Matrix multiplication, dot products and softmax",
+              "Neural networks, autograd and model training",
+              "Foundations and prerequisites: Final Quiz",
+              "Foundations and prerequisites: Cheatsheet",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Text processing and embeddings",
+            "text-processing-embeddings",
+            "Hands-on project: Build the complete data preparation pipeline for our GPT model.",
+            [
+              "Tokens, vocabulary and token IDs",
+              "Tokenization methods and special tokens",
+              "BPE and WordPiece",
+              "Sliding-window sampling and PyTorch data loaders",
+              "One-hot encoding and dense token embeddings",
+              "Positional embeddings and sinusoidal encoding",
+              "Hands-on project: Build the complete data preparation pipeline for our GPT model",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Intermediate",
+        blurb: "Attention from first principles, then a complete GPT-style model.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Attention mechanisms",
+            "attention-mechanisms",
+            "Hands-on project: Implement and visualize a reusable masked multi-head attention module from scratch.",
+            [
+              "Attention and sequence dependencies",
+              "Basic self-attention without trainable weights",
+              "Query, Key and Value with trainable weights",
+              "Scaled dot-product attention and softmax",
+              "Causal attention, masking and dropout",
+              "Multi-head attention and weight splitting",
+              "Hands-on project: Implement and visualize a reusable masked multi-head attention module from scratch",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Build a GPT-style Transformer",
+            "build-gpt",
+            "Hands-on project: Build a complete miniature GPT-style language model from scratch.",
+            [
+              "GPT architecture and configuration",
+              "Layer normalization",
+              "Feed-forward networks and GELU",
+              "Residual connections",
+              "Building a complete Transformer block",
+              "Stacking blocks and implementing GPT",
+              "Output logits and autoregressive text generation",
+              "Hands-on project: Build a complete miniature GPT-style language model from scratch",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Advanced",
+        blurb: "Pretrain, fine-tune and adapt models, and survey modern architectures.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Pretraining and text generation",
+            "pretraining",
+            "Hands-on project: Pretrain our GPT model, evaluate its performance, generate text and experiment with pretrained weights.",
+            [
+              "Language modeling objectives",
+              "Cross-entropy loss and perplexity",
+              "Training and validation loss",
+              "Backpropagation, AdamW and training loops",
+              "Learning rate scheduling, warmup and gradient clipping",
+              "Temperature, top-k and top-p sampling",
+              "Saving and loading model checkpoints",
+              "Loading pretrained GPT-2 weights",
+              "Hands-on project: Pretrain our GPT model, evaluate its performance, generate text and experiment with pretrained weights",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Fine-tuning and adaptation",
+            "fine-tuning",
+            "Hands-on projects: Project A: Build an email spam classifier; Project B: Fine-tune an instruction-following AI assistant; Project C: Fine-tune a small pretrained model using LoRA.",
+            [
+              "Pretraining vs. fine-tuning and transfer learning",
+              "Classification datasets and data loaders",
+              "Pretrained weights and classification heads",
+              "Classification loss, accuracy and supervised training",
+              "Instruction datasets and formatting",
+              "Training batches, padding and instruction data loaders",
+              "Supervised instruction fine-tuning",
+              "Generating, extracting, saving and evaluating responses",
+              "Parameter-efficient fine-tuning and LoRA",
+              "Quantization and QLoRA",
+              "Hands-on project A: Build an email spam classifier",
+              "Hands-on project B: Fine-tune an instruction-following AI assistant",
+              "Hands-on project C: Fine-tune a small pretrained model using LoRA",
+            ],
+          ),
+          unlockedTransformerPattern(
+            "Complete and modern Transformer architectures",
+            "modern-architectures",
+            "Hands-on project: Extend our GPT architecture with RoPE, RMSNorm, SwiGLU and grouped-query attention to build a simplified modern Llama-style architecture.",
+            [
+              "Original encoder-decoder Transformer",
+              "Cross-attention and padding masks",
+              "BERT and bidirectional attention",
+              "GPT and T5 architecture comparison",
+              "RoPE and relative positional information",
+              "RMSNorm, SwiGLU, pre-normalization and post-normalization",
+              "Multi-query and grouped-query attention",
+              "Mixture of Experts",
+              "RLHF and DPO fundamentals",
+              "Hands-on project: Extend our GPT architecture with RoPE, RMSNorm, SwiGLU and grouped-query attention to build a simplified modern Llama-style architecture",
+            ],
+          ),
+        ],
+      },
+      {
+        title: "Expert",
+        blurb: "Optimize, benchmark and deploy Transformers in production.",
+        patterns: [
+          unlockedTransformerPattern(
+            "Optimization and production engineering",
+            "optimization-production",
+            "Hands-on project: Optimize and deploy our language model as an API. Measure inference latency, throughput, memory consumption and tokens per second.",
+            [
+              "Time and space complexity of attention",
+              "FlashAttention fundamentals",
+              "KV caching and inference optimization",
+              "Mixed precision training",
+              "Gradient accumulation and memory optimization",
+              "Distributed training fundamentals",
+              "Model deployment and inference batching",
+              "Benchmarking, evaluation and monitoring",
+              "Hands-on project: Optimize and deploy our language model as an API. Measure inference latency, throughput, memory consumption and tokens per second",
+            ],
           ),
         ],
       },

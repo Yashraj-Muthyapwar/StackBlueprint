@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer } from "../window-functions/VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Student = { name: string; score: number; pr: string; cd: string };
 

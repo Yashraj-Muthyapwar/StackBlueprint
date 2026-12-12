@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown, Trophy } from "lucide-react";
-import { VisualPlayer } from "./VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 const ENTRIES = [
   { date: "Jan 1", amount: 100, running: 100 },
