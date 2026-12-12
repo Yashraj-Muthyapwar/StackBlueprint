@@ -291,25 +291,31 @@ export default function FoundationsCheatsheet() {
           {py("Inspect and index", INSPECT)}
           <p className={TEXT}>PyTorch uses zero-based indexing.</p>
         </Card>
+      </div>
 
-        <Card title="Change dimensions of x (2, 3, 4)">
-          <div className="mb-3">
-            <Tensor3DVisual />
+      {/* Outside the columns on purpose: browsers flicker when an animation runs inside a CSS column layout. */}
+      <Card title="Change dimensions of x (2, 3, 4)">
+        <div className="grid items-center gap-4 lg:grid-cols-2">
+          <Tensor3DVisual />
+          <div>
+            <Table
+              head={["Call", "Result", "What it does"]}
+              rows={[
+                ["x.reshape(6, 4)", "(6, 4)", "Regroups the values"],
+                ["x.transpose(1, 2)", "(2, 4, 3)", "Exchanges two axes"],
+                ["x.unsqueeze(0)", "(1, 2, 3, 4)", "Adds a size 1 axis"],
+                ["x.unsqueeze(0).squeeze(0)", "(2, 3, 4)", "Removes a size 1 axis"],
+              ]}
+            />
+            <p className={`${TEXT} mt-3`}>
+              Reshaping and transposing are different operations, even when the shape looks the
+              same.
+            </p>
           </div>
-          <Table
-            head={["Call", "Result", "What it does"]}
-            rows={[
-              ["x.reshape(6, 4)", "(6, 4)", "Regroups the values"],
-              ["x.transpose(1, 2)", "(2, 4, 3)", "Exchanges two axes"],
-              ["x.unsqueeze(0)", "(1, 2, 3, 4)", "Adds a size 1 axis"],
-              ["x.unsqueeze(0).squeeze(0)", "(2, 3, 4)", "Removes a size 1 axis"],
-            ]}
-          />
-          <p className={`${TEXT} mt-3`}>
-            Reshaping and transposing are different operations, even when the shape looks the same.
-          </p>
-        </Card>
+        </div>
+      </Card>
 
+      <div className="gap-4 lg:columns-2">
         <Card title="Dot product, @ and *">
           <div>
             {[
