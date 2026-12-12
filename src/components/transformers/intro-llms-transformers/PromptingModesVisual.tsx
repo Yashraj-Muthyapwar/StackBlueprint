@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const MODES = [
   {
@@ -38,14 +38,18 @@ export function PromptingModesVisual({ caption }: { caption?: string }) {
               animate={{ opacity: i === step ? 1 : 0.4 }}
               className={`grid items-center gap-3 rounded-xl border p-3 sm:grid-cols-[110px_1fr_auto_1fr] ${i === step ? "border-mint/50 bg-mint/5" : "border-hairline"}`}
             >
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{m.label}</span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                {m.label}
+              </span>
               <div className="rounded-lg border border-hairline bg-surface px-3 py-2 font-mono text-xs sm:text-sm">
                 {m.input.map((l) => (
                   <div key={l}>{l}</div>
                 ))}
               </div>
               <span className="hidden text-muted-foreground sm:block">→</span>
-              <div className={`rounded-lg border px-3 py-2 font-mono text-xs sm:text-sm ${i === step ? "border-mint/60 bg-mint/15 text-mint" : "border-hairline bg-surface"}`}>
+              <div
+                className={`rounded-lg border px-3 py-2 font-mono text-xs sm:text-sm ${i === step ? "border-mint/60 bg-mint/15 text-mint" : "border-hairline bg-surface"}`}
+              >
                 {m.output}
               </div>
             </motion.div>

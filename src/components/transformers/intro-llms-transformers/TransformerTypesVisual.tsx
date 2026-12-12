@@ -1,10 +1,31 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const TYPES = [
-  { name: "Encoder-only", model: "BERT", blocks: ["Encoder"], out: "Representation", tone: "sky", use: "Classification and language understanding." },
-  { name: "Decoder-only", model: "GPT", blocks: ["Decoder"], out: "Next token", tone: "mint", use: "Text and code generation." },
-  { name: "Encoder-decoder", model: "T5", blocks: ["Encoder", "Decoder"], out: "Output text", tone: "violet", use: "Translation and text transformation." },
+  {
+    name: "Encoder-only",
+    model: "BERT",
+    blocks: ["Encoder"],
+    out: "Representation",
+    tone: "sky",
+    use: "Classification and language understanding.",
+  },
+  {
+    name: "Decoder-only",
+    model: "GPT",
+    blocks: ["Decoder"],
+    out: "Next token",
+    tone: "mint",
+    use: "Text and code generation.",
+  },
+  {
+    name: "Encoder-decoder",
+    model: "T5",
+    blocks: ["Encoder", "Decoder"],
+    out: "Output text",
+    tone: "violet",
+    use: "Translation and text transformation.",
+  },
 ] as const;
 
 const TONES = {
@@ -14,9 +35,18 @@ const TONES = {
 } as const;
 
 const STEPS: readonly VisualStep[] = [
-  { label: "Encoder-only", note: "An encoder-only model such as BERT reads the whole input and produces a representation. It is trained by filling in masked words." },
-  { label: "Decoder-only", note: "A decoder-only model such as GPT receives incomplete text and learns to generate one token at a time." },
-  { label: "Encoder-decoder", note: "An encoder-decoder model such as T5 encodes the input, then the decoder writes the output text. The original Transformer was of this kind." },
+  {
+    label: "Encoder-only",
+    note: "An encoder-only model such as BERT reads the whole input and produces a representation. It is trained by filling in masked words.",
+  },
+  {
+    label: "Decoder-only",
+    note: "A decoder-only model such as GPT receives incomplete text and learns to generate one token at a time.",
+  },
+  {
+    label: "Encoder-decoder",
+    note: "An encoder-decoder model such as T5 encodes the input, then the decoder writes the output text. The original Transformer was of this kind.",
+  },
 ];
 
 function Demo({ step }: { step: number }) {
@@ -31,23 +61,39 @@ function Demo({ step }: { step: number }) {
   if (step === 0)
     return (
       <div className="flex flex-wrap items-center gap-1.5">
-        {word("The")}{word("cat")}{word("sat")}{word("on")}{word("the")}
-        <span className="rounded-md border border-dashed border-amber/60 px-2 py-1 font-mono text-sm text-amber">[MASK]</span>
-        {arrow}{word("mat", "mint")}
+        {word("The")}
+        {word("cat")}
+        {word("sat")}
+        {word("on")}
+        {word("the")}
+        <span className="rounded-md border border-dashed border-amber/60 px-2 py-1 font-mono text-sm text-amber">
+          [MASK]
+        </span>
+        {arrow}
+        {word("mat", "mint")}
       </div>
     );
   if (step === 1)
     return (
       <div className="flex flex-wrap items-center gap-1.5">
-        {word("The")}{word("cat")}{word("sat")}{word("on")}{word("the")}
-        {arrow}{word("mat", "mint")}
+        {word("The")}
+        {word("cat")}
+        {word("sat")}
+        {word("on")}
+        {word("the")}
+        {arrow}
+        {word("mat", "mint")}
       </div>
     );
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      {word("Good")}{word("morning")}{arrow}
+      {word("Good")}
+      {word("morning")}
+      {arrow}
       <span className="text-xs text-muted-foreground">encoder, decoder</span>
-      {arrow}{word("Guten", "mint")}{word("Morgen", "mint")}
+      {arrow}
+      {word("Guten", "mint")}
+      {word("Morgen", "mint")}
     </div>
   );
 }
@@ -73,7 +119,10 @@ export function TransformerTypesVisual({ caption }: { caption?: string }) {
                   <div className="flex flex-col items-center gap-1.5 text-sm">
                     <span className="text-muted-foreground">Input</span>
                     {t.blocks.map((b) => (
-                      <span key={b} className={`w-full rounded-lg border-2 px-3 py-1.5 text-center font-semibold ${tone.box}`}>
+                      <span
+                        key={b}
+                        className={`w-full rounded-lg border-2 px-3 py-1.5 text-center font-semibold ${tone.box}`}
+                      >
                         {b}
                       </span>
                     ))}

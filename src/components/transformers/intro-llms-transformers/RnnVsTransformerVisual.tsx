@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const TOKENS = ["I", "love", "learning", "AI"];
 

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const PROBS = [
   { token: "AI", p: 45 },
@@ -11,10 +11,19 @@ const PROBS = [
 
 const STEPS: readonly VisualStep[] = [
   { label: "Input", note: "The LLM receives the input: I love learning." },
-  { label: "Probabilities", note: "The model calculates a probability for each possible next token. This distribution is hypothetical." },
-  { label: "Greedy decoding", note: "The program selects the token with the highest probability. This method is called greedy decoding." },
+  {
+    label: "Probabilities",
+    note: "The model calculates a probability for each possible next token. This distribution is hypothetical.",
+  },
+  {
+    label: "Greedy decoding",
+    note: "The program selects the token with the highest probability. This method is called greedy decoding.",
+  },
   { label: "Updated sequence", note: "The updated sequence becomes: I love learning AI." },
-  { label: "Repeat", note: "The model can then predict the next token. A real Transformer calculates these probabilities through trained neural network layers." },
+  {
+    label: "Repeat",
+    note: "The model can then predict the next token. A real Transformer calculates these probabilities through trained neural network layers.",
+  },
 ];
 
 export function NextTokenVisual({ caption }: { caption?: string }) {
@@ -28,7 +37,9 @@ export function NextTokenVisual({ caption }: { caption?: string }) {
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-1.5 font-mono text-sm sm:text-base">
               {words.map((w) => (
-                <span key={w} className="rounded-lg border border-hairline bg-surface px-3 py-1.5">{w}</span>
+                <span key={w} className="rounded-lg border border-hairline bg-surface px-3 py-1.5">
+                  {w}
+                </span>
               ))}
               {step >= 3 ? (
                 <motion.span
@@ -54,8 +65,15 @@ export function NextTokenVisual({ caption }: { caption?: string }) {
                 {PROBS.map((c, i) => {
                   const chosen = step === 2 && i === 0;
                   return (
-                    <div key={c.token} className={`flex items-center gap-2 rounded-md px-1 ${chosen ? "bg-mint/10" : ""}`}>
-                      <span className={`w-16 font-mono text-xs ${chosen ? "font-bold text-mint" : ""}`}>{c.token}</span>
+                    <div
+                      key={c.token}
+                      className={`flex items-center gap-2 rounded-md px-1 ${chosen ? "bg-mint/10" : ""}`}
+                    >
+                      <span
+                        className={`w-16 font-mono text-xs ${chosen ? "font-bold text-mint" : ""}`}
+                      >
+                        {c.token}
+                      </span>
                       <div className="h-3 flex-1 rounded-full bg-hairline/50">
                         <motion.div
                           className={`h-3 rounded-full ${chosen ? "bg-mint" : "bg-sky-500/60"}`}

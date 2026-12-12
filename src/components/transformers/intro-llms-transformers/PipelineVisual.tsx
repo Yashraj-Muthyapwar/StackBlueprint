@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const STAGES = [
   "Tokenizer",
@@ -12,12 +12,27 @@ const STAGES = [
 ] as const;
 
 const STEPS: readonly VisualStep[] = [
-  { label: "Tokenizer", note: "The tokenizer divides text into tokens and assigns numerical IDs. These IDs are illustrative." },
-  { label: "Embedding layer", note: "The embedding layer converts each token ID into a numerical vector." },
-  { label: "Positional information", note: "Positional information gives the model the order of the tokens." },
+  {
+    label: "Tokenizer",
+    note: "The tokenizer divides text into tokens and assigns numerical IDs. These IDs are illustrative.",
+  },
+  {
+    label: "Embedding layer",
+    note: "The embedding layer converts each token ID into a numerical vector.",
+  },
+  {
+    label: "Positional information",
+    note: "Positional information gives the model the order of the tokens.",
+  },
   { label: "Attention", note: "Attention learns contextual relationships between tokens." },
-  { label: "Feed-forward network", note: "The feed-forward network transforms each token representation." },
-  { label: "Output layer", note: "The output layer calculates a score for every possible next token. These scores are hypothetical." },
+  {
+    label: "Feed-forward network",
+    note: "The feed-forward network transforms each token representation.",
+  },
+  {
+    label: "Output layer",
+    note: "The output layer calculates a score for every possible next token. These scores are hypothetical.",
+  },
   { label: "Softmax", note: "Softmax converts the scores into probabilities that add up to 1." },
   {
     label: "Autoregressive",
@@ -36,7 +51,13 @@ const CANDIDATES = [
   { token: "Cooking", score: 1.1, p: 2 },
 ];
 
-function Chip({ children, tone = "idle" }: { children: React.ReactNode; tone?: "idle" | "mint" | "violet" | "amber" }) {
+function Chip({
+  children,
+  tone = "idle",
+}: {
+  children: React.ReactNode;
+  tone?: "idle" | "mint" | "violet" | "amber";
+}) {
   const cls = {
     idle: "border-hairline bg-surface text-foreground",
     mint: "border-mint/50 bg-mint/10 text-mint",
@@ -67,7 +88,9 @@ function Detail({ step }: { step: number }) {
         <div className="space-y-3 text-center">
           <Chip>"I love learning"</Chip>
           <p className="text-muted-foreground">↓</p>
-          {columns((i) => <Chip tone="mint">{IDS[i]}</Chip>)}
+          {columns((i) => (
+            <Chip tone="mint">{IDS[i]}</Chip>
+          ))}
         </div>
       );
     case 1:
@@ -107,10 +130,14 @@ function Detail({ step }: { step: number }) {
           </svg>
           <div className="grid grid-cols-3 gap-2 text-center">
             {WORDS.map((w) => (
-              <Chip key={w} tone="violet">{w}</Chip>
+              <Chip key={w} tone="violet">
+                {w}
+              </Chip>
             ))}
           </div>
-          <p className="text-center text-xs text-muted-foreground">each token gathers context from the others</p>
+          <p className="text-center text-xs text-muted-foreground">
+            each token gathers context from the others
+          </p>
         </div>
       );
     case 4:

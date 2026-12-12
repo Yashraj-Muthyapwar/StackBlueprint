@@ -27,7 +27,7 @@ const KEYWORDS = new Set([
 const MODULES = new Set(["torch", "nn", "F"]);
 
 /** Small line-based highlighter for Python and PyTorch, in the same colours as the AWS HCL blocks. */
-function highlightPython(line: string): ReactNode {
+export function highlightPython(line: string): ReactNode {
   if (!line) return " ";
   const nodes: ReactNode[] = [];
   const re =
@@ -71,8 +71,15 @@ export function CodeBlock({
   language?: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const isOutput = language === "text";
-  const badge = isOutput ? "output" : language === "python" ? "pytorch" : language;
+  const isPlain = language === "text" || language === "math";
+  const badge =
+    language === "text"
+      ? "output"
+      : language === "math"
+        ? "formula"
+        : language === "python"
+          ? "pytorch"
+          : language;
   return (
     <figure className="w-full max-w-full overflow-hidden rounded-xl border border-hairline bg-slate-50 shadow-sm dark:bg-surface">
       <div className="flex min-w-0 items-center justify-between border-b border-hairline/60 bg-surface-2/40 px-4 py-2.5">
@@ -107,12 +114,12 @@ export function CodeBlock({
         <code className="block min-w-max">
           {code.split("\n").map((line, i) => (
             <div key={i} className="flex">
-              {isOutput ? null : (
+              {isPlain ? null : (
                 <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-muted-foreground/50">
                   {i + 1}
                 </span>
               )}
-              <span className="text-foreground/90">{isOutput ? line : highlightPython(line)}</span>
+              <span className="text-foreground/90">{isPlain ? line : highlightPython(line)}</span>
             </div>
           ))}
         </code>

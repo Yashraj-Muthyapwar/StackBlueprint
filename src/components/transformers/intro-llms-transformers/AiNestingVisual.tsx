@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const LEVELS = [
   { name: "Artificial Intelligence", cls: "border-hairline bg-surface/60" },
@@ -14,10 +14,22 @@ const LEVELS = [
 ] as const;
 
 const STEPS: readonly VisualStep[] = [
-  { label: "AI", note: "Artificial Intelligence is the broad field of building systems that perform intelligent tasks." },
-  { label: "Machine learning", note: "Machine learning is the part of AI where systems learn patterns from data instead of following hand-written rules." },
-  { label: "Deep learning", note: "Deep learning is machine learning with neural networks made of many layers." },
-  { label: "Transformers", note: "A Transformer is one deep learning architecture. It uses attention to learn relationships inside a sequence." },
+  {
+    label: "AI",
+    note: "Artificial Intelligence is the broad field of building systems that perform intelligent tasks.",
+  },
+  {
+    label: "Machine learning",
+    note: "Machine learning is the part of AI where systems learn patterns from data instead of following hand-written rules.",
+  },
+  {
+    label: "Deep learning",
+    note: "Deep learning is machine learning with neural networks made of many layers.",
+  },
+  {
+    label: "Transformers",
+    note: "A Transformer is one deep learning architecture. It uses attention to learn relationships inside a sequence.",
+  },
   {
     label: "LLMs",
     note: "Many modern LLMs, such as GPT, Llama and Qwen, are Transformer-based. Not every LLM uses a Transformer.",

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
 const TOKENS = ["Thor", "dropped", "his", "hammer", "because", "he", "was", "tired"];
 const QUERY = 5;
@@ -43,7 +43,12 @@ export function AttentionHeVisual({ caption }: { caption?: string }) {
                 he
               </div>
             </div>
-            <svg viewBox="0 0 800 90" preserveAspectRatio="none" className="h-20 w-full" aria-hidden="true">
+            <svg
+              viewBox="0 0 800 90"
+              preserveAspectRatio="none"
+              className="h-20 w-full"
+              aria-hidden="true"
+            >
               {TOKENS.map((_, i) => {
                 if (step === 0) return null;
                 const focus = step >= 2 && i === 0;
@@ -72,7 +77,9 @@ export function AttentionHeVisual({ caption }: { caption?: string }) {
                   <div key={t + i} className="text-center">
                     <div
                       className={`truncate rounded-lg border-2 px-0.5 py-1.5 text-[11px] transition-colors sm:text-sm ${
-                        focus ? "border-violet bg-violet/20 font-semibold" : "border-hairline bg-surface"
+                        focus
+                          ? "border-violet bg-violet/20 font-semibold"
+                          : "border-hairline bg-surface"
                       }`}
                     >
                       {t}
