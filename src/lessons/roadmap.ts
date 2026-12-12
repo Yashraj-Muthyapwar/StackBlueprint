@@ -544,7 +544,11 @@ const unlockedTransformerPattern = (
       title: lTitle,
       slug: lSlug,
       path: `/transformers/${slug}/${lSlug}`,
-      icon: BrainCircuit,
+      icon: /final quiz$/i.test(lTitle)
+        ? HelpCircle
+        : /cheatsheet$/i.test(lTitle)
+          ? FileText
+          : BrainCircuit,
     };
   }),
   locked: false,
@@ -4216,16 +4220,17 @@ export const roadmap: RoadmapCategory[] = [
           unlockedTransformerPattern(
             "Foundations and prerequisites",
             "foundations",
-            "Hands-on project: Build a simple neural network for next-token prediction.",
+            "Test what you learned about LLMs, tensors, matrix operations, softmax and training a neural network.",
             [
               "Introduction to LLMs and Transformers",
               "Sequence data and next-token prediction",
               "Limitations of RNNs and LSTMs",
               "LLM applications, datasets and development lifecycle",
-              "Vectors, matrices and tensor dimensions",
+              "PyTorch, vectors, matrices and tensor dimensions",
               "Matrix multiplication, dot products and softmax",
-              "PyTorch, autograd and neural networks",
-              "Hands-on project: Build a simple neural network for next-token prediction",
+              "Neural networks, autograd and model training",
+              "Foundations and prerequisites: Final Quiz",
+              "Foundations and prerequisites: Cheatsheet",
             ],
           ),
           unlockedTransformerPattern(
