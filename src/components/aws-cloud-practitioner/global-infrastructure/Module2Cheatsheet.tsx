@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ROW } from "@/components/sql/cheatsheet/WindowCheatsheet";
+import { ROW } from "@/components/cheatsheet/primitives";
 import { Card, Chip, MONO, TEXT } from "../introduction-to-the-cloud/ModuleCheatsheet";
 
 // Same one-page cheatsheet layout as Module 1: a legend strip, then two-column cards.

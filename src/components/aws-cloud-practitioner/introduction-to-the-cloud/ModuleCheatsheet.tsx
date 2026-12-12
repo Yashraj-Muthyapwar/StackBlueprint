@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ROW } from "@/components/sql/cheatsheet/WindowCheatsheet";
+import { ROW } from "@/components/cheatsheet/primitives";
 
 // Same layout as the SQL cheatsheets, with larger type so the page is easy to read.
 export type Tone = "violet" | "amber" | "mint" | "rose";
