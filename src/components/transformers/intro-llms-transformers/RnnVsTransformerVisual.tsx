@@ -1,30 +1,30 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { VisualPlayer, type VisualStep } from "@/components/sql/window-functions/VisualPlayer";
+import { VisualPlayer, type VisualStep } from "@/components/lesson/VisualPlayer";
 
-const TOKENS = ["The", "dog", "is", "hungry"];
+const TOKENS = ["I", "love", "learning", "AI"];
 
 const STEPS: readonly VisualStep[] = [
   {
     label: "RNN: step 1",
-    note: "An RNN reads one token at a time. After The, it keeps a hidden state that summarises what it has seen.",
+    note: "An RNN reads one token at a time. After I, it keeps a hidden state that summarises what it has seen.",
   },
   {
     label: "RNN: step 2",
-    note: "dog cannot be processed until The is finished, because it needs the hidden state from the step before.",
+    note: "love cannot be processed until I is finished, because it needs the hidden state from the step before.",
   },
-  { label: "RNN: step 3", note: "is has to wait for dog in the same way." },
+  { label: "RNN: step 3", note: "learning has to wait for love in the same way." },
   {
     label: "RNN: step 4",
-    note: "hungry waits for is. Four tokens cost four sequential steps, so training cannot spread one sequence across positions.",
+    note: "AI waits for learning. Four tokens cost four sequential steps, so training cannot spread one sequence across positions.",
   },
   {
     label: "Transformer",
-    note: "A Transformer handles every token position in the same pass during training. No position waits for another.",
+    note: "Attention lets every token interact directly with the other permitted tokens, so a Transformer handles all token positions in parallel during training.",
   },
   {
     label: "Distant tokens",
-    note: "For an RNN, information from dog must travel through is to reach hungry. Attention gives dog and hungry a direct link.",
+    note: "For an RNN, information from I must pass through love and learning to reach AI. Attention gives I and AI a direct link.",
   },
 ];
 
@@ -87,7 +87,7 @@ function Chip({ text, tone }: { text: string; tone: "idle" | "active" | "done" |
 }
 
 function rnnTone(i: number, step: number): "idle" | "active" | "done" | "path" {
-  if (step === 5) return i >= 1 && i <= 3 ? "path" : "done";
+  if (step === 5) return "path";
   if (step === 4) return "done";
   return i < step ? "done" : i === step ? "active" : "idle";
 }
@@ -100,7 +100,7 @@ export function RnnVsTransformerVisual({ caption }: { caption?: string }) {
       placeholderHeight={400}
       renderStep={(step) => {
         const rnnStatus =
-          step < 4 ? `Time step ${step + 1} of 4` : step === 4 ? "4 sequential steps" : "2 hops";
+          step < 4 ? `Time step ${step + 1} of 4` : step === 4 ? "4 sequential steps" : "3 hops";
         const trStatus = step < 4 ? "Idle" : step === 4 ? "All positions at once" : "1 direct link";
         return (
           <div className="space-y-3">
@@ -114,7 +114,7 @@ export function RnnVsTransformerVisual({ caption }: { caption?: string }) {
                     {i < TOKENS.length - 1 ? (
                       <ArrowRight
                         className={`size-4 shrink-0 transition-colors ${
-                          step === 5 && i >= 1
+                          step === 5
                             ? "text-violet"
                             : i < step && step < 4
                               ? "text-mint"
@@ -134,7 +134,7 @@ export function RnnVsTransformerVisual({ caption }: { caption?: string }) {
                   const x1 = centre(a);
                   const x2 = centre(b);
                   const lift = (b - a) * 30;
-                  const focus = step === 5 && a === 1 && b === 3;
+                  const focus = step === 5 && a === 0 && b === 3;
                   return (
                     <motion.path
                       key={`${a}-${b}`}
@@ -159,7 +159,7 @@ export function RnnVsTransformerVisual({ caption }: { caption?: string }) {
                     <Chip
                       text={t}
                       tone={
-                        step === 4 ? "active" : step === 5 && (i === 1 || i === 3) ? "path" : "idle"
+                        step === 4 ? "active" : step === 5 && (i === 0 || i === 3) ? "path" : "idle"
                       }
                     />
                   </div>

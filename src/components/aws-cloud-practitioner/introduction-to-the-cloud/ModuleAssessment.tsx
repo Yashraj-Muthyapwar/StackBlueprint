@@ -4,7 +4,7 @@ import { QUIZ_STARTED_EVENT, emitQuizResults, type QuizReviewItem } from "@/lib/
 import * as M1 from "@/lessons/aws-cloud-practitioner/module-1-assessment";
 import * as M2 from "@/lessons/aws-cloud-practitioner/module-2-assessment";
 import type { ChoiceQuestion, MatchRow } from "@/lessons/aws-cloud-practitioner/module-1-assessment";
-import { BTN, BTN_PRIMARY, Card, ChoiceBlock, INPUT, Stepper, TH, pointsOf } from "@/components/sql/assessment/shared";
+import { BTN, BTN_PRIMARY, Card, ChoiceBlock, INPUT, Stepper, TH, pointsOf } from "@/components/assessment/choice";
 
 // Same assessment shell as the SQL module assessments: start screen, sectioned tabs,
 // automatic scoring, a pass rule with critical misconceptions, and a results screen.

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { ShoppingBasket } from "lucide-react";
-import { VisualPlayer } from "../window-functions/VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Customer = { id: string; spent: number };
 

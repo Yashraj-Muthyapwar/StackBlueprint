@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { FileText, Ticket } from "lucide-react";
-import { VisualPlayer } from "../window-functions/VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Slip = { order: number };
 type Queue = { customer: string; tone: "mint" | "amber"; slips: Slip[] };

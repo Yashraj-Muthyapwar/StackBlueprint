@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { VisualPlayer } from "./VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Employee = { id: number; department: string; salary: number };
 
