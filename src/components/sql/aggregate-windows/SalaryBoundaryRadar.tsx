@@ -11,7 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { VisualPlayer, type VisualControls } from "../window-functions/VisualPlayer";
+import { VisualPlayer, type VisualControls } from "@/components/lesson/VisualPlayer";
 
 type Employee = { id: number; department: string; salary: number };
 const money = (n: number) => `$${n / 1000}k`;

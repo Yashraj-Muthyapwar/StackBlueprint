@@ -15,44 +15,32 @@ import {
 import { validateResult } from "@/components/sql-playground/challenges/validate";
 import { pgSandbox } from "@/components/sql/sandbox/pg-sandbox";
 import { highlightSql } from "@/components/sql/SectionRenderer";
-import type { CheckRule, ChoiceQuestion } from "@/lessons/sql/window-foundations-assessment";
+import type { CheckRule } from "@/lessons/sql/window-foundations-assessment";
 
 // Building blocks shared by the SQL module assessments (Window Foundations, Ranking & Distribution).
 
-export type RuleResult = { id: string; text: string; points: number; earned: boolean; note?: string };
+export type RuleResult = {
+  id: string;
+  text: string;
+  points: number;
+  earned: boolean;
+  note?: string;
+};
 
-/** Points for a multiple choice question that does not set its own. */
-export const DEFAULT_CHOICE_POINTS = 4;
+import {
+  BTN,
+  BTN_PRIMARY,
+  Card,
+  DEFAULT_CHOICE_POINTS,
+  INPUT,
+  TH,
+  inline,
+  pointsOf,
+  ChoiceBlock as BaseChoiceBlock,
+  Stepper as BaseStepper,
+} from "@/components/assessment/choice";
 
-export const BTN =
-  "inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-mint/40 disabled:cursor-not-allowed disabled:opacity-50";
-export const BTN_PRIMARY = `${BTN} border-mint/50 bg-mint/15 text-mint`;
-export const INPUT =
-  "w-full rounded-md border border-hairline bg-surface px-2.5 py-1.5 font-mono text-[13px] text-foreground focus:border-mint focus:outline-none focus:ring-1 focus:ring-mint disabled:opacity-60";
-export const TH = "border-b border-hairline px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em]";
-
-export const pointsOf = (q: ChoiceQuestion) => q.points ?? DEFAULT_CHOICE_POINTS;
-
-/** Inline `code` and **bold** in short strings. */
-export function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*.*?\*\*|`.*?`)/g).map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={i} className="font-semibold text-foreground">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith("`") && part.endsWith("`")) {
-      return (
-        <code key={i} className="rounded bg-mint/10 px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-mint">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    return part;
-  });
-}
+export { BTN, BTN_PRIMARY, Card, DEFAULT_CHOICE_POINTS, INPUT, TH, inline, pointsOf };
 
 export function CodeBlock({ code }: { code: string }) {
   return (
@@ -66,143 +54,16 @@ export function CodeBlock({ code }: { code: string }) {
   );
 }
 
-export function Card({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
-  return (
-    <section className="space-y-4 rounded-2xl border border-hairline bg-surface/40 p-5">
-      <header>
-        <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-        {subtitle ? (
-          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{subtitle}</p>
-        ) : null}
-      </header>
-      {children}
-    </section>
-  );
+// The shared multiple choice blocks, with SQL highlighting for question code.
+type ChoiceProps = Parameters<typeof BaseChoiceBlock>[0];
+type StepperProps = Parameters<typeof BaseStepper>[0];
+
+export function ChoiceBlock(props: ChoiceProps) {
+  return <BaseChoiceBlock renderCode={(code) => <CodeBlock code={code} />} {...props} />;
 }
 
-// ------------------------------------------------------------------ multiple choice
-
-// ------------------------------------------------------------------ multiple choice
-
-export function ChoiceBlock({
-  question,
-  answer,
-  onAnswer,
-}: {
-  question: ChoiceQuestion;
-  answer: number | undefined;
-  onAnswer: (index: number) => void;
-}) {
-  const answered = answer !== undefined;
-  const correct = answer === question.correctIndex;
-  const pts = pointsOf(question);
-
-  return (
-    <div className="space-y-3">
-      <p className="lesson-prose text-foreground">{question.prompt}</p>
-      {question.code ? <CodeBlock code={question.code} /> : null}
-      <div className="space-y-2" role="radiogroup" aria-label={question.prompt}>
-        {question.options.map((option, i) => {
-          const picked = answer === i;
-          const isCorrect = i === question.correctIndex;
-          const show = answered && (isCorrect || picked);
-          return (
-            <button
-              key={i}
-              type="button"
-              role="radio"
-              aria-checked={picked}
-              disabled={answered}
-              onClick={() => onAnswer(i)}
-              className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition-colors ${
-                show && isCorrect
-                  ? "border-mint/60 bg-mint/10"
-                  : show && picked
-                    ? "border-rose-500/50 bg-rose-500/10"
-                    : "border-hairline bg-surface hover:border-mint/40"
-              } ${answered && !show ? "opacity-60" : ""}`}
-            >
-              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-hairline font-mono text-[11px]">
-                {question.options.length > 2 ? String.fromCharCode(65 + i) : i === 0 ? "T" : "F"}
-              </span>
-              <span className="lesson-supporting text-foreground/90">{option}</span>
-            </button>
-          );
-        })}
-      </div>
-      {answered ? (
-        <div
-          className={`lesson-supporting rounded-lg border p-3 ${
-            correct ? "border-mint/40 bg-mint/10" : "border-amber/40 bg-amber/10"
-          }`}
-        >
-          <p className="font-semibold">{correct ? `Correct (${pts} points)` : "Not quite (0 points)"}</p>
-          <p className="mt-1 text-foreground/90">{question.explanation}</p>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-/** One question at a time with numbered dots. */
-export function Stepper({
-  questions,
-  answers,
-  onAnswer,
-  onDone,
-  doneLabel,
-}: {
-  questions: ChoiceQuestion[];
-  answers: Record<string, number>;
-  onAnswer: (id: string, index: number) => void;
-  onDone: () => void;
-  doneLabel: string;
-}) {
-  const [index, setIndex] = useState(0);
-  const q = questions[index];
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          Question {index + 1} of {questions.length}
-        </p>
-        <div className="flex gap-1.5">
-          {questions.map((x, i) => (
-            <button
-              key={x.id}
-              type="button"
-              aria-label={`Question ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className={`size-6 rounded-full border font-mono text-[10px] ${
-                i === index
-                  ? "border-mint bg-mint/20 text-mint"
-                  : answers[x.id] !== undefined
-                    ? "border-violet/50 bg-violet/10 text-violet"
-                    : "border-hairline text-muted-foreground"
-              }`}
-            >
-              {i + 1}
-            </button>
-          ))}
-        </div>
-      </div>
-      <ChoiceBlock key={q.id} question={q} answer={answers[q.id]} onAnswer={(i) => onAnswer(q.id, i)} />
-      <div className="flex gap-2">
-        <button type="button" className={BTN} disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>
-          Previous
-        </button>
-        {index < questions.length - 1 ? (
-          <button type="button" className={BTN_PRIMARY} onClick={() => setIndex((i) => i + 1)}>
-            Next question
-          </button>
-        ) : (
-          <button type="button" className={BTN_PRIMARY} onClick={onDone}>
-            {doneLabel}
-          </button>
-        )}
-      </div>
-    </div>
-  );
+export function Stepper(props: StepperProps) {
+  return <BaseStepper renderCode={(code) => <CodeBlock code={code} />} {...props} />;
 }
 
 // ------------------------------------------------------------------ sql challenge
@@ -286,8 +147,18 @@ export function SqlChallenge({
     if (!text) return;
     setRunning(true);
     setNotice(null);
-    const base: RuleResult[] = ruleDefs.map((r) => ({ id: r.id, text: r.text, points: r.points, earned: false }));
-    const finish = (list: RuleResult[], valid: boolean, res: QueryResult | null, message: string | null) => {
+    const base: RuleResult[] = ruleDefs.map((r) => ({
+      id: r.id,
+      text: r.text,
+      points: r.points,
+      earned: false,
+    }));
+    const finish = (
+      list: RuleResult[],
+      valid: boolean,
+      res: QueryResult | null,
+      message: string | null,
+    ) => {
       setRules(list);
       setResult(res);
       setNotice(message);
@@ -318,7 +189,8 @@ export function SqlChallenge({
     const cleaned = stripQuotedText(policy.sql);
     const forbidden = findForbiddenConstruct(policy.sql, challenge.forbiddenSql);
     const expected = await pgSandbox.run(challenge.validator.expectedSql.postgres ?? "");
-    const outcome = !expected.error && !forbidden ? validateResult(res, expected, challenge.validator) : null;
+    const outcome =
+      !expected.error && !forbidden ? validateResult(res, expected, challenge.validator) : null;
 
     const list = ruleDefs.map<RuleResult>((r) => {
       if (r.id === "valid") return { id: r.id, text: r.text, points: r.points, earned: true };
@@ -328,7 +200,11 @@ export function SqlChallenge({
           text: r.text,
           points: r.points,
           earned: outcome?.state === "passed",
-          note: forbidden ?? (outcome && outcome.state !== "passed" ? "The rows or columns do not match the expected result yet." : undefined),
+          note:
+            forbidden ??
+            (outcome && outcome.state !== "passed"
+              ? "The rows or columns do not match the expected result yet."
+              : undefined),
         };
       }
       const matches = new RegExp(r.pattern ?? "", "i").test(cleaned);
@@ -357,7 +233,12 @@ export function SqlChallenge({
             dark={dark}
             engineError={
               result?.error
-                ? { message: result.error, hint: result.hint, from: result.errorSpan?.from, to: result.errorSpan?.to }
+                ? {
+                    message: result.error,
+                    hint: result.hint,
+                    from: result.errorSpan?.from,
+                    to: result.errorSpan?.to,
+                  }
                 : null
             }
           />
@@ -390,7 +271,9 @@ export function SqlChallenge({
       </div>
 
       {notice ? (
-        <div className="lesson-supporting rounded-lg border border-amber/40 bg-amber/10 p-3 text-foreground/90">{notice}</div>
+        <div className="lesson-supporting rounded-lg border border-amber/40 bg-amber/10 p-3 text-foreground/90">
+          {notice}
+        </div>
       ) : null}
 
       {rules ? (
@@ -400,7 +283,10 @@ export function SqlChallenge({
           </p>
           <ul className="space-y-1.5">
             {rules.map((r) => (
-              <li key={r.id} className="lesson-supporting flex items-start gap-2 text-foreground/90">
+              <li
+                key={r.id}
+                className="lesson-supporting flex items-start gap-2 text-foreground/90"
+              >
                 {r.earned ? (
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-mint" />
                 ) : (
@@ -421,7 +307,9 @@ export function SqlChallenge({
 
       {result && !result.error ? (
         <div className="space-y-1.5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Your result</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            Your result
+          </p>
           <ResultTable result={result} />
         </div>
       ) : null}

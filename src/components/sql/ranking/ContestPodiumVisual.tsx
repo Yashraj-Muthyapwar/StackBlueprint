@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Trophy } from "lucide-react";
-import { VisualPlayer } from "../window-functions/VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Entry = { name: string; salary: number; rank: number; dense: number };
 

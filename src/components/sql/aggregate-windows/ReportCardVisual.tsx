@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { VisualPlayer } from "../window-functions/VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Order = { id: number; amount: number };
 type Customer = { name: string; orders: Order[]; total: number; average: number; count: number };

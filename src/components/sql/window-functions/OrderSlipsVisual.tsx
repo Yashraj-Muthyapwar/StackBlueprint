@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { FileText } from "lucide-react";
-import { VisualPlayer } from "./VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Slip = { order: number; amount: number };
 type Room = { customer: string; slips: Slip[]; tone: "mint" | "amber" };
