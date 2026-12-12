@@ -55,7 +55,9 @@ function TransformersLessonPage() {
     );
   }
 
-  const hasQuiz = content?.sections.some((section) => section.kind === "quiz") ?? false;
+  const hasQuiz =
+    content?.sections.some((section) => section.kind === "quiz" || section.kind === "assessment") ??
+    false;
 
   return (
     <LessonLayout
