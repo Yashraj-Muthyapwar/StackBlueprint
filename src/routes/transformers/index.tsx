@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CATEGORY_BY_SLUG } from "@/lessons/roadmap";
 import { TrackIndexLayout } from "@/components/learning-paths/TrackIndexLayout";
+import transformersLogo from "@/images/logos/transformers-logo.svg";
+
 
 export const Route = createFileRoute("/transformers/")({
   head: () => ({
@@ -24,8 +26,8 @@ function TransformersIndex() {
     <TrackIndexLayout
       title={category.title}
       blurb={category.blurb}
-      icon={category.icon}
-      iconColor={category.iconColor}
+      logoSrc={transformersLogo}
+      logoAlt="Transformers logo"
       sections={category.sections}
       patterns={category.patterns}
       basePath="/transformers"
