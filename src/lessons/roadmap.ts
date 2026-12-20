@@ -1,4 +1,6 @@
 import type { LucideIcon } from "lucide-react";
+import transformersLogo from "@/images/logos/transformers-logo.svg";
+
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -4205,8 +4207,7 @@ export const roadmap: RoadmapCategory[] = [
   {
     title: "Transformers",
     slug: "transformers",
-    icon: BrainCircuit,
-    iconColor: "text-violet-500",
+    icon: transformersLogo,
     locked: false,
     overviewPath: "/transformers",
     blurb:
