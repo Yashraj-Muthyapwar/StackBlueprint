@@ -1,6 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-import transformersLogo from "@/images/logos/transformers-logo.svg";
-
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -73,7 +71,10 @@ import pythonLogo from "@/images/logos/python-logo.png";
 import dataEngineeringLogo from "@/images/logos/data-engineering-logo.png";
 import pandasLogo from "@/images/logos/pandas-logo.svg";
 import mongoDbLogo from "@/images/logos/MongoDB_Logomark_ForestGreen.png";
+import rustLogo from "@/images/logos/rust-logo.svg";
+import transformersLogo from "@/images/logos/transformers-logo.svg";
 
+import { RUST_ROADMAP_SECTIONS } from "./rust/curriculum";
 import { FOUNDATIONS_TOPICS } from "./system-design/foundations-content";
 import { DISTRIBUTED_SYSTEMS_TOPICS } from "./system-design/distributed-systems";
 
@@ -4203,6 +4204,15 @@ export const roadmap: RoadmapCategory[] = [
         ],
       },
     ],
+  },
+  {
+    title: "Rust",
+    slug: "rust",
+    icon: rustLogo,
+    overviewPath: "/rust",
+    blurb: "Learn Rust from your first Cargo build through ownership, traits, and lifetimes.",
+    patterns: [],
+    sections: RUST_ROADMAP_SECTIONS,
   },
   {
     title: "Transformers",
