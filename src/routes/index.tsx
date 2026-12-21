@@ -37,7 +37,7 @@ function Landing() {
     },
     {
       title: "Data & Databases",
-      tracks: ["sql-mastery", "mongodb", "data-engineering", "data-warehouses"]
+      tracks: ["sql-mastery", "mongodb", "data-engineering", "data-warehouses", "databricks"]
         .map((slug) => roadmap.find((c) => c.slug === slug))
         .filter(Boolean) as typeof roadmap,
     },
