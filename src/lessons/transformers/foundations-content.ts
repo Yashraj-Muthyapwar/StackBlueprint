@@ -2299,9 +2299,17 @@ export const foundationsFinalQuiz: TransformerLesson = {
 export const foundationsCheatsheet: TransformerLesson = {
   slug: "foundations-and-prerequisites-cheatsheet",
   title: "Foundations and Prerequisites: Cheatsheet",
-  subtitle:
-    "One page reference for tensors, shapes, matrix operations, softmax, autograd and the training loop.",
-  sections: [{ kind: "cheatsheet", cheatsheetId: "foundations" }],
+  subtitle: "Quick reference for GPT shapes, PyTorch operations, and training and inference.",
+  sections: [
+    { kind: "cheatsheet", cheatsheetId: "foundations" },
+    {
+      kind: "takeaways",
+      items: [
+        "**Shape errors:** Track what each axis means. Use `transpose` to swap axes and check the inner dimensions before `@`.",
+        "**Classification loss:** Pass raw logits to `CrossEntropyLoss`. For GPT logits shaped `(B, T, V)`, flatten to `(B * T, V)` and flatten token-ID targets to `(B * T,)`.",
+      ],
+    },
+  ],
 };
 
 /**

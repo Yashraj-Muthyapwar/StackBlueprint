@@ -71,7 +71,11 @@ import pythonLogo from "@/images/logos/python-logo.png";
 import dataEngineeringLogo from "@/images/logos/data-engineering-logo.png";
 import pandasLogo from "@/images/logos/pandas-logo.svg";
 import mongoDbLogo from "@/images/logos/MongoDB_Logomark_ForestGreen.png";
+import rustLogo from "@/images/logos/rust-logo.svg";
+import transformersLogo from "@/images/logos/transformers-logo.svg";
 
+import { DATABRICKS_SECTIONS } from "./databricks/curriculum";
+import { RUST_ROADMAP_SECTIONS } from "./rust/curriculum";
 import { FOUNDATIONS_TOPICS } from "./system-design/foundations-content";
 import { DISTRIBUTED_SYSTEMS_TOPICS } from "./system-design/distributed-systems";
 
@@ -3183,6 +3187,16 @@ export const roadmap: RoadmapCategory[] = [
     ],
   },
   {
+    title: "Databricks",
+    slug: "databricks",
+    icon: Layers,
+    iconColor: "text-[#FF3621]",
+    blurb: "Learn Databricks from your first Spark notebook through Delta Lake, production pipelines, governance, and optimization.",
+    overviewPath: "/databricks",
+    patterns: [],
+    sections: DATABRICKS_SECTIONS,
+  },
+  {
     title: "Fundamentals of Data Engineering",
     slug: "data-engineering",
     icon: dataEngineeringLogo,
@@ -4203,10 +4217,18 @@ export const roadmap: RoadmapCategory[] = [
     ],
   },
   {
+    title: "Rust",
+    slug: "rust",
+    icon: rustLogo,
+    overviewPath: "/rust",
+    blurb: "Learn Rust from your first Cargo build through ownership, traits, and lifetimes.",
+    patterns: [],
+    sections: RUST_ROADMAP_SECTIONS,
+  },
+  {
     title: "Transformers",
     slug: "transformers",
-    icon: BrainCircuit,
-    iconColor: "text-violet-500",
+    icon: transformersLogo,
     locked: false,
     overviewPath: "/transformers",
     blurb:
