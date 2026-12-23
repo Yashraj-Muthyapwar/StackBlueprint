@@ -2,6 +2,7 @@ import { Suspense, lazy, useState, type ReactNode } from "react";
 import { ClientOnly } from "@/components/lesson/ClientOnly";
 import { AlertTriangle, Check, CheckCircle2, Copy, Info } from "lucide-react";
 import { ImageCarousel } from "@/components/ui/image-carousel";
+import { HotelKeyCardVisual, PolicyHowVisual, PolicyTerraformVisual } from "./aws-security-and-iam/IamPolicyVisuals";
 import { GroupHowVisual, IamTerraformVisual, OfficeIamVisual } from "./aws-security-and-iam/IamUsersGroupsVisuals";
 import { ApartmentSharedVisual, SharedResponsibilityHowVisual, SharedResponsibilityTerraformVisual } from "./aws-security-and-iam/SharedResponsibilityVisuals";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -217,6 +218,12 @@ export function SectionRenderer({
           return <GroupHowVisual caption={section.caption} />;
         case "iam-terraform":
           return <IamTerraformVisual caption={section.caption} />;
+        case "hotel-key-card":
+          return <HotelKeyCardVisual caption={section.caption} />;
+        case "policy-how":
+          return <PolicyHowVisual caption={section.caption} />;
+        case "policy-terraform":
+          return <PolicyTerraformVisual caption={section.caption} />;
         case "aws-toolbox":
           return <ToolboxVisual caption={section.caption} />;
         case "aws-services":

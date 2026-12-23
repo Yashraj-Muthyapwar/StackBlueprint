@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Calculator } from "lucide-react";
-import { VisualPlayer } from "./VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 const EMPLOYEES = [
   { id: "E1", salary: 5000 },

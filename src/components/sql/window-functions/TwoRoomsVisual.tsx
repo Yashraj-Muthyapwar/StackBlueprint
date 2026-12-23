@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Eye, User } from "lucide-react";
-import { VisualPlayer } from "./VisualPlayer";
+import { VisualPlayer } from "@/components/lesson/VisualPlayer";
 
 type Room = {
   name: string;

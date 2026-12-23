@@ -22,6 +22,7 @@ import { Route as AwsCloudPractitionerTopicRouteImport } from './routes/aws-clou
 import { Route as DataEngineeringIndexRouteImport } from './routes/data-engineering/index'
 import { Route as DataEngineeringTopicRouteImport } from './routes/data-engineering/$topic'
 import { Route as DataWarehousesIndexRouteImport } from './routes/data-warehouses/index'
+import { Route as DatabricksIndexRouteImport } from './routes/databricks/index'
 import { Route as DockerIndexRouteImport } from './routes/docker/index'
 import { Route as GitGithubIndexRouteImport } from './routes/git-github/index'
 import { Route as MongodbIndexRouteImport } from './routes/mongodb/index'
@@ -30,11 +31,14 @@ import { Route as PandasIndexRouteImport } from './routes/pandas/index'
 import { Route as PatternsIndexRouteImport } from './routes/patterns/index'
 import { Route as PatternsPatternRouteImport } from './routes/patterns/$pattern'
 import { Route as PythonIndexRouteImport } from './routes/python/index'
+import { Route as RustIndexRouteImport } from './routes/rust/index'
 import { Route as SandboxPythonRouteImport } from './routes/sandbox/python'
 import { Route as SqlIndexRouteImport } from './routes/sql/index'
 import { Route as SystemDesignIndexRouteImport } from './routes/system-design/index'
 import { Route as TerraformIndexRouteImport } from './routes/terraform/index'
 import { Route as TracksTrackRouteImport } from './routes/tracks/$track'
+import { Route as TransformersIndexRouteImport } from './routes/transformers/index'
+import { Route as TransformersTopicRouteImport } from './routes/transformers/$topic'
 import { Route as WebScrapingIndexRouteImport } from './routes/web-scraping/index'
 import { Route as AiEngineeringTopicIndexRouteImport } from './routes/ai-engineering/$topic/index'
 import { Route as AiEngineeringTopicLessonRouteImport } from './routes/ai-engineering/$topic/$lesson'
@@ -44,6 +48,8 @@ import { Route as DataEngineeringTopicIndexRouteImport } from './routes/data-eng
 import { Route as DataEngineeringTopicLessonRouteImport } from './routes/data-engineering/$topic/$lesson'
 import { Route as DataWarehousesCloudWarehousesTopicRouteImport } from './routes/data-warehouses/cloud-warehouses/$topic'
 import { Route as DataWarehousesFoundationsTopicRouteImport } from './routes/data-warehouses/foundations/$topic'
+import { Route as DatabricksTopicIndexRouteImport } from './routes/databricks/$topic/index'
+import { Route as DatabricksTopicLessonRouteImport } from './routes/databricks/$topic/$lesson'
 import { Route as DockerAdvancedTopicRouteImport } from './routes/docker/advanced/$topic'
 import { Route as DockerFoundationsTopicRouteImport } from './routes/docker/foundations/$topic'
 import { Route as DockerNetworkingTopicRouteImport } from './routes/docker/networking/$topic'
@@ -57,6 +63,8 @@ import { Route as PatternsPatternLessonRouteImport } from './routes/patterns/$pa
 import { Route as PatternsCategoryCategoryRouteImport } from './routes/patterns/category/$category'
 import { Route as PythonTopicIndexRouteImport } from './routes/python/$topic/index'
 import { Route as PythonTopicLessonRouteImport } from './routes/python/$topic/$lesson'
+import { Route as RustTopicIndexRouteImport } from './routes/rust/$topic/index'
+import { Route as RustTopicLessonRouteImport } from './routes/rust/$topic/$lesson'
 import { Route as SqlFoundationsTopicRouteImport } from './routes/sql/foundations/$topic'
 import { Route as SqlQueryingTopicRouteImport } from './routes/sql/querying/$topic'
 import { Route as SqlSpecializedTopicRouteImport } from './routes/sql/specialized/$topic'
@@ -64,6 +72,8 @@ import { Route as SqlWindowFunctionsTopicRouteImport } from './routes/sql/window
 import { Route as SystemDesignDistributedSystemsTopicRouteImport } from './routes/system-design/distributed-systems/$topic'
 import { Route as SystemDesignFoundationsTopicRouteImport } from './routes/system-design/foundations/$topic'
 import { Route as SystemDesignFundamentalsTopicRouteImport } from './routes/system-design/fundamentals/$topic'
+import { Route as TransformersTopicIndexRouteImport } from './routes/transformers/$topic/index'
+import { Route as TransformersTopicLessonRouteImport } from './routes/transformers/$topic/$lesson'
 import { Route as WebScrapingFoundationsTopicRouteImport } from './routes/web-scraping/foundations/$topic'
 import { Route as DataWarehousesCloudWarehousesTopicIndexRouteImport } from './routes/data-warehouses/cloud-warehouses/$topic/index'
 import { Route as DataWarehousesCloudWarehousesTopicLessonRouteImport } from './routes/data-warehouses/cloud-warehouses/$topic/$lesson'
@@ -163,6 +173,11 @@ const DataWarehousesIndexRoute = DataWarehousesIndexRouteImport.update({
   path: '/data-warehouses/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatabricksIndexRoute = DatabricksIndexRouteImport.update({
+  id: '/databricks/',
+  path: '/databricks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DockerIndexRoute = DockerIndexRouteImport.update({
   id: '/docker/',
   path: '/docker/',
@@ -203,6 +218,11 @@ const PythonIndexRoute = PythonIndexRouteImport.update({
   path: '/python/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RustIndexRoute = RustIndexRouteImport.update({
+  id: '/rust/',
+  path: '/rust/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandboxPythonRoute = SandboxPythonRouteImport.update({
   id: '/sandbox/python',
   path: '/sandbox/python',
@@ -226,6 +246,16 @@ const TerraformIndexRoute = TerraformIndexRouteImport.update({
 const TracksTrackRoute = TracksTrackRouteImport.update({
   id: '/tracks/$track',
   path: '/tracks/$track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransformersIndexRoute = TransformersIndexRouteImport.update({
+  id: '/transformers/',
+  path: '/transformers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransformersTopicRoute = TransformersTopicRouteImport.update({
+  id: '/transformers/$topic',
+  path: '/transformers/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WebScrapingIndexRoute = WebScrapingIndexRouteImport.update({
@@ -280,6 +310,16 @@ const DataWarehousesFoundationsTopicRoute =
     path: '/data-warehouses/foundations/$topic',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DatabricksTopicIndexRoute = DatabricksTopicIndexRouteImport.update({
+  id: '/databricks/$topic/',
+  path: '/databricks/$topic/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatabricksTopicLessonRoute = DatabricksTopicLessonRouteImport.update({
+  id: '/databricks/$topic/$lesson',
+  path: '/databricks/$topic/$lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DockerAdvancedTopicRoute = DockerAdvancedTopicRouteImport.update({
   id: '/docker/advanced/$topic',
   path: '/docker/advanced/$topic',
@@ -347,6 +387,16 @@ const PythonTopicLessonRoute = PythonTopicLessonRouteImport.update({
   path: '/python/$topic/$lesson',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RustTopicIndexRoute = RustTopicIndexRouteImport.update({
+  id: '/rust/$topic/',
+  path: '/rust/$topic/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RustTopicLessonRoute = RustTopicLessonRouteImport.update({
+  id: '/rust/$topic/$lesson',
+  path: '/rust/$topic/$lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SqlFoundationsTopicRoute = SqlFoundationsTopicRouteImport.update({
   id: '/sql/foundations/$topic',
   path: '/sql/foundations/$topic',
@@ -385,6 +435,16 @@ const SystemDesignFundamentalsTopicRoute =
     path: '/system-design/fundamentals/$topic',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TransformersTopicIndexRoute = TransformersTopicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TransformersTopicRoute,
+} as any)
+const TransformersTopicLessonRoute = TransformersTopicLessonRouteImport.update({
+  id: '/$lesson',
+  path: '/$lesson',
+  getParentRoute: () => TransformersTopicRoute,
+} as any)
 const WebScrapingFoundationsTopicRoute =
   WebScrapingFoundationsTopicRouteImport.update({
     id: '/web-scraping/foundations/$topic',
@@ -584,25 +644,30 @@ export interface FileRoutesByFullPath {
   '/patterns/$pattern': typeof PatternsPatternRouteWithChildren
   '/sandbox/python': typeof SandboxPythonRoute
   '/tracks/$track': typeof TracksTrackRoute
+  '/transformers/$topic': typeof TransformersTopicRouteWithChildren
   '/ai-engineering/': typeof AiEngineeringIndexRoute
   '/aws-cloud-practitioner/': typeof AwsCloudPractitionerIndexRoute
   '/data-engineering/': typeof DataEngineeringIndexRoute
   '/data-warehouses/': typeof DataWarehousesIndexRoute
+  '/databricks/': typeof DatabricksIndexRoute
   '/docker/': typeof DockerIndexRoute
   '/git-github/': typeof GitGithubIndexRoute
   '/mongodb/': typeof MongodbIndexRoute
   '/pandas/': typeof PandasIndexRoute
   '/patterns/': typeof PatternsIndexRoute
   '/python/': typeof PythonIndexRoute
+  '/rust/': typeof RustIndexRoute
   '/sql/': typeof SqlIndexRoute
   '/system-design/': typeof SystemDesignIndexRoute
   '/terraform/': typeof TerraformIndexRoute
+  '/transformers/': typeof TransformersIndexRoute
   '/web-scraping/': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
   '/data-engineering/$topic/$lesson': typeof DataEngineeringTopicLessonRoute
   '/data-warehouses/cloud-warehouses/$topic': typeof DataWarehousesCloudWarehousesTopicRouteWithChildren
   '/data-warehouses/foundations/$topic': typeof DataWarehousesFoundationsTopicRouteWithChildren
+  '/databricks/$topic/$lesson': typeof DatabricksTopicLessonRoute
   '/docker/advanced/$topic': typeof DockerAdvancedTopicRouteWithChildren
   '/docker/foundations/$topic': typeof DockerFoundationsTopicRouteWithChildren
   '/docker/networking/$topic': typeof DockerNetworkingTopicRouteWithChildren
@@ -612,6 +677,7 @@ export interface FileRoutesByFullPath {
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
   '/patterns/category/$category': typeof PatternsCategoryCategoryRoute
   '/python/$topic/$lesson': typeof PythonTopicLessonRoute
+  '/rust/$topic/$lesson': typeof RustTopicLessonRoute
   '/sql/foundations/$topic': typeof SqlFoundationsTopicRouteWithChildren
   '/sql/querying/$topic': typeof SqlQueryingTopicRouteWithChildren
   '/sql/specialized/$topic': typeof SqlSpecializedTopicRouteWithChildren
@@ -619,14 +685,18 @@ export interface FileRoutesByFullPath {
   '/system-design/distributed-systems/$topic': typeof SystemDesignDistributedSystemsTopicRouteWithChildren
   '/system-design/foundations/$topic': typeof SystemDesignFoundationsTopicRouteWithChildren
   '/system-design/fundamentals/$topic': typeof SystemDesignFundamentalsTopicRouteWithChildren
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/web-scraping/foundations/$topic': typeof WebScrapingFoundationsTopicRouteWithChildren
   '/ai-engineering/$topic/': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic/': typeof DataEngineeringTopicIndexRoute
+  '/databricks/$topic/': typeof DatabricksTopicIndexRoute
   '/mongodb/$topic/': typeof MongodbTopicIndexRoute
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
   '/python/$topic/': typeof PythonTopicIndexRoute
+  '/rust/$topic/': typeof RustTopicIndexRoute
+  '/transformers/$topic/': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -671,31 +741,40 @@ export interface FileRoutesByTo {
   '/aws-cloud-practitioner': typeof AwsCloudPractitionerIndexRoute
   '/data-engineering': typeof DataEngineeringIndexRoute
   '/data-warehouses': typeof DataWarehousesIndexRoute
+  '/databricks': typeof DatabricksIndexRoute
   '/docker': typeof DockerIndexRoute
   '/git-github': typeof GitGithubIndexRoute
   '/mongodb': typeof MongodbIndexRoute
   '/pandas': typeof PandasIndexRoute
   '/patterns': typeof PatternsIndexRoute
   '/python': typeof PythonIndexRoute
+  '/rust': typeof RustIndexRoute
   '/sql': typeof SqlIndexRoute
   '/system-design': typeof SystemDesignIndexRoute
   '/terraform': typeof TerraformIndexRoute
+  '/transformers': typeof TransformersIndexRoute
   '/web-scraping': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
   '/data-engineering/$topic/$lesson': typeof DataEngineeringTopicLessonRoute
+  '/databricks/$topic/$lesson': typeof DatabricksTopicLessonRoute
   '/mongodb/$topic/$lesson': typeof MongodbTopicLessonRoute
   '/pandas/$topic/$lesson': typeof PandasTopicLessonRoute
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
   '/patterns/category/$category': typeof PatternsCategoryCategoryRoute
   '/python/$topic/$lesson': typeof PythonTopicLessonRoute
+  '/rust/$topic/$lesson': typeof RustTopicLessonRoute
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/ai-engineering/$topic': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic': typeof DataEngineeringTopicIndexRoute
+  '/databricks/$topic': typeof DatabricksTopicIndexRoute
   '/mongodb/$topic': typeof MongodbTopicIndexRoute
   '/pandas/$topic': typeof PandasTopicIndexRoute
   '/patterns/$pattern': typeof PatternsPatternIndexRoute
   '/python/$topic': typeof PythonTopicIndexRoute
+  '/rust/$topic': typeof RustTopicIndexRoute
+  '/transformers/$topic': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -742,25 +821,30 @@ export interface FileRoutesById {
   '/patterns/$pattern': typeof PatternsPatternRouteWithChildren
   '/sandbox/python': typeof SandboxPythonRoute
   '/tracks/$track': typeof TracksTrackRoute
+  '/transformers/$topic': typeof TransformersTopicRouteWithChildren
   '/ai-engineering/': typeof AiEngineeringIndexRoute
   '/aws-cloud-practitioner/': typeof AwsCloudPractitionerIndexRoute
   '/data-engineering/': typeof DataEngineeringIndexRoute
   '/data-warehouses/': typeof DataWarehousesIndexRoute
+  '/databricks/': typeof DatabricksIndexRoute
   '/docker/': typeof DockerIndexRoute
   '/git-github/': typeof GitGithubIndexRoute
   '/mongodb/': typeof MongodbIndexRoute
   '/pandas/': typeof PandasIndexRoute
   '/patterns/': typeof PatternsIndexRoute
   '/python/': typeof PythonIndexRoute
+  '/rust/': typeof RustIndexRoute
   '/sql/': typeof SqlIndexRoute
   '/system-design/': typeof SystemDesignIndexRoute
   '/terraform/': typeof TerraformIndexRoute
+  '/transformers/': typeof TransformersIndexRoute
   '/web-scraping/': typeof WebScrapingIndexRoute
   '/ai-engineering/$topic/$lesson': typeof AiEngineeringTopicLessonRoute
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
   '/data-engineering/$topic/$lesson': typeof DataEngineeringTopicLessonRoute
   '/data-warehouses/cloud-warehouses/$topic': typeof DataWarehousesCloudWarehousesTopicRouteWithChildren
   '/data-warehouses/foundations/$topic': typeof DataWarehousesFoundationsTopicRouteWithChildren
+  '/databricks/$topic/$lesson': typeof DatabricksTopicLessonRoute
   '/docker/advanced/$topic': typeof DockerAdvancedTopicRouteWithChildren
   '/docker/foundations/$topic': typeof DockerFoundationsTopicRouteWithChildren
   '/docker/networking/$topic': typeof DockerNetworkingTopicRouteWithChildren
@@ -770,6 +854,7 @@ export interface FileRoutesById {
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
   '/patterns/category/$category': typeof PatternsCategoryCategoryRoute
   '/python/$topic/$lesson': typeof PythonTopicLessonRoute
+  '/rust/$topic/$lesson': typeof RustTopicLessonRoute
   '/sql/foundations/$topic': typeof SqlFoundationsTopicRouteWithChildren
   '/sql/querying/$topic': typeof SqlQueryingTopicRouteWithChildren
   '/sql/specialized/$topic': typeof SqlSpecializedTopicRouteWithChildren
@@ -777,14 +862,18 @@ export interface FileRoutesById {
   '/system-design/distributed-systems/$topic': typeof SystemDesignDistributedSystemsTopicRouteWithChildren
   '/system-design/foundations/$topic': typeof SystemDesignFoundationsTopicRouteWithChildren
   '/system-design/fundamentals/$topic': typeof SystemDesignFundamentalsTopicRouteWithChildren
+  '/transformers/$topic/$lesson': typeof TransformersTopicLessonRoute
   '/web-scraping/foundations/$topic': typeof WebScrapingFoundationsTopicRouteWithChildren
   '/ai-engineering/$topic/': typeof AiEngineeringTopicIndexRoute
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic/': typeof DataEngineeringTopicIndexRoute
+  '/databricks/$topic/': typeof DatabricksTopicIndexRoute
   '/mongodb/$topic/': typeof MongodbTopicIndexRoute
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
   '/python/$topic/': typeof PythonTopicIndexRoute
+  '/rust/$topic/': typeof RustTopicIndexRoute
+  '/transformers/$topic/': typeof TransformersTopicIndexRoute
   '/data-warehouses/cloud-warehouses/$topic/$lesson': typeof DataWarehousesCloudWarehousesTopicLessonRoute
   '/data-warehouses/foundations/$topic/$lesson': typeof DataWarehousesFoundationsTopicLessonRoute
   '/docker/advanced/$topic/$lesson': typeof DockerAdvancedTopicLessonRoute
@@ -832,25 +921,30 @@ export interface FileRouteTypes {
     | '/patterns/$pattern'
     | '/sandbox/python'
     | '/tracks/$track'
+    | '/transformers/$topic'
     | '/ai-engineering/'
     | '/aws-cloud-practitioner/'
     | '/data-engineering/'
     | '/data-warehouses/'
+    | '/databricks/'
     | '/docker/'
     | '/git-github/'
     | '/mongodb/'
     | '/pandas/'
     | '/patterns/'
     | '/python/'
+    | '/rust/'
     | '/sql/'
     | '/system-design/'
     | '/terraform/'
+    | '/transformers/'
     | '/web-scraping/'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
     | '/data-engineering/$topic/$lesson'
     | '/data-warehouses/cloud-warehouses/$topic'
     | '/data-warehouses/foundations/$topic'
+    | '/databricks/$topic/$lesson'
     | '/docker/advanced/$topic'
     | '/docker/foundations/$topic'
     | '/docker/networking/$topic'
@@ -860,6 +954,7 @@ export interface FileRouteTypes {
     | '/patterns/$pattern/$lesson'
     | '/patterns/category/$category'
     | '/python/$topic/$lesson'
+    | '/rust/$topic/$lesson'
     | '/sql/foundations/$topic'
     | '/sql/querying/$topic'
     | '/sql/specialized/$topic'
@@ -867,14 +962,18 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic'
     | '/system-design/foundations/$topic'
     | '/system-design/fundamentals/$topic'
+    | '/transformers/$topic/$lesson'
     | '/web-scraping/foundations/$topic'
     | '/ai-engineering/$topic/'
     | '/aws-cloud-practitioner/$topic/'
     | '/data-engineering/$topic/'
+    | '/databricks/$topic/'
     | '/mongodb/$topic/'
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
     | '/python/$topic/'
+    | '/rust/$topic/'
+    | '/transformers/$topic/'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -919,31 +1018,40 @@ export interface FileRouteTypes {
     | '/aws-cloud-practitioner'
     | '/data-engineering'
     | '/data-warehouses'
+    | '/databricks'
     | '/docker'
     | '/git-github'
     | '/mongodb'
     | '/pandas'
     | '/patterns'
     | '/python'
+    | '/rust'
     | '/sql'
     | '/system-design'
     | '/terraform'
+    | '/transformers'
     | '/web-scraping'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
     | '/data-engineering/$topic/$lesson'
+    | '/databricks/$topic/$lesson'
     | '/mongodb/$topic/$lesson'
     | '/pandas/$topic/$lesson'
     | '/patterns/$pattern/$lesson'
     | '/patterns/category/$category'
     | '/python/$topic/$lesson'
+    | '/rust/$topic/$lesson'
+    | '/transformers/$topic/$lesson'
     | '/ai-engineering/$topic'
     | '/aws-cloud-practitioner/$topic'
     | '/data-engineering/$topic'
+    | '/databricks/$topic'
     | '/mongodb/$topic'
     | '/pandas/$topic'
     | '/patterns/$pattern'
     | '/python/$topic'
+    | '/rust/$topic'
+    | '/transformers/$topic'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -989,25 +1097,30 @@ export interface FileRouteTypes {
     | '/patterns/$pattern'
     | '/sandbox/python'
     | '/tracks/$track'
+    | '/transformers/$topic'
     | '/ai-engineering/'
     | '/aws-cloud-practitioner/'
     | '/data-engineering/'
     | '/data-warehouses/'
+    | '/databricks/'
     | '/docker/'
     | '/git-github/'
     | '/mongodb/'
     | '/pandas/'
     | '/patterns/'
     | '/python/'
+    | '/rust/'
     | '/sql/'
     | '/system-design/'
     | '/terraform/'
+    | '/transformers/'
     | '/web-scraping/'
     | '/ai-engineering/$topic/$lesson'
     | '/aws-cloud-practitioner/$topic/$lesson'
     | '/data-engineering/$topic/$lesson'
     | '/data-warehouses/cloud-warehouses/$topic'
     | '/data-warehouses/foundations/$topic'
+    | '/databricks/$topic/$lesson'
     | '/docker/advanced/$topic'
     | '/docker/foundations/$topic'
     | '/docker/networking/$topic'
@@ -1017,6 +1130,7 @@ export interface FileRouteTypes {
     | '/patterns/$pattern/$lesson'
     | '/patterns/category/$category'
     | '/python/$topic/$lesson'
+    | '/rust/$topic/$lesson'
     | '/sql/foundations/$topic'
     | '/sql/querying/$topic'
     | '/sql/specialized/$topic'
@@ -1024,14 +1138,18 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic'
     | '/system-design/foundations/$topic'
     | '/system-design/fundamentals/$topic'
+    | '/transformers/$topic/$lesson'
     | '/web-scraping/foundations/$topic'
     | '/ai-engineering/$topic/'
     | '/aws-cloud-practitioner/$topic/'
     | '/data-engineering/$topic/'
+    | '/databricks/$topic/'
     | '/mongodb/$topic/'
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
     | '/python/$topic/'
+    | '/rust/$topic/'
+    | '/transformers/$topic/'
     | '/data-warehouses/cloud-warehouses/$topic/$lesson'
     | '/data-warehouses/foundations/$topic/$lesson'
     | '/docker/advanced/$topic/$lesson'
@@ -1078,22 +1196,27 @@ export interface RootRouteChildren {
   PatternsPatternRoute: typeof PatternsPatternRouteWithChildren
   SandboxPythonRoute: typeof SandboxPythonRoute
   TracksTrackRoute: typeof TracksTrackRoute
+  TransformersTopicRoute: typeof TransformersTopicRouteWithChildren
   AiEngineeringIndexRoute: typeof AiEngineeringIndexRoute
   AwsCloudPractitionerIndexRoute: typeof AwsCloudPractitionerIndexRoute
   DataEngineeringIndexRoute: typeof DataEngineeringIndexRoute
   DataWarehousesIndexRoute: typeof DataWarehousesIndexRoute
+  DatabricksIndexRoute: typeof DatabricksIndexRoute
   DockerIndexRoute: typeof DockerIndexRoute
   GitGithubIndexRoute: typeof GitGithubIndexRoute
   MongodbIndexRoute: typeof MongodbIndexRoute
   PandasIndexRoute: typeof PandasIndexRoute
   PatternsIndexRoute: typeof PatternsIndexRoute
   PythonIndexRoute: typeof PythonIndexRoute
+  RustIndexRoute: typeof RustIndexRoute
   SqlIndexRoute: typeof SqlIndexRoute
   SystemDesignIndexRoute: typeof SystemDesignIndexRoute
   TerraformIndexRoute: typeof TerraformIndexRoute
+  TransformersIndexRoute: typeof TransformersIndexRoute
   WebScrapingIndexRoute: typeof WebScrapingIndexRoute
   DataWarehousesCloudWarehousesTopicRoute: typeof DataWarehousesCloudWarehousesTopicRouteWithChildren
   DataWarehousesFoundationsTopicRoute: typeof DataWarehousesFoundationsTopicRouteWithChildren
+  DatabricksTopicLessonRoute: typeof DatabricksTopicLessonRoute
   DockerAdvancedTopicRoute: typeof DockerAdvancedTopicRouteWithChildren
   DockerFoundationsTopicRoute: typeof DockerFoundationsTopicRouteWithChildren
   DockerNetworkingTopicRoute: typeof DockerNetworkingTopicRouteWithChildren
@@ -1101,6 +1224,7 @@ export interface RootRouteChildren {
   PandasTopicLessonRoute: typeof PandasTopicLessonRoute
   PatternsCategoryCategoryRoute: typeof PatternsCategoryCategoryRoute
   PythonTopicLessonRoute: typeof PythonTopicLessonRoute
+  RustTopicLessonRoute: typeof RustTopicLessonRoute
   SqlFoundationsTopicRoute: typeof SqlFoundationsTopicRouteWithChildren
   SqlQueryingTopicRoute: typeof SqlQueryingTopicRouteWithChildren
   SqlSpecializedTopicRoute: typeof SqlSpecializedTopicRouteWithChildren
@@ -1109,8 +1233,10 @@ export interface RootRouteChildren {
   SystemDesignFoundationsTopicRoute: typeof SystemDesignFoundationsTopicRouteWithChildren
   SystemDesignFundamentalsTopicRoute: typeof SystemDesignFundamentalsTopicRouteWithChildren
   WebScrapingFoundationsTopicRoute: typeof WebScrapingFoundationsTopicRouteWithChildren
+  DatabricksTopicIndexRoute: typeof DatabricksTopicIndexRoute
   PandasTopicIndexRoute: typeof PandasTopicIndexRoute
   PythonTopicIndexRoute: typeof PythonTopicIndexRoute
+  RustTopicIndexRoute: typeof RustTopicIndexRoute
   WebScrapingAutomationTopicIndexRoute: typeof WebScrapingAutomationTopicIndexRoute
   WebScrapingScaleTopicIndexRoute: typeof WebScrapingScaleTopicIndexRoute
 }
@@ -1208,6 +1334,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataWarehousesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/databricks/': {
+      id: '/databricks/'
+      path: '/databricks'
+      fullPath: '/databricks/'
+      preLoaderRoute: typeof DatabricksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docker/': {
       id: '/docker/'
       path: '/docker'
@@ -1264,6 +1397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PythonIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rust/': {
+      id: '/rust/'
+      path: '/rust'
+      fullPath: '/rust/'
+      preLoaderRoute: typeof RustIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandbox/python': {
       id: '/sandbox/python'
       path: '/sandbox/python'
@@ -1297,6 +1437,20 @@ declare module '@tanstack/react-router' {
       path: '/tracks/$track'
       fullPath: '/tracks/$track'
       preLoaderRoute: typeof TracksTrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transformers/': {
+      id: '/transformers/'
+      path: '/transformers'
+      fullPath: '/transformers/'
+      preLoaderRoute: typeof TransformersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transformers/$topic': {
+      id: '/transformers/$topic'
+      path: '/transformers/$topic'
+      fullPath: '/transformers/$topic'
+      preLoaderRoute: typeof TransformersTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/web-scraping/': {
@@ -1360,6 +1514,20 @@ declare module '@tanstack/react-router' {
       path: '/data-warehouses/foundations/$topic'
       fullPath: '/data-warehouses/foundations/$topic'
       preLoaderRoute: typeof DataWarehousesFoundationsTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/databricks/$topic/': {
+      id: '/databricks/$topic/'
+      path: '/databricks/$topic'
+      fullPath: '/databricks/$topic/'
+      preLoaderRoute: typeof DatabricksTopicIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/databricks/$topic/$lesson': {
+      id: '/databricks/$topic/$lesson'
+      path: '/databricks/$topic/$lesson'
+      fullPath: '/databricks/$topic/$lesson'
+      preLoaderRoute: typeof DatabricksTopicLessonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docker/advanced/$topic': {
@@ -1453,6 +1621,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PythonTopicLessonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rust/$topic/': {
+      id: '/rust/$topic/'
+      path: '/rust/$topic'
+      fullPath: '/rust/$topic/'
+      preLoaderRoute: typeof RustTopicIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rust/$topic/$lesson': {
+      id: '/rust/$topic/$lesson'
+      path: '/rust/$topic/$lesson'
+      fullPath: '/rust/$topic/$lesson'
+      preLoaderRoute: typeof RustTopicLessonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sql/foundations/$topic': {
       id: '/sql/foundations/$topic'
       path: '/sql/foundations/$topic'
@@ -1501,6 +1683,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/system-design/fundamentals/$topic'
       preLoaderRoute: typeof SystemDesignFundamentalsTopicRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/transformers/$topic/': {
+      id: '/transformers/$topic/'
+      path: '/'
+      fullPath: '/transformers/$topic/'
+      preLoaderRoute: typeof TransformersTopicIndexRouteImport
+      parentRoute: typeof TransformersTopicRoute
+    }
+    '/transformers/$topic/$lesson': {
+      id: '/transformers/$topic/$lesson'
+      path: '/$lesson'
+      fullPath: '/transformers/$topic/$lesson'
+      preLoaderRoute: typeof TransformersTopicLessonRouteImport
+      parentRoute: typeof TransformersTopicRoute
     }
     '/web-scraping/foundations/$topic': {
       id: '/web-scraping/foundations/$topic'
@@ -1792,6 +1988,19 @@ const PatternsPatternRouteWithChildren = PatternsPatternRoute._addFileChildren(
   PatternsPatternRouteChildren,
 )
 
+interface TransformersTopicRouteChildren {
+  TransformersTopicLessonRoute: typeof TransformersTopicLessonRoute
+  TransformersTopicIndexRoute: typeof TransformersTopicIndexRoute
+}
+
+const TransformersTopicRouteChildren: TransformersTopicRouteChildren = {
+  TransformersTopicLessonRoute: TransformersTopicLessonRoute,
+  TransformersTopicIndexRoute: TransformersTopicIndexRoute,
+}
+
+const TransformersTopicRouteWithChildren =
+  TransformersTopicRoute._addFileChildren(TransformersTopicRouteChildren)
+
 interface DataWarehousesCloudWarehousesTopicRouteChildren {
   DataWarehousesCloudWarehousesTopicLessonRoute: typeof DataWarehousesCloudWarehousesTopicLessonRoute
   DataWarehousesCloudWarehousesTopicIndexRoute: typeof DataWarehousesCloudWarehousesTopicIndexRoute
@@ -2029,24 +2238,29 @@ const rootRouteChildren: RootRouteChildren = {
   PatternsPatternRoute: PatternsPatternRouteWithChildren,
   SandboxPythonRoute: SandboxPythonRoute,
   TracksTrackRoute: TracksTrackRoute,
+  TransformersTopicRoute: TransformersTopicRouteWithChildren,
   AiEngineeringIndexRoute: AiEngineeringIndexRoute,
   AwsCloudPractitionerIndexRoute: AwsCloudPractitionerIndexRoute,
   DataEngineeringIndexRoute: DataEngineeringIndexRoute,
   DataWarehousesIndexRoute: DataWarehousesIndexRoute,
+  DatabricksIndexRoute: DatabricksIndexRoute,
   DockerIndexRoute: DockerIndexRoute,
   GitGithubIndexRoute: GitGithubIndexRoute,
   MongodbIndexRoute: MongodbIndexRoute,
   PandasIndexRoute: PandasIndexRoute,
   PatternsIndexRoute: PatternsIndexRoute,
   PythonIndexRoute: PythonIndexRoute,
+  RustIndexRoute: RustIndexRoute,
   SqlIndexRoute: SqlIndexRoute,
   SystemDesignIndexRoute: SystemDesignIndexRoute,
   TerraformIndexRoute: TerraformIndexRoute,
+  TransformersIndexRoute: TransformersIndexRoute,
   WebScrapingIndexRoute: WebScrapingIndexRoute,
   DataWarehousesCloudWarehousesTopicRoute:
     DataWarehousesCloudWarehousesTopicRouteWithChildren,
   DataWarehousesFoundationsTopicRoute:
     DataWarehousesFoundationsTopicRouteWithChildren,
+  DatabricksTopicLessonRoute: DatabricksTopicLessonRoute,
   DockerAdvancedTopicRoute: DockerAdvancedTopicRouteWithChildren,
   DockerFoundationsTopicRoute: DockerFoundationsTopicRouteWithChildren,
   DockerNetworkingTopicRoute: DockerNetworkingTopicRouteWithChildren,
@@ -2054,6 +2268,7 @@ const rootRouteChildren: RootRouteChildren = {
   PandasTopicLessonRoute: PandasTopicLessonRoute,
   PatternsCategoryCategoryRoute: PatternsCategoryCategoryRoute,
   PythonTopicLessonRoute: PythonTopicLessonRoute,
+  RustTopicLessonRoute: RustTopicLessonRoute,
   SqlFoundationsTopicRoute: SqlFoundationsTopicRouteWithChildren,
   SqlQueryingTopicRoute: SqlQueryingTopicRouteWithChildren,
   SqlSpecializedTopicRoute: SqlSpecializedTopicRouteWithChildren,
@@ -2066,8 +2281,10 @@ const rootRouteChildren: RootRouteChildren = {
     SystemDesignFundamentalsTopicRouteWithChildren,
   WebScrapingFoundationsTopicRoute:
     WebScrapingFoundationsTopicRouteWithChildren,
+  DatabricksTopicIndexRoute: DatabricksTopicIndexRoute,
   PandasTopicIndexRoute: PandasTopicIndexRoute,
   PythonTopicIndexRoute: PythonTopicIndexRoute,
+  RustTopicIndexRoute: RustTopicIndexRoute,
   WebScrapingAutomationTopicIndexRoute: WebScrapingAutomationTopicIndexRoute,
   WebScrapingScaleTopicIndexRoute: WebScrapingScaleTopicIndexRoute,
 }

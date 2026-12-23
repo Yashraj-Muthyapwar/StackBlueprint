@@ -9,7 +9,7 @@ import { Fence, LabelChip, Panel, Person, Pill, T, Tag, type Tone } from "../glo
    Amber is the company side, mint is AWS. Static Tailwind classes only.
    --------------------------------------------------------------------- */
 
-function Doc({ x, y, tone, delay = 0.3 }: { x: number; y: number; tone: Tone; delay?: number }) {
+export function Doc({ x, y, tone, delay = 0.3 }: { x: number; y: number; tone: Tone; delay?: number }) {
   return (
     <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} style={{ transformBox: "fill-box", transformOrigin: "center" }} transition={{ delay, type: "spring", stiffness: 220, damping: 13 }}>
       <rect x={x - 13} y={y - 17} width="26" height="34" rx="4" className={T[tone].ink} strokeWidth="2" />
@@ -20,7 +20,7 @@ function Doc({ x, y, tone, delay = 0.3 }: { x: number; y: number; tone: Tone; de
   );
 }
 
-function Tick({ cx, cy, delay = 0.4, bad = false }: { cx: number; cy: number; delay?: number; bad?: boolean }) {
+export function Tick({ cx, cy, delay = 0.4, bad = false }: { cx: number; cy: number; delay?: number; bad?: boolean }) {
   return (
     <motion.g initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} style={{ transformBox: "fill-box", transformOrigin: "center" }} transition={{ delay, type: "spring", stiffness: 260, damping: 12 }}>
       <circle cx={cx} cy={cy} r="9" className={bad ? "fill-red-500/20 stroke-red-500" : "fill-mint/20 stroke-mint"} strokeWidth="1.8" />
@@ -33,7 +33,7 @@ function Tick({ cx, cy, delay = 0.4, bad = false }: { cx: number; cy: number; de
   );
 }
 
-function Line({ d, tone, delay = 0.3, dashed = true }: { d: string; tone: Tone; delay?: number; dashed?: boolean }) {
+export function Line({ d, tone, delay = 0.3, dashed = true }: { d: string; tone: Tone; delay?: number; dashed?: boolean }) {
   return <motion.path d={d} className={`fill-none ${T[tone].line}`} strokeWidth="2" strokeDasharray={dashed ? "5 5" : undefined} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay, duration: 0.6 }} />;
 }
 

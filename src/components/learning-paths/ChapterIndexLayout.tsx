@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight, Activity } from "lucide-react";
+import { ChapterProgressBar } from "./ChapterProgressBar";
 
 export interface ChapterIndexLayoutProps {
   trackTitle: string;
   trackPath: string;
+  completedCount?: number;
   topic: {
     slug: string;
     title: string;
@@ -12,7 +14,12 @@ export interface ChapterIndexLayoutProps {
   };
 }
 
-export function ChapterIndexLayout({ trackTitle, trackPath, topic }: ChapterIndexLayoutProps) {
+export function ChapterIndexLayout({
+  trackTitle,
+  trackPath,
+  topic,
+  completedCount,
+}: ChapterIndexLayoutProps) {
   if (!topic) {
     return (
       <div className="px-6 py-16 text-center text-muted-foreground">
@@ -55,6 +62,12 @@ export function ChapterIndexLayout({ trackTitle, trackPath, topic }: ChapterInde
           <p className="mt-4 max-w-2xl text-balance text-muted-foreground lg:text-lg">
             {topic.blurb}
           </p>
+        )}
+        {completedCount !== undefined && (
+          <ChapterProgressBar
+            completedCount={completedCount}
+            totalCount={topic.lessons?.length ?? 0}
+          />
         )}
 
         <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
