@@ -1,5 +1,5 @@
-import introToDatabricksImg from "@/images/databricks/Intro-to-databricks.jpg";
-import evolutionImg from "@/images/databricks/Evolution_of_Data_Architectures.jpg";
+import introToDatabricksImg from "@/images/databricks/foundations/Intro-to-databricks.jpg";
+import evolutionImg from "@/images/databricks/foundations/Evolution_of_Data_Architectures.jpg";
 import type { DatabricksModule } from "./types";
 
 export const fundamentals: DatabricksModule = {
