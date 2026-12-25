@@ -53,6 +53,8 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "data-warehouses/database-engines",
   "data-warehouses/oltp-vs-olap",
   "data-warehouses/organizing-data",
+  "databricks/databricks-evolution-of-data-architectures",
+  "databricks/databricks-what-is-databricks",
   "docker/basic-docker-commands",
   "docker/containers-vs-vms",
   "docker/docker-architecture",
