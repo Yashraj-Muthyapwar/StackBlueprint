@@ -281,7 +281,7 @@ function Stage({
   if (scene.render) {
     return (
       <div className="space-y-3">
-        {step.note && note}
+        {note}
         {scene.render(at, { still, live, wide, pause })}
       </div>
     );
