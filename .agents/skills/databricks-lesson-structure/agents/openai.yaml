@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Lesson Template"
+  short_description: "Write or format a Databricks lesson in the standard structure"
+  default_prompt: "Use $databricks-lesson-structure to build this Databricks lesson: definition, WHY, INTUITION with animation, HOW, EXAMPLE, TRADE-OFFS, practice notebook, takeaways, and quiz."
