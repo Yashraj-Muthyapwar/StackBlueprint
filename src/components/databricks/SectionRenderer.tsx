@@ -8,8 +8,9 @@ import type { DatabricksSection } from "@/lessons/databricks/types";
 
 import { ArchitectureCompare, EtlCompare } from "./fundamentals/CompareDiagrams";
 import { ArchitectureVisual } from "./fundamentals/ArchitectureVisual";
+import { DataLakeFlow, LakehouseTablesFlow, WarehouseFlow } from "./fundamentals/ArchitectureFlows";
 import { EtlFlow, InternalsFlow } from "./fundamentals/intro-scenes";
-import { InventoryFlow } from "./fundamentals/InventoryStory";
+import { InventoryFlow, StorageFlow } from "./fundamentals/InventoryStory";
 import { RawSalesFlow } from "./fundamentals/RawSalesFlow";
 import { LakehouseFlow } from "./fundamentals/LakehouseStory";
 import { ShuffleVisual } from "./fundamentals/ShuffleVisual";
@@ -18,6 +19,10 @@ const VISUALS = {
   "shared-pantry": LakehouseFlow,
   "run-internals": InternalsFlow,
   inventory: InventoryFlow,
+  "storage-three": StorageFlow,
+  "lake-flow": DataLakeFlow,
+  "warehouse-flow": WarehouseFlow,
+  "lakehouse-flow": LakehouseTablesFlow,
   "raw-sales": RawSalesFlow,
   "etl-flow": EtlFlow,
   architecture: ArchitectureVisual,

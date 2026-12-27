@@ -437,3 +437,15 @@ const scene: Scene = {
 export const InventoryFlow = ({ caption }: { caption: string }) => (
   <FlowPlayer scene={scene} caption={caption} />
 );
+
+/** The same story without the relational database, for the lesson that compares the other three. */
+const threeScene: Scene = {
+  ...scene,
+  title: "One retail inventory, three kinds of storage",
+  render: (at, state) => scene.render?.(at + 1, state),
+  steps: scene.steps.slice(1),
+};
+
+export const StorageFlow = ({ caption }: { caption: string }) => (
+  <FlowPlayer scene={threeScene} caption={caption} />
+);
