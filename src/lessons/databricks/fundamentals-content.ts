@@ -1,5 +1,6 @@
 import introToDatabricksImg from "@/images/databricks/foundations/Intro-to-databricks.jpg";
 import evolutionImg from "@/images/databricks/foundations/Evolution_of_Data_Architectures.jpg";
+import comparisonImg from "@/images/databricks/foundations/Data_Lake_vs_Data_Warehouse_vs_Data_Lakehouse.jpg";
 import type { DatabricksModule } from "./types";
 
 export const fundamentals: DatabricksModule = {
@@ -449,7 +450,7 @@ export const fundamentals: DatabricksModule = {
         {
           kind: "databricks-visual",
           id: "raw-sales",
-          caption: "The same example, one line at a time",
+          caption: "The same notebook, one cell at a time",
         },
         {
           kind: "prose",
@@ -592,6 +593,310 @@ export const fundamentals: DatabricksModule = {
               ],
               correctIndex: 2,
               explanation: "Two environments need extra pipelines and copies.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: "databricks-data-lake-vs-warehouse-vs-lakehouse",
+      title: "Data lake vs data warehouse vs lakehouse",
+      subtitle: "How the three architectures store data, and when to choose each.",
+      sections: [
+        {
+          kind: "prose",
+          heading: "",
+          body: [
+            "A `data lake` stores large volumes of data in diverse formats. A `data warehouse` organizes data for efficient analytical queries and business reporting. A `data lakehouse` combines the flexible storage of a data lake with the transactional reliability, governance and analytical capabilities of a data warehouse.",
+          ],
+        },
+        {
+          kind: "image",
+          src: comparisonImg,
+          alt: "Infographic comparing a data lake, a data warehouse and a data lakehouse: how data enters each, how it is stored and who uses it, followed by four steps that turn raw JSON orders into revenue per product",
+          caption: "Flexible storage meets reliable analytics",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: Two needs, two systems",
+          body: [
+            "Organizations require two fundamental capabilities: flexible and scalable data storage, and reliable analytical processing.",
+            "Traditional `data warehouses` provided reliable analytics but had less flexibility for diverse raw data. `Data lakes` provided flexible storage but lacked built-in transactional table management.",
+            "The `lakehouse` emerged to reduce the need to maintain two separate systems while supporting data engineering, analytics and machine learning workloads.",
+          ],
+        },
+        { kind: "prose", heading: "2. INTUITION: Three storage facilities", body: [] },
+        {
+          kind: "list",
+          heading: "The three models",
+          items: [
+            "**Data lake:** a storage facility that accepts different types of goods without requiring a fixed arrangement.",
+            "**Data warehouse:** an organized storage facility where goods follow a standardized structure for efficient retrieval.",
+            "**Data lakehouse:** a flexible storage facility with an intelligent management system that tracks inventory, enforces rules and enables efficient retrieval.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "storage-three",
+          caption: "Simplified comparison of the three architecture models",
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Inside each architecture",
+          body: [
+            "### Data lake",
+            "Data is stored as files in object storage, such as `Amazon S3` or `Azure Data Lake Storage` (ADLS). Processing engines interpret the structure of the data when they read it.",
+            "This provides flexibility, but a basic file-based lake does not independently provide table-level `ACID transactions` or version management.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "lake-flow",
+          caption: "Data lake: every format is stored first, and copies feed reporting",
+        },
+        {
+          kind: "prose",
+          body: [
+            "### Data warehouse",
+            "Data is generally transformed into defined table structures before or during loading. The warehouse uses query optimization, metadata and managed storage to execute analytical queries efficiently.",
+            "Modern warehouses can also support semi-structured data and external storage.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "warehouse-flow",
+          caption: "Data warehouse: data is shaped by ETL before reports use it",
+        },
+        {
+          kind: "prose",
+          body: [
+            "### Data lakehouse",
+            "A `lakehouse` adds a table management layer over object storage. In Databricks:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Cloud storage:** physically stores data files.",
+            "`Delta Lake`: provides transactional table management.",
+            "`Apache Spark` and `Photon`: execute data processing and analytical queries.",
+            "`Unity Catalog`: manages governance, permissions and lineage.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "lakehouse-flow",
+          caption: "Data lakehouse: tables and governance on the same storage",
+        },
+        {
+          kind: "callout",
+          tone: "info",
+          title: "The important distinction",
+          body: "`Delta Lake` provides database-like table reliability without requiring data to be stored in a separate proprietary warehouse.",
+        },
+        {
+          kind: "table",
+          caption: "Data lake, warehouse and lakehouse compared",
+          headers: ["Feature", "Data Lake", "Data Warehouse", "Data Lakehouse"],
+          rows: [
+            ["Structured data", "Yes", "Yes", "Yes"],
+            ["Semi-structured data", "Yes", "Supported by modern systems", "Yes"],
+            ["Unstructured data", "Yes", "Limited or external", "Yes"],
+            ["Schema approach", "Primarily on-read", "Primarily on-write", "Both"],
+            ["ACID transactions", "Not inherent", "Yes", "Yes, for transactional tables"],
+            ["BI analytics", "Requires query engine", "Excellent", "Supported"],
+            ["Machine learning", "Supported with compute", "Varies", "Supported"],
+            [
+              "Examples",
+              "S3, ADLS-based lakes",
+              "Snowflake, Redshift",
+              "Databricks with Delta Lake",
+            ],
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: Raw orders to revenue",
+          body: [
+            "Consider a retail company receiving raw customer order records in `JSON` format.",
+            "**Step 1: Create the raw records.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'data = [\n    \'{"order_id": 101, "product": "Laptop", "amount": 1200}\',\n    \'{"order_id": 102, "product": "Phone", "amount": 800}\',\n    \'{"order_id": 103, "product": "Laptop", "amount": 1500}\'\n]\n\nraw_df = spark.createDataFrame(\n    [(record,) for record in data],\n    ["raw_json"]\n)\n\nraw_df.show(truncate=False)',
+        },
+        {
+          kind: "prose",
+          body: [
+            "This simulates raw semi-structured data received from a data lake.",
+            "**Step 2: Parse the JSON.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'from pyspark.sql.functions import from_json, col\n\nschema = """\n    order_id INT,\n    product STRING,\n    amount INT\n"""\n\ndf = raw_df.select(\n    from_json(col("raw_json"), schema).alias("data")\n).select("data.*")\n\ndf.show()',
+        },
+        { kind: "prose", body: ["**Step 3: Store a Delta table.**"] },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'df.write.format("delta") \\\n    .mode("overwrite") \\\n    .saveAsTable("lakehouse_orders")',
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          title: "Overwrite replaces data",
+          body: "`Delta Lake` now provides transactional table management for these records. Use a dedicated learning table because `overwrite` replaces existing table data.",
+        },
+        { kind: "prose", body: ["**Step 4: Analyze with SQL.**"] },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nSELECT\n    product,\n    COUNT(*) AS total_orders,\n    SUM(amount) AS total_revenue\nFROM lakehouse_orders\nGROUP BY product;",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (2 rows)",
+          headers: ["product", "total_orders", "total_revenue"],
+          rows: [
+            ["Laptop", "2", "2700"],
+            ["Phone", "1", "800"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "This demonstrates how the `lakehouse` supports flexible data ingestion and structured analytics within the same environment.",
+          ],
+        },
+        { kind: "prose", heading: "5. TRADE-OFFS: Choosing an architecture", body: [] },
+        {
+          kind: "table",
+          caption: "When to use each, and the risk",
+          headers: ["Architecture", "When to use", "Engineering risk"],
+          rows: [
+            [
+              "Data Lake",
+              "Raw data archival, exploration and diverse file storage",
+              "Poor organization can create a data swamp",
+            ],
+            [
+              "Data Warehouse",
+              "SQL analytics, dashboards and structured reporting",
+              "Additional ingestion and transformation requirements",
+            ],
+            [
+              "Data Lakehouse",
+              "Combined ETL, streaming, analytics and AI workloads",
+              "Greater optimization and governance complexity",
+            ],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "A `lakehouse` is not automatically the best architecture for every organization. The correct choice depends on workload requirements, cost, existing infrastructure and operational complexity.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: [
+            "**Scenario:** A retail organization receives raw inventory records.",
+            "**Dataset**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Practice dataset",
+          code: 'data = [\n    \'{"id": 1, "category": "Electronics", "price": 500}\',\n    \'{"id": 2, "category": "Clothing", "price": 100}\',\n    \'{"id": 3, "category": "Electronics", "price": 800}\',\n    \'{"id": 4, "category": "Clothing", "price": 150}\'\n]',
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Create a DataFrame containing the raw `JSON` records.",
+            "Define a schema and parse the JSON.",
+            "Store the structured records in a Delta table named `lakehouse_inventory`.",
+            "Calculate the total price by category using `Spark SQL`.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, the dataset, one cell for each task and a check after each cell. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-03-data-lake-vs-warehouse-vs-lakehouse.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "A `data lake` stores any format as files, and engines apply structure when they read.",
+            "A `data warehouse` shapes data into tables first, for efficient analytical queries.",
+            "A `lakehouse` adds table management and governance over object storage.",
+            "In Databricks, cloud storage holds the files, `Delta Lake` manages tables, `Spark` and `Photon` process, and `Unity Catalog` governs.",
+            "Choose by workload, cost, existing infrastructure and operational complexity.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-data-lake-vs-warehouse-vs-lakehouse-output",
+              question:
+                "lakehouse_orders has two Laptop orders (1200, 1500) and one Phone order (800). What does the GROUP BY product query return?",
+              options: [
+                "Three rows, one per order",
+                "Two rows: Laptop with 2 orders and 2700, Phone with 1 order and 800",
+                "One row with 3 orders and 3500",
+                "Two rows: Laptop 1500 and Phone 800",
+              ],
+              correctIndex: 1,
+              explanation: "GROUP BY returns one row per product, with its count and sum.",
+            },
+            {
+              id: "databricks-data-lake-vs-warehouse-vs-lakehouse-approach",
+              question:
+                "A team must keep raw images and log files cheaply for later exploration, with no reporting yet. What fits?",
+              options: [
+                "A data warehouse",
+                "A data lake",
+                "A relational database",
+                "A dashboard tool",
+              ],
+              correctIndex: 1,
+              explanation: "A data lake accepts diverse files without a fixed table shape.",
+            },
+            {
+              id: "databricks-data-lake-vs-warehouse-vs-lakehouse-query",
+              question: "Which expression parses the raw_json column with a schema?",
+              options: [
+                'from_json(col("raw_json"), schema)',
+                'to_json(col("raw_json"), schema)',
+                'col("raw_json").cast(schema)',
+                'read_json("raw_json", schema)',
+              ],
+              correctIndex: 0,
+              explanation: "from_json turns a JSON string into a struct that follows the schema.",
+            },
+            {
+              id: "databricks-data-lake-vs-warehouse-vs-lakehouse-pitfall",
+              question: "What commonly turns a data lake into a data swamp?",
+              options: [
+                "Too many users",
+                "Poor organization of the stored data",
+                "Using object storage",
+                "Using SQL",
+              ],
+              correctIndex: 1,
+              explanation: "Without organization, people cannot find or trust the data.",
             },
           ],
         },
