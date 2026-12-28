@@ -72,13 +72,26 @@ export function SectionRenderer({
     case "prose":
       return (
         <section className="space-y-3">
-          <h2 className="lesson-section-title font-semibold tracking-tight">{section.heading}</h2>
+          {section.heading && (
+            <h2 className="lesson-section-title font-semibold tracking-tight">{section.heading}</h2>
+          )}
           {section.body.map((paragraph, index) => (
             <p key={index} className="lesson-prose text-muted-foreground">
               {inline(paragraph)}
             </p>
           ))}
         </section>
+      );
+    case "code":
+      return (
+        <figure className="overflow-hidden rounded-xl border border-hairline bg-slate-50 shadow-sm dark:bg-surface">
+          <figcaption className="border-b border-hairline px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            {section.caption}
+          </figcaption>
+          <pre className="lesson-code overflow-x-auto px-4 py-4 font-mono">
+            <code>{section.code}</code>
+          </pre>
+        </figure>
       );
     case "catalog-walkthrough":
       return <CatalogWalkthrough caption={section.caption} />;

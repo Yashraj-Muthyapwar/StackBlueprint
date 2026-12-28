@@ -1,10 +1,10 @@
 # StackBlueprint MongoDB track roadmap
 
-## Where the track stands
+## Starting point and first release
 
-The `/mongodb` track has three sections and 12 topic cards. Only **Introduction to NoSQL** has published lesson content. It gives learners a useful starting point: they follow a real Cycle Depot product from a relational row into a document, see fields vary across documents, and connect document shape to access patterns. The shared track layout, chapter layout, and progress controls already support the course.
+The track started with three sections, 12 topic cards, and one published lesson. **Introduction to NoSQL** follows a real Cycle Depot product from a relational row into a document, shows how fields vary across documents, and connects document shape to access patterns.
 
-The next step is to take the learner from that visual example to a real query on the same catalog. Today, two follow-up NoSQL lesson titles have no content, the other 11 topic cards are locked, and broad cards such as **Insert and Find Documents** leave array matching, projections, cursors, and counts without a clear place. Data modeling and Search also have no dedicated topic in the current track. Full Python integration belongs after learners can read shell queries and predict their results.
+The first three lessons now share the **MongoDB Foundations** chapter. Learners progress from the Cycle Depot visual to an Extended JSON document and then run a real query on the Atlas movie sample. The next release work is the shell lesson and the Cycle Depot catalog queries. Full Python integration follows once learners can read shell queries and predict their results.
 
 Keep the published lesson at `/mongodb/nosql-concepts/introduction-to-nosql` with its current completion ID. Keep a short comparison of database models in the introduction and defer a standalone CAP lesson to the advanced work on replica sets. Expand the track around what the learner can build at the end of each module.
 

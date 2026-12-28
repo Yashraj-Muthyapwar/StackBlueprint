@@ -3766,20 +3766,10 @@ export const roadmap: RoadmapCategory[] = [
         blurb: "Core NoSQL concepts, document architecture, and connection methods.",
         patterns: [
           unlockedMongoPattern(
-            "NoSQL Concepts",
+            "MongoDB Foundations",
             "nosql-concepts",
-            "Compare data models, inspect flexible documents, and choose from access patterns.",
-            ["Introduction to NoSQL", "Types of NoSQL Databases", "The CAP Theorem"],
-          ),
-          lockedPattern(
-            "Getting Started with Atlas",
-            "getting-started-atlas",
-            "Set up your first MongoDB cluster.",
-          ),
-          lockedPattern(
-            "The Document Model",
-            "document-model",
-            "Understand how MongoDB stores data as documents.",
+            "Compare data models, read BSON documents, and run your first query in Atlas.",
+            ["Introduction to NoSQL", "Documents, Collections, and BSON", "Atlas and Data Explorer"],
           ),
           lockedPattern(
             "Connecting via Shell",
