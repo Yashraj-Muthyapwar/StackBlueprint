@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQL Module Cheatsheet"
+  short_description: "Build or improve a one page SQL module cheatsheet"
+  default_prompt: "Use $sql-module-cheatsheet to create or improve this SQL module cheatsheet: card grid, simplified technical English, no hyphens, copyable snippets."

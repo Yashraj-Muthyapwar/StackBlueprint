@@ -3,7 +3,6 @@ import { CATEGORY_BY_SLUG } from "@/lessons/roadmap";
 import { TrackIndexLayout } from "@/components/learning-paths/TrackIndexLayout";
 import transformersLogo from "@/images/logos/transformers-logo.svg";
 
-
 export const Route = createFileRoute("/transformers/")({
   head: () => ({
     meta: [

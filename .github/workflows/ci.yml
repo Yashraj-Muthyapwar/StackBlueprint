@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Build
+    name: Typecheck, Rivet tests, and build
     runs-on: ubuntu-latest
 
     steps:
@@ -33,3 +33,15 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Rivet lint
+        run: npm run lint:rivet
+
+      - name: Rivet privacy and reliability tests
+        run: npm run test:rivet
+
+      - name: Production routes and security headers
+        run: npm run test:production

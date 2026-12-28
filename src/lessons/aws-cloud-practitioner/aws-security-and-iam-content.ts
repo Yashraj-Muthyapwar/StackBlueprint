@@ -409,10 +409,284 @@ terraform destroy   # Review it first to see what Terraform intends to delete, h
   ],
 };
 
+const iamPolicies: AwsLesson = {
+  slug: "iam-policies-and-least-privilege",
+  title: "IAM Policies and Least Privilege",
+  subtitle: "Understand how IAM policies control AWS permissions, how AWS evaluates access, and how to create a least-privilege policy using Terraform.",
+  sections: [
+    {
+      kind: "prose",
+      heading: "",
+      body: ["An **IAM policy** is a JSON document that defines which AWS actions are allowed or denied on specified resources."],
+    },
+    {
+      kind: "callout",
+      tone: "info",
+      title: "Principle of Least Privilege",
+      body: "Give users and services only the permissions they need to perform their tasks.",
+    },
+    {
+      kind: "prose",
+      heading: "1. WHY: Limiting what an identity can do",
+      body: ["For example, a developer who only needs to view EC2 instances should not automatically receive permission to terminate them."],
+    },
+    {
+      kind: "list",
+      heading: "Without properly restricted permissions",
+      items: [
+        "A developer might accidentally delete production resources.",
+        "Compromised credentials could provide excessive access.",
+        "Organizations may struggle to control access consistently.",
+      ],
+    },
+    { kind: "callout", tone: "info", title: "The benefit", body: "IAM policies help restrict access to required operations." },
+    { kind: "prose", heading: "2. INTUITION: A hotel key card", body: ["Think of a **hotel key card**:"] },
+    {
+      kind: "list",
+      heading: "",
+      items: [
+        "**IAM User:** The hotel guest.",
+        "**IAM Policy:** Rules defining which doors the card can open.",
+        "**Action:** Opening a door.",
+        "**Resource:** The specific room.",
+      ],
+    },
+    { kind: "visual", id: "hotel-key-card", caption: "A hotel key card compared with an IAM policy" },
+    {
+      kind: "callout",
+      tone: "info",
+      title: "Least privilege",
+      body: "Least privilege means giving the guest access only to their authorized rooms.",
+    },
+    { kind: "prose", heading: "3. HOW: Policy fields and evaluation", body: ["An IAM policy contains these important fields:"] },
+    {
+      kind: "table",
+      caption: "Important fields in an IAM policy",
+      headers: ["Field", "Purpose"],
+      rows: [
+        ["Version", "Policy language version"],
+        ["Statement", "One or more permission rules"],
+        ["Effect", "Allow or Deny"],
+        ["Action", "AWS API operations"],
+        ["Resource", "Resources the rules apply to"],
+        ["Condition", "Optional restrictions"],
+      ],
+    },
+    { kind: "prose", heading: "How AWS evaluates permissions (simplified)", body: [] },
+    {
+      kind: "list",
+      heading: "",
+      ordered: true,
+      items: [
+        "An AWS API request is made.",
+        "Is there an applicable explicit Deny? If yes, the request is **denied**.",
+        "If no, AWS checks the applicable Allows.",
+        "Is the request permitted by applicable policies? If yes, the request is **allowed**. If no, it is an **implicit deny**.",
+      ],
+    },
+    { kind: "visual", id: "policy-how", caption: "Policy fields and how AWS evaluates a request" },
+    {
+      kind: "callout",
+      tone: "warn",
+      title: "Remember",
+      body: "No applicable Allow means access is denied. An explicit Deny overrides an Allow.",
+    },
+    {
+      kind: "prose",
+      heading: "",
+      body: ["This is a conceptual evaluation for ordinary IAM permissions. Real evaluation also considers resource policies, permission boundaries, organization policies, and other applicable controls."],
+    },
+    {
+      kind: "prose",
+      heading: "4. EXAMPLE: Terraform",
+      body: ["Scenario: create an IAM group that can view EC2 instances but cannot launch or terminate instances through its assigned policy."],
+    },
+    {
+      kind: "code",
+      language: "hcl",
+      caption: "main.tf",
+      code: `terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+# Define the IAM policy permissions
+data "aws_iam_policy_document" "ec2_read" {
+  statement {
+    effect = "Allow"
+
+    actions = [
+      "ec2:DescribeInstances",
+      "ec2:DescribeVpcs"
+    ]
+
+    resources = ["*"]
+  }
+}
+
+# Create a customer-managed IAM policy
+resource "aws_iam_policy" "ec2_read" {
+  name   = "aws-learning-ec2-read"
+  policy = data.aws_iam_policy_document.ec2_read.json
+}
+
+# Create a demo IAM group
+resource "aws_iam_group" "developers" {
+  name = "aws-learning-policy-demo"
+}
+
+# Attach the policy to the group
+resource "aws_iam_group_policy_attachment" "read_access" {
+  group      = aws_iam_group.developers.name
+  policy_arn = aws_iam_policy.ec2_read.arn
+}`,
+    },
+    {
+      kind: "code",
+      language: "bash",
+      caption: "Run locally",
+      code: `# Initialize
+terraform init
+
+# Format
+terraform fmt
+
+# Validate
+terraform validate
+
+# Preview
+terraform plan
+
+# Create
+terraform apply
+
+# Verify the policy attachment
+aws iam list-attached-group-policies \\
+  --group-name aws-learning-policy-demo
+
+# Preview cleanup
+terraform plan -destroy
+
+# Delete lab resources
+terraform destroy`,
+    },
+    {
+      kind: "list",
+      heading: "What this code does",
+      items: [
+        "`aws_iam_policy_document` builds the JSON policy.",
+        "`aws_iam_policy` creates the actual policy in AWS.",
+        "`aws_iam_group` creates the group.",
+        "`aws_iam_group_policy_attachment` attaches the policy to the group.",
+      ],
+    },
+    { kind: "visual", id: "policy-terraform", caption: "Terraform builds the policy, creates the group, and attaches the policy" },
+    {
+      kind: "prose",
+      heading: "",
+      body: [
+        "`Resource = \"*\"` is appropriate for these EC2 Describe actions because they do not support resource-level permissions. Restricting the permitted actions still applies least privilege.",
+        "The group initially has no members. To test its effective permissions later, a user would need to belong to the group and have appropriate credentials. Other attached policies can also affect a user's effective permissions.",
+      ],
+    },
+    {
+      kind: "callout",
+      tone: "warn",
+      title: "Safety",
+      body: "IAM policies and groups generally have no direct creation charge. Use an authorized non-root identity with the necessary IAM permissions. This lab does not create access keys or EC2 instances. Review the plan before applying or destroying, and keep Terraform state secure.",
+    },
+    { kind: "prose", heading: "5. TRADE-OFFS: Access and effort", body: [] },
+    {
+      kind: "table",
+      caption: "Comparing approaches to permissions",
+      headers: ["Approach", "Advantage", "Limitation"],
+      rows: [
+        ["Least-privilege policy", "Reduces unnecessary access", "Requires careful permission design"],
+        ["Broad permissions", "Easier initial configuration", "Greater security risk"],
+        ["Explicit Deny", "Enforces restrictions", "Can block legitimate operations"],
+      ],
+    },
+    {
+      kind: "takeaways",
+      items: [
+        "An IAM policy is a JSON document that defines which AWS actions are allowed or denied on specified resources.",
+        "The principle of least privilege means giving users and services only the permissions they need.",
+        "A policy has a Version and one or more Statements. Each statement has an Effect, Actions, Resources, and optionally a Condition.",
+        "IAM permissions follow a default-deny approach. No applicable Allow means access is denied.",
+        "An applicable explicit Deny overrides an Allow.",
+        "In Terraform, `aws_iam_policy_document` builds the JSON, `aws_iam_policy` creates the policy, and `aws_iam_group_policy_attachment` attaches it to a group.",
+        "Broad permissions are easier to set up but carry greater security risk.",
+        "Interview takeaway: IAM permissions follow a default-deny approach. Grant only required actions, and remember that an applicable explicit Deny overrides an Allow.",
+      ],
+    },
+    {
+      kind: "quiz",
+      questions: [
+        {
+          id: "iam-policies-and-least-privilege-q1",
+          question: "What is an IAM policy?",
+          options: [
+            "A group of IAM users",
+            "A JSON document that defines which AWS actions are allowed or denied on specified resources",
+            "A password rule for the root account",
+            "A list of AWS Regions",
+          ],
+          correctIndex: 1,
+          explanation: "An IAM policy is a JSON document made of statements that allow or deny actions on resources.",
+        },
+        {
+          id: "iam-policies-and-least-privilege-q2",
+          question: "A developer only needs to view EC2 instances. What follows the principle of least privilege?",
+          options: [
+            "Grant every EC2 action so nothing is blocked later",
+            "Grant only the EC2 Describe actions the developer needs",
+            "Share an administrator user with the whole team",
+            "Grant no permissions to anyone",
+          ],
+          correctIndex: 1,
+          explanation: "Least privilege means granting only the permissions needed for the task, here the Describe actions.",
+        },
+        {
+          id: "iam-policies-and-least-privilege-q3",
+          question: "A request matches an applicable Allow and also an applicable explicit Deny. What is the result?",
+          options: [
+            "Allowed, because Allow is checked first",
+            "Allowed, because the newest statement wins",
+            "Denied, because an explicit Deny overrides an Allow",
+            "It depends on the Region",
+          ],
+          correctIndex: 2,
+          explanation: "An applicable explicit Deny overrides an Allow, so the request is denied.",
+        },
+        {
+          id: "iam-policies-and-least-privilege-q4",
+          question: "A request matches no Allow and no Deny. What happens?",
+          options: [
+            "It is allowed by default",
+            "It is denied by an implicit deny",
+            "AWS asks the user to confirm",
+            "It is allowed in the same account only",
+          ],
+          correctIndex: 1,
+          explanation: "IAM is default deny. With no applicable Allow, access is denied.",
+        },
+      ],
+    },
+  ],
+};
+
 export const AWS_SECURITY_AND_IAM_LESSONS: AwsLesson[] = [
   sharedResponsibility,
   iamUsersAndGroups,
-  placeholder("iam-policies-and-least-privilege", "IAM Policies and Least Privilege"),
+  iamPolicies,
   placeholder("iam-roles-and-temporary-credentials", "IAM Roles and Temporary Credentials"),
   placeholder("root-account-password-policies-and-mfa", "Root Account, Password Policies, and MFA"),
   placeholder("aws-cli-sdk-and-credentials", "AWS CLI, SDK, and Credentials"),
