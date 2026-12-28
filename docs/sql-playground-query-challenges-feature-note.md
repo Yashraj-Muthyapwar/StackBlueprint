@@ -81,8 +81,18 @@ SQL lessons can embed a challenge directly in the lesson page with a `sql-practi
 - **Read-only at the engine**: every query runs inside `BEGIN TRANSACTION READ ONLY` and is rolled back, so a write that slipped past the policy is still refused by PostgreSQL.
 - **Timeout**: `src/components/sql/sandbox/pg-sandbox.ts` stops a query after 5 seconds by terminating the worker. A fresh worker starts on the next run. Results are capped at 500 rows.
 - **Solution lock**: Reveal solution stays disabled until the learner has run a query once. The revealed text uses the challenge's hand-indented `solutionDisplay` when present.
-- **Start-up**: the worker starts when the practice scrolls into view, so the rest of the lesson loads normally.
+- **Start-up**: the worker starts when the practice comes near the screen, or after 3 seconds as a fallback if the browser never reports visibility, so the rest of the lesson loads normally.
 - **Progress**: a passing run is saved with the same progress record as Challenge Mode.
 
 Do not loosen the policy, the read-only transaction or the timeout when adding a new practice.
+
+### Challenge rules beyond the result check
+
+A challenge can add optional rules, both enforced in the lesson practice and in Challenge Mode before the query runs:
+
+- `forbiddenSql`: a list of `{ pattern, message }` regexes for constructs the exercise bans (for example `GROUP BY`, a CTE or a subquery). Comments and quoted text are ignored.
+- `requiredSql`: a list of `{ pattern, message }` regexes the query must match, for example an explicit `ROWS` frame or a `sale_id` tie-breaker inside `OVER`. Use it when a correct result alone cannot prove the learner used the construct the lesson teaches, because a query without it can return the same rows.
+- `requiresOuterOrderBy`: the query must have its own `ORDER BY` outside every pair of parentheses. Use it when the exercise teaches that only the outer `ORDER BY` guarantees the display order, because a window `ORDER BY` can leave the rows looking sorted by chance.
+
+When `columnOrder` is `"exact"`, the columns must also come back in the order the reference query returns them.
 

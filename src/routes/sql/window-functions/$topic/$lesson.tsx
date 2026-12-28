@@ -43,7 +43,7 @@ function LessonPage() {
   const prev = idx > 0 ? t.lessons[idx - 1] : undefined;
   const next = idx < t.lessons.length - 1 ? t.lessons[idx + 1] : undefined;
 
-  const hasQuiz = l.sections.some((s) => s.kind === "quiz");
+  const hasQuiz = l.sections.some((s) => s.kind === "quiz" || s.kind === "assessment");
 
   useEffect(() => {
     const handleQuizPassed = () => {
