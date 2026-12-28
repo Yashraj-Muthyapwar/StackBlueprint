@@ -87,11 +87,61 @@ export const introductionToNoSQL: MongoLesson = {
       ],
     },
     {
+      kind: "callout",
+      tone: "info",
+      title: "Conclusion",
+      body: "Keep details together when the product page reads them together. Store frequently changing shared details in one place when keeping multiple copies in sync would add work.",
+    },
+    {
+      kind: "callout",
+      tone: "warn",
+      title: "Common mistake: Assuming NoSQL is always faster",
+      body: "Flexible document shapes help you model a varied catalog. To judge performance, look at the queries your application runs, the available indexes, and how often the data changes.",
+    },
+    {
       kind: "takeaways",
       items: [
         "`NoSQL` includes several data models. MongoDB uses documents grouped into collections.",
         "Start with the values the application needs to read together.",
         "A missing field leaves the application without that value. Validation can enforce the fields the application requires.",
+      ],
+    },
+    {
+      kind: "quiz",
+      questions: [
+        {
+          id: "mongo-nosql-intro-v2-meaning",
+          question: "What does NoSQL describe?",
+          options: [
+            "A family of database models beyond relational tables.",
+            "One query language used by every database.",
+            "A guarantee that queries will run faster.",
+          ],
+          correctIndex: 0,
+          explanation: "Document, key-value, wide-column, and graph databases are all examples of NoSQL models.",
+        },
+        {
+          id: "mongo-nosql-intro-v2-fields",
+          question: "Two Cycle Depot products share a MongoDB collection. Must they have identical fields?",
+          options: [
+            "Yes, a collection requires the same fields in every document.",
+            "They can have different optional fields and still follow the same validation rules.",
+            "They can differ only if every field is optional.",
+          ],
+          correctIndex: 1,
+          explanation: "You can require fields such as name and price while letting details such as stock vary by document.",
+        },
+        {
+          id: "mongo-nosql-intro-v2-rules",
+          question: "Which rule supports a product page that always displays a price?",
+          options: [
+            "Require every optional detail on every product.",
+            "Accept a text description in place of a number.",
+            "Require a numeric price on each product.",
+          ],
+          correctIndex: 2,
+          explanation: "A required numeric price gives the page a consistent value to display and compare.",
+        },
       ],
     },
   ],
@@ -167,7 +217,7 @@ export const documentsCollectionsAndBson: MongoLesson = {
       kind: "prose",
       heading: "6. PRACTICE: Apply a catalog rule",
       body: [
-        "Assume the collection requires a string name and a numeric price. Other fields are optional. For each candidate below, predict whether an insert would pass. Record the price type and name the rule that decides the outcome. In candidate B, identify the smallest change that would make it pass.",
+        "Assume the collection requires a string name and a numeric price. Other fields are optional. For each candidate below, predict whether an insert would pass. Record the price type and name the rule that decides the outcome. For the middle candidate, identify the smallest change that would make it pass.",
       ],
     },
     {
@@ -179,11 +229,57 @@ export const documentsCollectionsAndBson: MongoLesson = {
   "tags": ["road"] }`,
     },
     {
+      kind: "callout",
+      tone: "info",
+      title: "Conclusion",
+      body: "Validate the types your application relies on, such as a numeric price. Leave fields optional when the application can handle their absence.",
+    },
+    {
+      kind: "callout",
+      tone: "warn",
+      title: "Common mistake: Reading a quoted price as a number",
+      body: "Putting quotes around `5400` gives you a BSON string. To represent a decimal price in Extended JSON, use the `$numberDecimal` wrapper.",
+    },
+    {
       kind: "takeaways",
       items: [
         "A database contains collections. A collection contains documents with named fields and typed values.",
         "`BSON` stores type information. `Extended JSON` can preserve it when a document is represented as text.",
         "Use validation to protect the fields your application depends on.",
+      ],
+    },
+    {
+      kind: "quiz",
+      questions: [
+        {
+          id: "mongo-bson-hierarchy",
+          question: "Which order goes from the largest grouping to one record?",
+          options: [
+            "Collection, database, document.",
+            "Database, document, collection.",
+            "Database, collection, document.",
+          ],
+          correctIndex: 2,
+          explanation: "A database contains collections, and a collection groups related documents.",
+        },
+        {
+          id: "mongo-bson-decimal-type",
+          question: "What BSON type does the Extended JSON value { \"$numberDecimal\": \"5400.00\" } represent?",
+          options: ["Decimal128", "String", "Double"],
+          correctIndex: 0,
+          explanation: "The $numberDecimal wrapper identifies Decimal128. The quotes are part of the Extended JSON representation.",
+        },
+        {
+          id: "mongo-bson-optional-fields",
+          question: "A validator requires a string name and a numeric price. What happens when a product has both fields but no tags?",
+          options: [
+            "It fails because every product must have tags.",
+            "It passes because tags are optional under this rule.",
+            "It passes only if tags are added as an empty array.",
+          ],
+          correctIndex: 1,
+          explanation: "The document satisfies both required fields. This validator has no rule requiring tags.",
+        },
       ],
     },
   ],
@@ -256,11 +352,57 @@ export const atlasAndDataExplorer: MongoLesson = {
       code: '{ "_id": ObjectId("573a1390f29313caabcd42e8") }',
     },
     {
+      kind: "callout",
+      tone: "info",
+      title: "Conclusion",
+      body: "Use Data Explorer to check a filter against real documents. Save a working filter in a script when you need to run it repeatedly.",
+    },
+    {
+      kind: "callout",
+      tone: "warn",
+      title: "Common mistake: Pasting an ObjectId as plain text",
+      body: "When a document stores an `ObjectId` in `_id`, use `ObjectId(...)` in the filter. Quoting the same digits as a plain string changes the value's type and the filter will miss that document.",
+    },
+    {
       kind: "takeaways",
       items: [
         "Atlas hosts the database. Data Explorer sends requests to it from your browser.",
         "Check the cluster, database, and collection before you interpret a result.",
         "A filter must use the right field names and value types, including `ObjectId` when that is the stored type.",
+      ],
+    },
+    {
+      kind: "quiz",
+      questions: [
+        {
+          id: "mongo-atlas-sample-location",
+          question: "Where do you open the sample movie documents in Data Explorer?",
+          options: [
+            "The sample_mflix database, in the movies collection.",
+            "The movies database, in the sample_mflix collection.",
+            "The project overview, in the cluster actions menu.",
+          ],
+          correctIndex: 0,
+          explanation: "Data Explorer lists the sample_mflix database, and its movies collection contains the movie records.",
+        },
+        {
+          id: "mongo-atlas-filter-fields",
+          question: "What must a document match when your filter contains both title and year?",
+          options: ["Either field.", "Both fields.", "Only the first field."],
+          correctIndex: 1,
+          explanation: "Both equality conditions apply to the same document.",
+        },
+        {
+          id: "mongo-atlas-filter-id-type",
+          question: "You replace the movie's ObjectId value in the _id filter with a string of the same digits. What happens to that movie?",
+          options: [
+            "It still matches because the digits are identical.",
+            "It matches if you sort the results by title.",
+            "It no longer matches because the stored ID has a different type.",
+          ],
+          correctIndex: 2,
+          explanation: "The stored value is an ObjectId. A string with the same characters does not equal that ObjectId.",
+        },
       ],
     },
   ],
