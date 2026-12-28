@@ -15,7 +15,7 @@ const AMBER = "#fbbf24";
 
 type Props = StageState & { at: number };
 
-function Label({
+export function Label({
   x,
   y,
   children,
@@ -36,7 +36,7 @@ function Label({
 }
 
 /** Slides its children from one point to another once, when the step appears. */
-function Move({
+export function Move({
   from,
   to,
   delay = 0,
@@ -375,7 +375,15 @@ const PAIRS = [
   ["Intelligent storage facility", "Data lakehouse"],
 ];
 
-function Panel({ title, tone, children }: { title: string; tone: string; children: ReactNode }) {
+export function Panel({
+  title,
+  tone,
+  children,
+}: {
+  title: string;
+  tone: string;
+  children: ReactNode;
+}) {
   return (
     <>
       <rect x="4" y="4" width="308" height="246" rx="12" fill="#0a1120" stroke="#1e293b" />
@@ -436,4 +444,16 @@ const scene: Scene = {
 
 export const InventoryFlow = ({ caption }: { caption: string }) => (
   <FlowPlayer scene={scene} caption={caption} />
+);
+
+/** The same story without the relational database, for the lesson that compares the other three. */
+const threeScene: Scene = {
+  ...scene,
+  title: "One retail inventory, three kinds of storage",
+  render: (at, state) => scene.render?.(at + 1, state),
+  steps: scene.steps.slice(1),
+};
+
+export const StorageFlow = ({ caption }: { caption: string }) => (
+  <FlowPlayer scene={threeScene} caption={caption} />
 );

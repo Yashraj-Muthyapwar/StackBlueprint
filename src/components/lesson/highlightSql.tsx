@@ -1,4 +1,4 @@
-export function highlightSql(line: string) {
+export function highlightSql(line: string, extraKeywords?: ReadonlySet<string>) {
   const KEYWORDS = new Set([
     "SELECT",
     "FROM",
@@ -205,7 +205,8 @@ export function highlightSql(line: string) {
       let j = i + 1;
       while (j < line.length && /[A-Za-z0-9_]/.test(line[j])) j++;
       const word = line.slice(i, j);
-      if (KEYWORDS.has(word.toUpperCase())) {
+      const upper = word.toUpperCase();
+      if (KEYWORDS.has(upper) || extraKeywords?.has(upper)) {
         nodes.push(
           <span key={key++} className="text-mint">
             {word}

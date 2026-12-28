@@ -1,64 +1,17 @@
 import { useState, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 
-const KEYWORDS = new Set([
-  "import",
-  "from",
-  "as",
-  "def",
-  "class",
-  "return",
-  "for",
-  "in",
-  "if",
-  "elif",
-  "else",
-  "with",
-  "not",
-  "and",
-  "or",
-  "lambda",
-  "True",
-  "False",
-  "None",
-]);
+import { highlightPython as highlightSharedPython } from "@/components/lesson/highlightPython";
 
 /** Library names that start the PyTorch examples (torch.tensor, nn.Linear). */
 const MODULES = new Set(["torch", "nn", "F"]);
 
-/** Small line-based highlighter for Python and PyTorch, in the same colours as the AWS HCL blocks. */
+/** The shared Python highlighter, in the same colours as the AWS HCL blocks. */
 export function highlightPython(line: string): ReactNode {
-  if (!line) return " ";
-  const nodes: ReactNode[] = [];
-  const re =
-    /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*=(?!=))|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)/g;
-  let last = 0;
-  let k = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(line))) {
-    if (m.index > last) nodes.push(line.slice(last, m.index));
-    const [text, comment, str, num, kwarg, call, word] = m;
-    let cls = "";
-    if (comment) cls = "italic text-muted-foreground/70";
-    else if (str) cls = "text-mint";
-    else if (num) cls = "text-amber";
-    else if (kwarg) cls = "text-sky-500 dark:text-sky-400";
-    else if (call) cls = "font-medium text-foreground";
-    else if (word && KEYWORDS.has(word)) cls = "font-semibold text-violet";
-    else if (word && MODULES.has(word)) cls = "text-violet";
-    nodes.push(
-      cls ? (
-        <span key={k++} className={cls}>
-          {text}
-        </span>
-      ) : (
-        text
-      ),
-    );
-    last = m.index + text.length;
-  }
-  if (last < line.length) nodes.push(line.slice(last));
-  return nodes;
+  return highlightSharedPython(line, {
+    callClass: "font-medium text-foreground",
+    modules: MODULES,
+  });
 }
 
 export function CodeBlock({

@@ -7,6 +7,13 @@ export type DatabricksSection =
       id:
         | "shared-pantry"
         | "inventory"
+        | "factory"
+        | "request-path"
+        | "persist"
+        | "storage-three"
+        | "lake-flow"
+        | "warehouse-flow"
+        | "lakehouse-flow"
         | "raw-sales"
         | "run-internals"
         | "etl-flow"

@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { SectionRenderer as DataSectionRenderer } from "@/components/data-engineering/SectionRenderer";
+import { highlightPython } from "@/components/lesson/highlightPython";
 import { highlightSql } from "@/components/lesson/highlightSql";
-import { highlightPython } from "@/components/transformers/CodeBlock";
 import { Button } from "@/components/ui/button";
 import type { DatabricksSection } from "@/lessons/databricks/types";
 
 import { ArchitectureCompare, EtlCompare } from "./fundamentals/CompareDiagrams";
 import { ArchitectureVisual } from "./fundamentals/ArchitectureVisual";
+import { DataLakeFlow, LakehouseTablesFlow, WarehouseFlow } from "./fundamentals/ArchitectureFlows";
 import { EtlFlow, InternalsFlow } from "./fundamentals/intro-scenes";
-import { InventoryFlow } from "./fundamentals/InventoryStory";
+import { InventoryFlow, StorageFlow } from "./fundamentals/InventoryStory";
+import {
+  FactoryFlow,
+  PersistFlow,
+  RequestPathFlow,
+} from "./fundamentals/PlatformArchitectureFlows";
 import { RawSalesFlow } from "./fundamentals/RawSalesFlow";
 import { LakehouseFlow } from "./fundamentals/LakehouseStory";
 import { ShuffleVisual } from "./fundamentals/ShuffleVisual";
@@ -18,6 +24,13 @@ const VISUALS = {
   "shared-pantry": LakehouseFlow,
   "run-internals": InternalsFlow,
   inventory: InventoryFlow,
+  factory: FactoryFlow,
+  "request-path": RequestPathFlow,
+  persist: PersistFlow,
+  "storage-three": StorageFlow,
+  "lake-flow": DataLakeFlow,
+  "warehouse-flow": WarehouseFlow,
+  "lakehouse-flow": LakehouseTablesFlow,
   "raw-sales": RawSalesFlow,
   "etl-flow": EtlFlow,
   architecture: ArchitectureVisual,
@@ -26,11 +39,30 @@ const VISUALS = {
   "etl-compare": EtlCompare,
 };
 
+/** Databricks SQL words that the shared SQL highlighter does not list. */
+const DATABRICKS_SQL = new Set([
+  "DESCRIBE",
+  "DETAIL",
+  "HISTORY",
+  "SHOW",
+  "USE",
+  "CATALOG",
+  "TABLES",
+  "EXTENDED",
+  "OPTIMIZE",
+  "ZORDER",
+  "VACUUM",
+  "VERSION",
+  "OF",
+  "STRING",
+  "DECIMAL",
+]);
+
 function highlightNotebookLine(line: string, language?: string) {
   if (language === "python" && line) return highlightPython(line);
   if (language !== "sql") return line;
   if (line.trim() === "%sql") return <span className="font-semibold text-violet">{line}</span>;
-  return highlightSql(line);
+  return highlightSql(line, DATABRICKS_SQL);
 }
 
 function NotebookCodeBlock({
