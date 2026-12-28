@@ -1,6 +1,7 @@
 import introToDatabricksImg from "@/images/databricks/foundations/Intro-to-databricks.jpg";
 import evolutionImg from "@/images/databricks/foundations/Evolution_of_Data_Architectures.jpg";
 import comparisonImg from "@/images/databricks/foundations/Data_Lake_vs_Data_Warehouse_vs_Data_Lakehouse.jpg";
+import architectureImg from "@/images/databricks/foundations/Databricks_Platform_Architecture.jpg";
 import type { DatabricksModule } from "./types";
 
 export const fundamentals: DatabricksModule = {
@@ -905,8 +906,286 @@ export const fundamentals: DatabricksModule = {
     {
       slug: "databricks-databricks-architecture-control-plane-and-compute-plane",
       title: "Databricks architecture: control plane and compute plane",
-      subtitle: "",
-      sections: [],
+      subtitle: "Control plane, compute plane, storage and governance.",
+      sections: [
+        {
+          kind: "prose",
+          heading: "",
+          body: [
+            "`Databricks` platform architecture separates compute, storage, governance and workload management into independent but integrated layers. This separation enables organizations to independently scale processing resources, centrally govern data assets and support multiple data workloads on shared cloud infrastructure.",
+          ],
+        },
+        {
+          kind: "image",
+          src: architectureImg,
+          alt: "Diagram of Databricks platform architecture: users reach a Databricks account and its workspaces, Unity Catalog governs them, the control plane coordinates serverless and classic compute, and committed data persists in cloud object storage, followed by four hands-on steps",
+          caption: "Separate management, processing, storage and governance",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: Compute and storage, apart",
+          body: [
+            "Traditional data systems often tightly coupled compute and storage. When data volume increased, organizations had to provision additional infrastructure, even when processing requirements remained unchanged.",
+            "`Databricks` separates these responsibilities. Data remains in persistent cloud storage, while compute resources can scale according to workload requirements.",
+            "This architecture reduces infrastructure dependency, improves resource utilization and allows multiple teams to process shared data using different compute resources.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "2. INTUITION: A manufacturing facility",
+          body: [
+            "Imagine a manufacturing facility with a central warehouse, multiple production units and a management office.",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Management office:** coordinates operations and allocates resources.",
+            "**Production units:** perform manufacturing tasks.",
+            "**Warehouse:** stores raw materials and finished products.",
+            "**Security department:** controls access to materials and equipment.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "`Databricks` follows a similar architecture. The `control plane` coordinates operations, the `compute plane` performs processing, cloud storage maintains data, and `Unity Catalog` governs access.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "factory",
+          caption: "A factory next to the Databricks architecture",
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Inside the platform",
+          body: [
+            "### Control plane",
+            "The `control plane` contains Databricks-managed services responsible for providing the workspace interface, receiving requests, coordinating workloads and managing job execution.",
+            "It determines where and when processing occurs.",
+            "### Compute plane",
+            "The `compute plane` provides the computing resources that execute `Python`, `PySpark` and `SQL` workloads.",
+            "Databricks supports two deployment models:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Classic compute:** resources run within the customer's cloud environment.",
+            "**Serverless compute:** resources run within a Databricks-managed compute environment.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "We will examine both in next Lesson.",
+            "### Storage",
+            "Data is stored in scalable cloud object storage. `Delta Lake` manages transactional tables using data files and a transaction log.",
+            "Because storage is separate from compute, terminating compute resources does not delete data already committed to persistent storage.",
+            "### Governance and workspaces",
+            "`Unity Catalog` governs access to data and AI assets. It manages permissions, metadata, discovery and lineage across connected workspaces.",
+            "A Databricks `account` can contain multiple `workspaces`. Organizations can create separate workspaces for development, testing and production while using centralized governance.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "request-path",
+          caption: "Databricks platform architecture: a simplified logical view",
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: A table that outlives its compute",
+          body: [
+            "Consider an engineer who creates a sales table. The engineer terminates compute resources after processing completes. Another engineer later starts compute and accesses the same table.",
+            "**Step 1: Create the table.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'data = [\n    (101, "Laptop", 1200),\n    (102, "Phone", 800),\n    (103, "Tablet", 400)\n]\n\ndf = spark.createDataFrame(\n    data, ["order_id", "product", "amount"]\n)\n\ndf.write.format("delta") \\\n    .mode("overwrite") \\\n    .saveAsTable("architecture_sales")',
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          title: "Overwrite replaces data",
+          body: "Use a dedicated learning table in a writable schema. `overwrite` mode replaces existing table data.",
+        },
+        { kind: "prose", body: ["**Step 2: Inspect the table.**"] },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nDESCRIBE DETAIL architecture_sales;",
+        },
+        {
+          kind: "table",
+          caption: "Observe these fields",
+          headers: ["Field", "Description"],
+          rows: [
+            ["format", "Table storage format"],
+            ["location", "Underlying storage location"],
+            ["numFiles", "Number of active data files"],
+            ["sizeInBytes", "Size of active data files"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 3: Stop the compute.** Disconnect the notebook from compute, or stop the compute resource if your environment permits it.",
+            "**Step 4: Reconnect and query.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nSELECT * FROM architecture_sales;",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (3 rows)",
+          headers: ["order_id", "product", "amount"],
+          rows: [
+            ["101", "Laptop", "1200"],
+            ["102", "Phone", "800"],
+            ["103", "Tablet", "400"],
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "persist",
+          caption: "The compute changes, and the table stays",
+        },
+        {
+          kind: "prose",
+          body: [
+            "The data remains available because the Delta table resides in persistent storage, independently of the compute resource.",
+          ],
+        },
+        { kind: "prose", heading: "5. TRADE-OFFS: Engineering decisions", body: [] },
+        {
+          kind: "table",
+          caption: "Benefits and risks",
+          headers: ["Feature", "Benefit", "Engineering risk"],
+          rows: [
+            [
+              "Compute-storage separation",
+              "Independent scaling and resource utilization",
+              "Network and storage I/O overhead",
+            ],
+            [
+              "Serverless compute",
+              "Reduced infrastructure management",
+              "Less configuration control",
+            ],
+            ["Classic compute", "Greater infrastructure control", "Additional maintenance"],
+            ["Multiple workspaces", "Environment isolation", "Administrative complexity"],
+            [
+              "Centralized governance",
+              "Consistent access management",
+              "Incorrect permissions can block workloads",
+            ],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "The architecture provides flexibility, but engineers must still make decisions about compute sizing, networking, security and operational costs.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: ["Use your Databricks workspace for these tasks."],
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Create a DataFrame containing five employee records.",
+            "Save it as a Delta table named `architecture_employees`.",
+            "Inspect its metadata using `DESCRIBE DETAIL`.",
+            "Disconnect and reconnect compute.",
+            "Verify that the table and its records remain available.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, one cell for each task and a check after it. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-04-databricks-platform-architecture.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "Databricks separates workload management, compute, storage and governance.",
+            "The `control plane` coordinates. The `compute plane` runs your code.",
+            "`Classic compute` runs in your cloud environment. `Serverless compute` runs in an environment that Databricks manages.",
+            "Committed data stays in cloud storage when compute stops.",
+            "`Unity Catalog` governs access across connected workspaces.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-databricks-architecture-control-plane-and-compute-plane-output",
+              question:
+                "You write 3 rows to architecture_sales, stop the compute, start it again and run SELECT *. What returns?",
+              options: [
+                "No rows",
+                "The same 3 rows",
+                "An error that the table does not exist",
+                "Only the last row",
+              ],
+              correctIndex: 1,
+              explanation: "The committed table is in storage, not in the compute.",
+            },
+            {
+              id: "databricks-databricks-architecture-control-plane-and-compute-plane-approach",
+              question:
+                "A team wants to run notebooks without configuring or maintaining clusters. What fits?",
+              options: [
+                "Classic compute",
+                "Serverless compute",
+                "A second workspace",
+                "A larger storage account",
+              ],
+              correctIndex: 1,
+              explanation: "Databricks manages the infrastructure for serverless compute.",
+            },
+            {
+              id: "databricks-databricks-architecture-control-plane-and-compute-plane-query",
+              question:
+                "Which statement shows the format, location and number of files of a table?",
+              options: [
+                "DESCRIBE HISTORY architecture_sales;",
+                "SHOW TABLES;",
+                "DESCRIBE DETAIL architecture_sales;",
+                "SELECT DETAIL FROM architecture_sales;",
+              ],
+              correctIndex: 2,
+              explanation: "DESCRIBE DETAIL returns the table metadata.",
+            },
+            {
+              id: "databricks-databricks-architecture-control-plane-and-compute-plane-pitfall",
+              question: "What can happen if centralized permissions are set incorrectly?",
+              options: [
+                "Data moves to the control plane",
+                "Workloads are blocked",
+                "The table changes to CSV",
+                "Compute scales down",
+              ],
+              correctIndex: 1,
+              explanation:
+                "A workload without the needed permission cannot read or write the data.",
+            },
+          ],
+        },
+      ],
     },
     {
       slug: "databricks-compute-resources-compute-types-and-databricks-runtime",
