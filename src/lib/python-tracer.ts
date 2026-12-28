@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// The site's Content Security Policy blocks eval, so stop Zod from trying to generate code.
+z.config({ jitless: true });
+
 // Python source for an in-process tracer that captures a list of
 // snapshots (one per executed line) and returns them as JSON.
 //
@@ -197,11 +200,11 @@ const traceSchema = z.object({
             z.object({
               name: z.string().max(120),
               line: z.number().int().nonnegative(),
-              locals: z.record(valueSchema).refine((values) => Object.keys(values).length <= 50),
+              locals: z.record(z.string(), valueSchema).refine((values) => Object.keys(values).length <= 50),
             }),
           )
           .max(20),
-        heap: z.record(heapSchema).refine((values) => Object.keys(values).length <= 200),
+        heap: z.record(z.string(), heapSchema).refine((values) => Object.keys(values).length <= 200),
         stdout: z.string().max(10_000),
         returnValue: valueSchema.optional(),
         callName: z.string().max(120).optional(),
