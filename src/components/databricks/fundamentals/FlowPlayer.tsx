@@ -103,6 +103,7 @@ const KEYWORDS = new Set([
   "GROUP",
   "DESCRIBE",
   "HISTORY",
+  "DETAIL",
 ]);
 
 function tokenize(text: string): ReactNode[] {
@@ -113,6 +114,7 @@ function tokenize(text: string): ReactNode[] {
     else if (tok.startsWith("%")) cls = "text-fuchsia-300";
     else if (KEYWORDS.has(tok)) cls = "text-fuchsia-300";
     else if (/^\d/.test(tok)) cls = "text-orange-300";
+    else if (/^[A-Za-z_]/.test(tok) && parts[i + 1] === "(") cls = "text-pink-300";
     else if (/^[^\w\s]$/.test(tok)) cls = "text-slate-400";
     return (
       <span key={i} className={cls}>
