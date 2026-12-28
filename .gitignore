@@ -33,3 +33,7 @@ dist-ssr
 
 # Cached upstream dataset sources (re-downloaded by npm run datasets)
 scripts/datasets/.cache/
+
+# Generated deploy and test output
+.vercel/
+output/

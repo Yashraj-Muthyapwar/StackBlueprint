@@ -967,7 +967,7 @@ export const ADVANCED_FUNCTIONS_LESSON: LessonContent = {
     },
     {
       kind: "callout",
-      tone: "note",
+      tone: "info",
       title: "zip() uses the shortest iterable",
       body: "If one iterable has fewer items, zip() stops there. Use `itertools.zip_longest()` when you need to retain unmatched items too.",
     },
