@@ -66,3 +66,33 @@ When the user supplies lesson content for a SQL lesson, keep their wording exact
 **Quiz:** 4 questions, include a row-count or output-shape question, a pick-the-right-approach question, a pick-the-correct-query question, and the main pitfall. Give each a unique `id` prefixed with the lesson slug and an `explanation`.
 
 **After writing a lesson:** run `npx tsc --noEmit -p .` and `npm run rivet:lessons`, open the lesson in the dev server, run the practice with a correct and a wrong query, and check dark mode. Then complete the registration checklist in section 4 (roadmap, track index, content registry, SectionRenderer).
+
+### 6. Databricks Lesson Template (references: `databricks-what-is-databricks`, `databricks-evolution-of-data-architectures`)
+Follow `.agents/skills/databricks-lesson-structure/SKILL.md` for the full rules. This is the short form.
+
+Claude writes the Databricks lesson content itself; do not wait for the user to supply it. If the user does paste a lesson, use their wording (replace em dashes with colons) and their section order, and turn their diagrams into theme-aware components.
+
+**Learner:** beginner aiming for advanced. Goals: interviews, practical projects, deep expertise. Teach what it is, why it exists, how it works internally, how to implement it, when to use it and when not to.
+
+**Order** (numbered headings are `N. NAME: subtitle`):
+- Opening definition: `prose` with no heading. An interview-ready answer.
+- The lesson image, when one is supplied (compressed JPG in `src/images/databricks/`, with a caption).
+- `1. WHY`: the problem it solves, tied to real engineering work.
+- `2. INTUITION`: one memorable analogy and an animation, before technical detail.
+- `3. HOW`: how it works inside, about three key parts, each named with a `### ` line.
+- `4. EXAMPLE`: realistic scenario, PySpark and Spark SQL, explanation, expected output, code animation.
+- `5. TRADE-OFFS`: advantages, limitations, failure modes, alternatives, when not to use.
+- `6. PRACTICE`: scenario, dataset, tasks, then the `databricks-notebook`.
+- `takeaways`, then `quiz` last.
+
+**Length and focus (preferred by the user):** keep it short, with one story from section to section. Do not teach topics that belong to later lessons in the curriculum.
+
+**Style:** about 80% ASD-STE100 Simplified Technical English. Short sentences, consistent terms, explain new terms, no filler, no em dashes, structure over long paragraphs.
+
+**Highlighting:** wrap tools and key terms in backticks (teal chips), once per paragraph. Keep `**bold**` for labels such as `Limitation:` and `Examples:`. Do not use `^^text^^`. Text color and weight are global in `src/styles.css`.
+
+**Practice:** always a downloadable notebook plus the Free Edition link, with an assertion after each task that prints PASS. Never assume a catalog or schema name: copy `use_course_schema()` from the 1.1 notebook.
+
+**Technical rules:** prioritize Azure Databricks and give AWS equivalents where relevant. Use Free Edition when it supports the task, and say when a paid or enterprise feature is needed. Build portfolio projects progressively. Use the two supplied books (Alhussein, Associate Study Guide; Malhotra, Ultimate Data Engineering with Databricks, both under `/Volumes/Software/PDF BOOKS/Data Engineering/Databricks/`) without copying their wording, check current names and APIs against official docs, and give the modern equivalent of outdated technology.
+
+**Visuals:** code and data-flow animations in the style of the Python OOP lessons (code editor with highlighted lines, values flying between panels, output console, step controls). Write a `Scene` for `fundamentals/FlowPlayer.tsx` (see `RawSalesFlow.tsx`), with components in `src/components/databricks/<module>/`, registered in `VISUALS` in `SectionRenderer.tsx` as `databricks-visual`. Show data or requests actually moving, not highlighted boxes with a table. Analogy animations are drawn scenes (vehicles, people, objects in SVG) with the analogy on the left and the matching Databricks concept on the right: use `render` on a `Scene` (see `InventoryStory.tsx`).

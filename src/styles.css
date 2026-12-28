@@ -92,7 +92,7 @@
   --secondary: oklch(0.94 0.014 260);
   --secondary-foreground: oklch(0.15 0.01 250);
   --muted: oklch(0.94 0.014 260);
-  --muted-foreground: oklch(0.40 0.015 260);
+  --muted-foreground: oklch(0.33 0.015 260);
   --accent: oklch(0.92 0.018 260);
   --accent-foreground: oklch(0.15 0.01 250);
   --destructive: oklch(0.60 0.20 22);
@@ -136,7 +136,7 @@
   --secondary: oklch(0.24 0.014 260);
   --secondary-foreground: oklch(0.96 0.005 250);
   --muted: oklch(0.24 0.014 260);
-  --muted-foreground: oklch(0.68 0.015 260);
+  --muted-foreground: oklch(0.82 0.01 260);
   --accent: oklch(0.26 0.018 260);
   --accent-foreground: oklch(0.96 0.005 250);
   --destructive: oklch(0.68 0.20 22);
@@ -172,6 +172,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01", "ss03";
     -webkit-font-smoothing: antialiased;
+    font-weight: 420;
   }
   ::selection {
     background: color-mix(in oklab, var(--mint) 35%, transparent);
@@ -208,6 +209,12 @@
   .lesson-prose {
     font-size: var(--lesson-prose-size);
     line-height: var(--lesson-prose-leading);
+  }
+
+  .lesson-prose strong,
+  .lesson-supporting strong {
+    color: var(--foreground);
+    font-weight: 650;
   }
 
   .lesson-supporting {
@@ -300,11 +307,12 @@
  */
 @layer components {
   .sb-root {
+    font-weight: 420;
     --sb-accent: var(--mint);
     --sb-accent-2: var(--violet);
-    --sb-text: color-mix(in oklab, var(--sidebar-foreground) 82%, transparent);
-    --sb-muted: color-mix(in oklab, var(--sidebar-foreground) 62%, transparent);
-    --sb-faint: color-mix(in oklab, var(--sidebar-foreground) 46%, transparent);
+    --sb-text: color-mix(in oklab, var(--sidebar-foreground) 90%, transparent);
+    --sb-muted: color-mix(in oklab, var(--sidebar-foreground) 80%, transparent);
+    --sb-faint: color-mix(in oklab, var(--sidebar-foreground) 66%, transparent);
     --sb-hover: color-mix(in oklab, var(--sidebar-foreground) 6%, transparent);
     --sb-line: color-mix(in oklab, var(--sidebar-foreground) 11%, transparent);
     --sb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -564,13 +572,13 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     font-size: 13px;
-    font-weight: 550;
+    font-weight: 500;
     line-height: 1.15;
     color: var(--sb-text);
     transition: color 0.15s;
   }
   .sb-track-row:hover .sb-track-title { color: var(--sidebar-foreground); }
-  .sb-track[data-current="true"] .sb-track-title { font-weight: 650; color: var(--sidebar-foreground); }
+  .sb-track[data-current="true"] .sb-track-title { font-weight: 600; color: var(--sidebar-foreground); }
   .sb-track-meta { display: flex; align-items: center; gap: 8px; height: 12px; }
   .sb-mini-bar {
     flex: 1;
@@ -645,7 +653,7 @@
     padding: 6px 6px;
     border-radius: 8px;
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 450;
     text-align: left;
     color: var(--sb-muted);
     outline: none;
@@ -781,4 +789,10 @@
   .sb-root *,
   .sb-root *::before,
   .sb-root *::after { animation: none !important; transition: none !important; }
+}
+
+/* Teal inline chips need a darker teal to stay readable on light backgrounds.
+   Kept outside the layers so it wins over the text-mint utility. */
+html:not(.dark) code.text-mint {
+  color: oklch(0.48 0.1 175);
 }
