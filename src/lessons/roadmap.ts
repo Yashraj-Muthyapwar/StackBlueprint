@@ -3768,8 +3768,19 @@ export const roadmap: RoadmapCategory[] = [
           unlockedMongoPattern(
             "MongoDB Foundations",
             "nosql-concepts",
-            "Compare data models, read BSON documents, and run your first query in Atlas.",
-            ["Introduction to NoSQL", "Documents, Collections, and BSON", "Atlas and Data Explorer"],
+            "Compare NoSQL models, understand the CAP theorem, and read BSON documents.",
+            [
+              "Introduction to NoSQL",
+              "Types of NoSQL Databases",
+              "The CAP Theorem",
+              "Documents, Collections, and BSON",
+            ],
+          ),
+          unlockedMongoPattern(
+            "Getting Started with Atlas",
+            "getting-started-atlas",
+            "Set up a practice cluster and run your first query in Data Explorer.",
+            ["Atlas and Data Explorer"],
           ),
           lockedPattern(
             "Connecting via Shell",

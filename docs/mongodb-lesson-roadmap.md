@@ -4,19 +4,19 @@
 
 The track started with three sections, 12 topic cards, and one published lesson. **Introduction to NoSQL** follows a real Cycle Depot product from a relational row into a document, shows how fields vary across documents, and connects document shape to access patterns.
 
-The first three lessons now share the **MongoDB Foundations** chapter. Learners progress from the Cycle Depot visual to an Extended JSON document and then run a real query on the Atlas movie sample. The next release work is the shell lesson and the Cycle Depot catalog queries. Full Python integration follows once learners can read shell queries and predict their results.
+**MongoDB Foundations** covers the introduction, the four common NoSQL families, the CAP theorem, and BSON documents. The separate **Getting Started with Atlas** chapter begins with **Atlas and Data Explorer**, where learners query the movie sample.
 
-Keep the published lesson at `/mongodb/nosql-concepts/introduction-to-nosql` with its current completion ID. Keep a short comparison of database models in the introduction and defer a standalone CAP lesson to the advanced work on replica sets. Expand the track around what the learner can build at the end of each module.
+The introduction keeps its published URL and completion ID. The foundations lesson introduces CAP through an inventory scenario. The advanced replica set lesson applies that concept to MongoDB failover.
 
 ## Associate Developer core
 
 **Audience** assumes a developer new to MongoDB who can read basic Python. The goal is to design, query, and troubleshoot a small MongoDB-backed application and prepare for the Associate Developer exam. Use Atlas and Data Explorer for setup, `mongosh` for database operations, and PyMongo for application code. Python matches the existing StackBlueprint track. If you register for another language, replace Module 7 and the capstone driver code with that language's equivalents.
 
-**Time** is approximately 30 hours over six weeks at five hours per week, including module assessments and a timed mock. Reassessment time depends on the diagnostic and module results.
+**Time** is approximately 31 hours over six weeks, including module assessments and a timed mock. Reassessment time depends on the diagnostic and module results.
 
 | Module | Hours | What the learner produces |
 | --- | ---: | --- |
-| 1. Foundations and Atlas setup | 2.5 | A working Atlas connection and an inspected catalog document |
+| 1. Foundations and Atlas setup | 3.5 | A working Atlas connection and an inspected sample document |
 | 2. Insert and query documents | 4.5 | A catalog seed and a filtered, projected, sorted shortlist |
 | 3. Replace, update, and delete documents | 5 | An inventory workflow with verified final state |
 | 4. Data modeling and aggregation | 4 | An order model and a persisted sales report |
@@ -27,17 +27,21 @@ Keep the published lesson at `/mongodb/nosql-concepts/introduction-to-nosql` wit
 
 ## Phase 1. Set up and work with documents
 
-### Module 1. Foundations and Atlas setup (2.5 hours)
+### Module 1. Foundations and Atlas setup (3.5 hours)
 
 **Outcome** Read a BSON document, decide which document shapes can share a collection, and inspect a document in Atlas.
 
 1.1 **Introduction to NoSQL.** Use the existing Cycle Depot lesson to connect document shape to application access patterns.
 
-1.2 **Documents, collections, and BSON.** Compare document shapes with and without a stated validation rule. Identify BSON types, including `ObjectId`, dates, arrays, embedded documents, and numeric types. Distinguish BSON values from their JSON representation.
+1.2 **Types of NoSQL Databases.** Compare document, key-value, wide-column, and graph models using the requests they serve.
 
-1.3 **Atlas and Data Explorer.** Set up a practice deployment, load the Atlas sample dataset, and find a specified document in a collection.
+1.3 **The CAP Theorem.** Use a network partition to explain the trade-off between consistency and availability.
 
-1.4 **Connect with `mongosh`.** Select a practice database, inspect a collection, and prepare the Cycle Depot fixture for later labs.
+1.4 **Documents, Collections, and BSON.** Compare document shapes with and without a stated validation rule. Identify BSON types, including `ObjectId`, dates, arrays, embedded documents, and numeric types. Distinguish BSON values from their JSON representation.
+
+1.5 **Atlas and Data Explorer.** Set up a practice deployment, load the Atlas sample dataset, and find a specified document in a collection.
+
+1.6 **Connect with `mongosh`.** Select a practice database, inspect a collection, and prepare the Cycle Depot fixture for later labs.
 
 **Mastery check** Classify a set of BSON values, retrieve a specified Atlas sample document, and explain which supplied document shapes can share a collection under a stated validation rule.
 
@@ -153,11 +157,11 @@ The weights and objective IDs come from the supplied *MongoDB Associate Develope
 
 | Exam domain | Weight | Guide objectives and roadmap lessons |
 | --- | ---: | --- |
-| 1. Overview and document model | 8% | 1.1–1.2 → lesson 1.2 |
+| 1. Overview and document model | 8% | 1.1–1.2 → lesson 1.4 |
 | 2. CRUD | 51% | 2.1 → lesson 2.1. 2.2–2.7 → lessons 3.1–3.6. 2.8 → lesson 2.2. 2.9 and 2.12 → lesson 2.4. 2.10–2.11 and 2.13 → lesson 2.3. 2.14–2.15 → lesson 2.5. 2.16–2.17 → lesson 2.6. 2.18–2.19 → lessons 5.1–5.2. 2.20–2.22 → lessons 4.3–4.5. |
 | 3. Indexes | 17% | 3.1 and 3.6 → lesson 6.1. 3.2 → lesson 6.2. 3.3 → lesson 6.3. 3.4–3.5 → lesson 6.4. |
 | 4. Data modeling | 4% | 4.1–4.2 → lessons 4.1–4.2 |
-| 5. Tools and tooling | 2% | 5.1 → lesson 1.3 |
+| 5. Tools and tooling | 2% | 5.1 → lesson 1.5 |
 | 6. Drivers | 18% | 6.1–6.3 → lesson 7.1. 6.4 → lesson 7.2. 6.5 and 6.8 → lesson 7.3. 6.6–6.7 → lesson 7.4. 6.9–6.10 → lesson 7.5. |
 
 ## How to publish the track

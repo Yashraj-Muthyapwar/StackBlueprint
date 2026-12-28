@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { MONGODB_TOPICS } from "@/lessons/mongodb/nosql-concepts-content";
 import { SectionRenderer } from "@/components/mongodb/SectionRenderer";
@@ -7,6 +7,15 @@ import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
 export const Route = createFileRoute("/mongodb/$topic/$lesson")({
+  beforeLoad: ({ params }) => {
+    if (params.topic === "nosql-concepts" && params.lesson === "atlas-and-data-explorer") {
+      throw redirect({
+        to: "/mongodb/$topic/$lesson",
+        params: { topic: "getting-started-atlas", lesson: params.lesson },
+        replace: true,
+      });
+    }
+  },
   head: ({ params }) => {
     const content = MONGODB_TOPICS[params.topic]?.lessons.find(
       (item) => item.slug === params.lesson,

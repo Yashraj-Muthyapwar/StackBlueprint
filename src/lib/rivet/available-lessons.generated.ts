@@ -76,6 +76,8 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "mongodb/atlas-and-data-explorer",
   "mongodb/documents-collections-and-bson",
   "mongodb/introduction-to-nosql",
+  "mongodb/the-cap-theorem",
+  "mongodb/types-of-nosql-databases",
   "python/abstraction",
   "python/advanced-functions",
   "python/arguments-parameters",
