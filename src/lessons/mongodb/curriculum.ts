@@ -1,9 +1,9 @@
-type MongoLesson = {
-  title: string;
-  slug: string;
-  kind?: "quiz" | "cheatsheet";
-  sections: [];
-};
+import { introductionToNoSQL } from "./nosql-concepts/introduction-to-nosql";
+import { typesOfNoSQLDatabases } from "./nosql-concepts/types-of-nosql-databases";
+import { sqlVsNoSQL } from "./nosql-concepts/sql-vs-nosql-when-to-use-each";
+import { introductionToMongoDB } from "./nosql-concepts/introduction-to-mongodb";
+import { module1FinalQuiz } from "./nosql-concepts/final-quiz";
+import type { MongoLesson } from "./types";
 
 type MongoModule = {
   number: number;
@@ -24,26 +24,10 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
         slug: "nosql-concepts",
         blurb: "NoSQL models, BSON, flexible schemas, and MongoDB architecture.",
         lessons: [
-          {
-            title: "Introduction to NoSQL databases",
-            slug: "introduction-to-nosql",
-            sections: [],
-          },
-          {
-            title: "Four types of NoSQL databases",
-            slug: "types-of-nosql-databases",
-            sections: [],
-          },
-          {
-            title: "SQL vs. NoSQL: When to use each",
-            slug: "sql-vs-nosql-when-to-use-each",
-            sections: [],
-          },
-          {
-            title: "Introduction to MongoDB",
-            slug: "introduction-to-mongodb",
-            sections: [],
-          },
+          introductionToNoSQL,
+          typesOfNoSQLDatabases,
+          sqlVsNoSQL,
+          introductionToMongoDB,
           {
             title: "Databases, collections and documents",
             slug: "databases-collections-and-documents",
@@ -64,15 +48,10 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
             slug: "mongodb-architecture-overview",
             sections: [],
           },
-          {
-            title: "Final Quiz",
-            slug: "module-1-final-quiz",
-            kind: "quiz",
-            sections: [],
-          },
+          module1FinalQuiz,
           {
             title: "Cheatsheet",
-            slug: "module-1-cheatsheet",
+            slug: "mongodb-module-1-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -121,13 +100,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-2-final-quiz",
+            slug: "mongodb-module-2-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-2-cheatsheet",
+            slug: "mongodb-module-2-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -197,13 +176,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-3-final-quiz",
+            slug: "mongodb-module-3-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-3-cheatsheet",
+            slug: "mongodb-module-3-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -277,13 +256,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-4-final-quiz",
+            slug: "mongodb-module-4-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-4-cheatsheet",
+            slug: "mongodb-module-4-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -347,13 +326,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-5-final-quiz",
+            slug: "mongodb-module-5-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-5-cheatsheet",
+            slug: "mongodb-module-5-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -432,13 +411,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-6-final-quiz",
+            slug: "mongodb-module-6-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-6-cheatsheet",
+            slug: "mongodb-module-6-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -518,13 +497,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-7-final-quiz",
+            slug: "mongodb-module-7-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-7-cheatsheet",
+            slug: "mongodb-module-7-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -573,13 +552,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-8-final-quiz",
+            slug: "mongodb-module-8-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-8-cheatsheet",
+            slug: "mongodb-module-8-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -648,13 +627,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-9-final-quiz",
+            slug: "mongodb-module-9-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-9-cheatsheet",
+            slug: "mongodb-module-9-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -719,13 +698,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-10-final-quiz",
+            slug: "mongodb-module-10-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-10-cheatsheet",
+            slug: "mongodb-module-10-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -779,13 +758,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-11-final-quiz",
+            slug: "mongodb-module-11-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-11-cheatsheet",
+            slug: "mongodb-module-11-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -844,13 +823,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-12-final-quiz",
+            slug: "mongodb-module-12-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-12-cheatsheet",
+            slug: "mongodb-module-12-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
@@ -924,13 +903,13 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           },
           {
             title: "Final Quiz",
-            slug: "module-13-final-quiz",
+            slug: "mongodb-module-13-final-quiz",
             kind: "quiz",
             sections: [],
           },
           {
             title: "Cheatsheet",
-            slug: "module-13-cheatsheet",
+            slug: "mongodb-module-13-cheatsheet",
             kind: "cheatsheet",
             sections: [],
           },
