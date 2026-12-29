@@ -59,13 +59,19 @@ export type JourneyRegion = {
 };
 
 /** Everything a track supplies to turn its roadmap into a journey. */
-export type JourneyTheme = {
+export type JourneyTheme<Place = { place: string; biome: BiomeId }> = {
   /** Key used to remember where the explorer was last seen. */
   id: string;
-  regions: { place: string; biome: BiomeId }[];
-  modules: Record<string, { landmark: LandmarkId; objectives: string[] }>;
+  regions: Place[];
+  modules: Record<string, { landmark?: LandmarkId; objectives: string[] }>;
   destination: { name: string; blurb: string };
 };
+
+/** A theme for a track with its own world, which needs no biomes. */
+export type PlainTheme = JourneyTheme<{ place: string; biome?: BiomeId }>;
+
+/** What a track calls the gate that a final quiz opens. */
+export type GateWords = { gate: string; finalGate: string };
 
 /** The minimum the 3D world needs to know about a level. */
 export type WorldLevel = { status: LevelStatus; region: number; landmark: LandmarkId };

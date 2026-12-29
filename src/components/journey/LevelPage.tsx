@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { levelGuide } from "./guide";
 import { isFinalQuiz } from "./rules";
-import type { JourneyLesson, JourneyLevel, JourneyRegion } from "./types";
+import type { GateWords, JourneyLesson, JourneyLevel, JourneyRegion } from "./types";
 import { nextLesson } from "./useJourney";
 import { LevelMedal } from "./ui";
 
@@ -27,6 +27,8 @@ type Props = {
   mapPath: string;
   /** One line about a lesson, when it has one. */
   describe: (lessonSlug: string) => string | undefined;
+  /** The track's own name for its gates. */
+  words?: GateWords;
 };
 
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -34,8 +36,8 @@ const CARD = "rounded-2xl border-2 bg-card shadow-sm";
 const LINK_CARD = cn(CARD, FOCUS, "group transition-[border-color,box-shadow] hover:shadow-md");
 
 /** Module page for a journey track: what the level teaches, what to do next, and what opens the gate. */
-export function LevelPage({ level, levels, region, trackTitle, mapPath, describe }: Props) {
-  const { action, goal, retry, failed, unpublished } = levelGuide(level, levels.length);
+export function LevelPage({ level, levels, region, trackTitle, mapPath, describe, words }: Props) {
+  const { action, goal, retry, failed, unpublished } = levelGuide(level, levels.length, words);
   const next = nextLesson(level);
   const lessons = level.lessons.filter((l) => !isFinalQuiz(l.slug));
   const finalQuiz = level.lessons.find((l) => isFinalQuiz(l.slug));

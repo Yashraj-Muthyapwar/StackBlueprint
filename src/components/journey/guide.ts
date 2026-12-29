@@ -1,9 +1,11 @@
 import { PASS_MARK } from "./rules";
-import type { JourneyLevel } from "./types";
+import type { GateWords, JourneyLevel } from "./types";
 import { nextLesson } from "./useJourney";
 
+const WORDS: GateWords = { gate: "gate", finalGate: "citadel gate" };
+
 /** What the learner should do in a level, in the same words on the map and on the module page. */
-export function levelGuide(level: JourneyLevel, levelCount: number) {
+export function levelGuide(level: JourneyLevel, levelCount: number, words = WORDS) {
   const next = nextLesson(level);
   const { quiz } = level;
   const unpublished = level.readyCount === 0;
@@ -24,7 +26,8 @@ export function levelGuide(level: JourneyLevel, levelCount: number) {
         : next
           ? { label: nextLabel, to: next.path }
           : { label: "See the planned lessons", to: level.href };
-  const gate = level.number < levelCount ? `gate to level ${level.number + 1}` : "citadel gate";
+  const gate =
+    level.number < levelCount ? `${words.gate} to level ${level.number + 1}` : words.finalGate;
   const goal =
     level.refreshDue && quiz
       ? `You passed this level, last scoring ${quiz.lastScore}%. A quick retake will help you remember it.`
