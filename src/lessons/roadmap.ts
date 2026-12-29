@@ -74,6 +74,7 @@ import mongoDbLogo from "@/images/logos/MongoDB_Logomark_ForestGreen.png";
 import rustLogo from "@/images/logos/rust-logo.svg";
 import transformersLogo from "@/images/logos/transformers-logo.svg";
 
+import { MONGODB_CURRICULUM } from "./mongodb/curriculum";
 import { DATABRICKS_SECTIONS } from "./databricks/curriculum";
 import { RUST_ROADMAP_SECTIONS } from "./rust/curriculum";
 import { FOUNDATIONS_TOPICS } from "./system-design/foundations-content";
@@ -553,31 +554,6 @@ const unlockedTransformerPattern = (
         : /cheatsheet$/i.test(lTitle)
           ? FileText
           : BrainCircuit,
-    };
-  }),
-  locked: false,
-});
-
-const unlockedMongoPattern = (
-  title: string,
-  slug: string,
-  blurb: string,
-  lessonsList: string[],
-): RoadmapPattern => ({
-  title,
-  slug,
-  path: `/mongodb/${slug}`,
-  blurb,
-  lessons: lessonsList.map((lTitle) => {
-    const lSlug = lTitle
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-    return {
-      title: lTitle,
-      slug: lSlug,
-      path: `/mongodb/${slug}/${lSlug}`,
-      icon: Database,
     };
   }),
   locked: false,
@@ -3760,88 +3736,22 @@ export const roadmap: RoadmapCategory[] = [
     overviewPath: "/mongodb",
     blurb: "Master MongoDB: from NoSQL concepts to aggregations and Python integration.",
     patterns: [],
-    sections: [
-      {
-        title: "Foundations & Setup",
-        blurb: "Core NoSQL concepts, document architecture, and connection methods.",
-        patterns: [
-          unlockedMongoPattern(
-            "MongoDB Foundations",
-            "nosql-concepts",
-            "Compare NoSQL models, understand the CAP theorem, and read BSON documents.",
-            [
-              "Introduction to NoSQL",
-              "Types of NoSQL Databases",
-              "The CAP Theorem",
-              "Documents, Collections, and BSON",
-            ],
-          ),
-          unlockedMongoPattern(
-            "Getting Started with Atlas",
-            "getting-started-atlas",
-            "Set up a practice cluster and run your first query in Data Explorer.",
-            ["Atlas and Data Explorer"],
-          ),
-          lockedPattern(
-            "Connecting via Shell",
-            "mongodb-shell",
-            "Connect and run commands via the Mongo shell.",
-          ),
-          lockedPattern(
-            "Connecting in Python",
-            "connecting-python",
-            "Integrate MongoDB with your Python applications.",
-          ),
-        ],
-      },
-      {
-        title: "CRUD Operations",
-        blurb: "Mastering data manipulation through the shell and Python.",
-        patterns: [
-          lockedPattern(
-            "Insert and Find Documents",
-            "crud-insert-find",
-            "Create and read documents in MongoDB.",
-          ),
-          lockedPattern(
-            "Replace and Delete Documents",
-            "crud-replace-delete",
-            "Update and remove documents.",
-          ),
-          lockedPattern(
-            "Modifying Query Results",
-            "modifying-query-results",
-            "Sort, limit, and skip query results.",
-          ),
-          lockedPattern(
-            "CRUD Operations in Python",
-            "crud-python",
-            "Perform CRUD operations using PyMongo.",
-          ),
-        ],
-      },
-      {
-        title: "Indexes & Aggregation",
-        blurb: "Optimizing queries and processing data with advanced pipelines.",
-        patterns: [
-          lockedPattern(
-            "MongoDB Indexes",
-            "mongodb-indexes",
-            "Improve query performance with indexes.",
-          ),
-          lockedPattern(
-            "MongoDB Aggregation",
-            "mongodb-aggregation",
-            "Process data records and return computed results.",
-          ),
-          lockedPattern(
-            "Aggregation in Python",
-            "aggregation-python",
-            "Run aggregation pipelines in Python.",
-          ),
-        ],
-      },
-    ],
+    sections: MONGODB_CURRICULUM.map(({ title, blurb, modules }) => ({
+      title,
+      blurb,
+      patterns: modules.map(({ title, slug, blurb, lessons }) => ({
+        title,
+        slug,
+        blurb,
+        path: `/mongodb/${slug}`,
+        lessons: lessons.map(({ title, slug: lessonSlug, kind }) => ({
+          title,
+          slug: lessonSlug,
+          path: `/mongodb/${slug}/${lessonSlug}`,
+          icon: kind === "quiz" ? HelpCircle : kind === "cheatsheet" ? FileText : Database,
+        })),
+      })),
+    })),
   },
   {
     title: "AWS Cloud Practitioner",

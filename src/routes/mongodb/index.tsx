@@ -32,6 +32,7 @@ function MongoDbIndex() {
       blurb={category.blurb}
       logoSrc={mongoDbLogo}
       logoAlt="MongoDB Logo"
+      compactLogo
       sections={category.sections}
       patterns={category.patterns}
       basePath="/mongodb"

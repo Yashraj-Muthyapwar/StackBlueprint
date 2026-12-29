@@ -1,13 +1,18 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
-import { useEffect } from "react";
 import { MONGODB_TOPICS } from "@/lessons/mongodb/nosql-concepts-content";
-import { SectionRenderer } from "@/components/mongodb/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
 export const Route = createFileRoute("/mongodb/$topic/$lesson")({
   beforeLoad: ({ params }) => {
+    if (params.topic === "nosql-concepts" && params.lesson === "the-cap-theorem") {
+      throw redirect({
+        to: "/mongodb/$topic/$lesson",
+        params: { topic: "sharding-and-distributed-architecture", lesson: params.lesson },
+        replace: true,
+      });
+    }
     if (params.topic === "nosql-concepts" && params.lesson === "atlas-and-data-explorer") {
       throw redirect({
         to: "/mongodb/$topic/$lesson",
@@ -21,12 +26,7 @@ export const Route = createFileRoute("/mongodb/$topic/$lesson")({
       (item) => item.slug === params.lesson,
     );
     return {
-      meta: content
-        ? [
-            { title: `${content.title} · MongoDB` },
-            { name: "description", content: content.subtitle },
-          ]
-        : [],
+      meta: content ? [{ title: `${content.title} · MongoDB` }] : [],
     };
   },
   component: MongoDbLessonPage,
@@ -44,12 +44,6 @@ function MongoDbLessonPage() {
   const l = idx >= 0 ? t!.lessons![idx] : undefined;
 
   const content = MONGODB_TOPICS[topic]?.lessons.find((item) => item.slug === lesson);
-  useEffect(() => {
-    if (!l || !content?.sections.some((section) => section.kind === "quiz")) return;
-    const handleQuizPassed = () => markComplete(l.slug);
-    window.addEventListener("quiz-passed", handleQuizPassed);
-    return () => window.removeEventListener("quiz-passed", handleQuizPassed);
-  }, [l, content, markComplete]);
 
   if (!t || !l) {
     return (
@@ -69,15 +63,11 @@ function MongoDbLessonPage() {
       basePath="/mongodb"
       key={`${topic}/${lesson}`}
       topic={t}
-      lesson={{ ...l, subtitle: content?.subtitle }}
-      hasQuiz={content?.sections.some((section) => section.kind === "quiz") ?? false}
+      lesson={l}
       isCompleted={isCompleted(l.slug)}
       onToggleComplete={() => (isCompleted(l.slug) ? markIncomplete(l.slug) : markComplete(l.slug))}
-      isPlaceholder={!content}
+      isPlaceholder={!content?.sections.length}
       sections={content?.sections}
-      renderSection={(section, onQuizActiveChange) => (
-        <SectionRenderer section={section} onQuizActiveChange={onQuizActiveChange} />
-      )}
     />
   );
 }
