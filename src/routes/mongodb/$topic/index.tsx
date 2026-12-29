@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
-import { ChapterIndexLayout } from "@/components/learning-paths/ChapterIndexLayout";
-import { useProgress } from "@/hooks/use-progress";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { LevelPage } from "@/components/journey/LevelPage";
+import { MongoBackdrop } from "@/components/mongodb/journey/MongoBackdrop";
+import { useMongoJourney } from "@/components/mongodb/journey/useMongoJourney";
 import { MONGODB_TOPICS } from "@/lessons/mongodb/nosql-concepts-content";
 
 export const Route = createFileRoute("/mongodb/$topic/")({
@@ -10,24 +10,34 @@ export const Route = createFileRoute("/mongodb/$topic/")({
 
 function MongoDbTopicPage() {
   const { topic } = Route.useParams();
-  const { isCompleted } = useProgress();
-  const cat = CATEGORY_BY_SLUG["mongodb"];
-  const t =
-    cat?.patterns.find((p) => p.slug === topic) ||
-    cat?.sections?.flatMap(sectionPatterns).find((p) => p.slug === topic);
-  const content = MONGODB_TOPICS[topic];
+  const { levels, regions } = useMongoJourney();
+  const level = levels.find((item) => item.slug === topic);
+
+  if (!level) {
+    return (
+      <div className="px-6 py-16 text-center text-muted-foreground">
+        Topic not found.{" "}
+        <Link to="/mongodb" className="text-primary underline-offset-4 hover:underline">
+          Back to MongoDB
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <ChapterIndexLayout
-      trackTitle="MongoDB"
-      trackPath="/mongodb"
-      topic={t!}
-      completedCount={t?.lessons?.filter((lesson) => isCompleted(lesson.slug)).length ?? 0}
-      getLessonStatus={(slug) =>
-        content?.lessons.find((lesson) => lesson.slug === slug)?.sections.length
-          ? "Read"
-          : "Coming Soon"
-      }
-    />
+    <MongoBackdrop topic={topic}>
+      <LevelPage
+        level={level}
+        levels={levels}
+        region={regions[level.region]!}
+        trackTitle="MongoDB"
+        mapPath="/mongodb"
+        describe={(slug) =>
+          MONGODB_TOPICS[topic]?.lessons
+            .find((lesson) => lesson.slug === slug)
+            ?.subtitle?.replaceAll("`", "")
+        }
+      />
+    </MongoBackdrop>
   );
 }

@@ -36,6 +36,8 @@ export interface LessonLayoutProps {
   onToggleComplete: () => void;
   showKeyTakeaways?: boolean;
   isPlaceholder?: boolean;
+  /** Extra classes for the lesson body, e.g. a sheet when the page has a scenic background. */
+  contentClassName?: string;
 }
 
 export function LessonLayout({
@@ -52,6 +54,7 @@ export function LessonLayout({
   onToggleComplete,
   showKeyTakeaways = true,
   isPlaceholder = false,
+  contentClassName = "",
 }: LessonLayoutProps) {
   const [isQuizActive, setIsQuizActive] = useState(false);
   const effectiveBasePath = basePath || trackPath;
@@ -155,7 +158,7 @@ export function LessonLayout({
           </p>
         )}
         <div
-          className={`${opensWithIntro ? "mt-6" : "mt-12"} w-full animate-in fade-in slide-in-from-bottom-4 duration-700`}
+          className={`${opensWithIntro ? "mt-6" : "mt-12"} w-full animate-in fade-in slide-in-from-bottom-4 duration-700 ${contentClassName}`}
         >
           {isEffectivelyPlaceholder ? (
             <div className="rounded-3xl border border-dashed border-mint/30 bg-mint/5 px-6 py-20 text-center shadow-sm">
