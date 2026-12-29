@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, DoorClosed, DoorOpen, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { QUIZ_RESULTS_EVENT, type QuizResults } from "@/lib/rivet/quiz";
 import type { QuizQuestion } from "@/lessons/types";
 import { PASS_MARK } from "./rules";
+import { useQuizGate } from "./useQuizGate";
 
 type Props = {
   questions: QuizQuestion[];
@@ -27,23 +26,7 @@ export function QuizGate({
   passedBefore,
   lastScore,
 }: Props) {
-  const [result, setResult] = useState<QuizResults | null>(null);
-  useEffect(() => {
-    const onResult = (event: Event) => setResult((event as CustomEvent<QuizResults>).detail);
-    window.addEventListener(QUIZ_RESULTS_EVENT, onResult);
-    return () => window.removeEventListener(QUIZ_RESULTS_EVENT, onResult);
-  }, []);
-
-  const needed = Math.ceil((questions.length * PASS_MARK) / 100);
-  const passed = result ? result.score >= needed : passedBefore;
-  const short = result ? needed - result.score : 0;
-
-  // Question ids start with the slug of the lesson that teaches the answer.
-  const missed = new Set(result?.items.filter((i) => !i.correct).map((i) => i.question));
-  const slugs = new Set(
-    questions.filter((q) => missed.has(q.question)).map((q) => q.id.split("--")[0]),
-  );
-  const revisit = lessons.filter((lesson) => slugs.has(lesson.slug));
+  const { result, needed, passed, short, revisit } = useQuizGate(questions, lessons, passedBefore);
 
   const Icon = passed ? DoorOpen : DoorClosed;
   return (

@@ -3,7 +3,7 @@ import { useProgress } from "@/hooks/use-progress";
 import { useQuizRecords } from "@/hooks/use-quiz-records";
 import { sectionPatterns, type RoadmapCategory } from "@/lessons/roadmap";
 import { LESSON_REACH, isFinalQuiz, refreshDue } from "./rules";
-import type { JourneyLevel, JourneyRegion, JourneyTheme } from "./types";
+import type { JourneyLevel, JourneyRegion, PlainTheme } from "./types";
 
 /**
  * Turns existing roadmap data and lesson progress into levels. A level is cleared
@@ -13,7 +13,7 @@ import type { JourneyLevel, JourneyRegion, JourneyTheme } from "./types";
  */
 export function useJourney(
   category: RoadmapCategory,
-  theme: JourneyTheme,
+  theme: PlainTheme,
   isLessonReady: (moduleSlug: string, lessonSlug: string) => boolean,
 ) {
   const { completedLessons } = useProgress();
@@ -77,7 +77,7 @@ export function useJourney(
         title: section.title,
         blurb: section.blurb,
         place: place.place,
-        biome: place.biome,
+        biome: place.biome ?? "meadow",
         completed: levels.filter((l) => l.region === region).every((l) => l.status === "completed"),
       });
     });
