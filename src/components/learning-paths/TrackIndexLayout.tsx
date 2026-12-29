@@ -7,6 +7,7 @@ export interface TrackIndexLayoutProps {
   blurb?: string;
   logoSrc?: string;
   logoAlt?: string;
+  compactLogo?: boolean;
   icon?: any;
   iconColor?: string;
   sections?: any[];
@@ -19,6 +20,7 @@ export function TrackIndexLayout({
   blurb,
   logoSrc,
   logoAlt,
+  compactLogo,
   icon: IconComponent,
   iconColor,
   sections,
@@ -38,7 +40,7 @@ export function TrackIndexLayout({
               <img
                 src={logoSrc}
                 alt={logoAlt || "Logo"}
-                className="h-32 w-auto object-contain drop-shadow-sm lg:h-40 lg:w-auto"
+                className={`w-auto object-contain drop-shadow-sm ${compactLogo ? "h-16 lg:h-20" : "h-32 lg:h-40"}`}
               />
             </div>
           )}

@@ -6,6 +6,7 @@ export interface ChapterIndexLayoutProps {
   trackTitle: string;
   trackPath: string;
   completedCount?: number;
+  getLessonStatus?: (slug: string) => string;
   topic: {
     slug: string;
     title: string;
@@ -19,6 +20,7 @@ export function ChapterIndexLayout({
   trackPath,
   topic,
   completedCount,
+  getLessonStatus,
 }: ChapterIndexLayoutProps) {
   if (!topic) {
     return (
@@ -84,7 +86,7 @@ export function ChapterIndexLayout({
                   {String(topic.lessons!.length).padStart(2, "0")}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-mint/40 bg-mint/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mint">
-                  Read
+                  {getLessonStatus?.(les.slug) ?? "Read"}
                 </span>
               </div>
               <h2 className="mt-4 text-base font-medium">{les.title}</h2>
