@@ -53,6 +53,7 @@ import { createGates } from "./gates";
 import { createScenery } from "./scenery";
 import { Sculpt, leafGeometry } from "./sculpt";
 import { createPath, createTerrain, riverRibbon } from "./terrain";
+import { warmUp } from "./warm-up";
 
 /** Free screen space the camera should frame the scene into, in pixels. */
 export type Inset = { right: number; bottom: number };
@@ -385,6 +386,7 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
   let frameId = 0;
   let running = true;
   let ready = false;
+  let warm = false;
   let previous = 0;
   let slow = 0;
   let measured = 0;
@@ -662,7 +664,7 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
   }
 
   function schedule() {
-    if (running && !frameId) frameId = requestAnimationFrame(frame);
+    if (running && warm && !frameId) frameId = requestAnimationFrame(frame);
   }
 
   // -------------------------------------------------------------------- input
@@ -720,6 +722,11 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
 
   checkpoints.setLevels(levels);
   gates.setLevels(levels, true);
+
+  const stopWarmUp = warmUp(renderer, scene, camera, () => {
+    warm = true;
+    schedule();
+  });
 
   return {
     resize(w: number, h: number) {
@@ -792,6 +799,7 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
     },
     dispose() {
       running = false;
+      stopWarmUp();
       cancelAnimationFrame(frameId);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);

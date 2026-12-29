@@ -2,12 +2,13 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 import { DISTRIBUTED_SYSTEMS_TOPICS } from "@/lessons/system-design/distributed-systems";
+import { DISTRIBUTED_SYSTEMS_TOPICS as DISTRIBUTED_SYSTEMS_TOPICS_OUTLINE } from "@/lessons/outline/system-design/distributed-systems";
 import { SectionRenderer } from "@/components/system-design/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 
 export const Route = createFileRoute("/system-design/distributed-systems/$topic/$lesson")({
   head: ({ params }) => {
-    const t = DISTRIBUTED_SYSTEMS_TOPICS[params.topic];
+    const t = DISTRIBUTED_SYSTEMS_TOPICS_OUTLINE[params.topic];
     const l = t?.lessons.find((x) => x.slug === params.lesson);
     if (!t || !l) return { meta: [{ title: "Lesson — System Design" }] };
     return {

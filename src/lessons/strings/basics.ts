@@ -1,6 +1,6 @@
-import stringIndexingImg from "@/images/dsa/strings/strings-and-characters-indexing.png";
-import stringOperationsImg from "@/images/dsa/strings/string-operations-pipeline.png";
-import stringScansImg from "@/images/dsa/strings/string-scans-and-counts.png";
+import stringIndexingImg from "@/images/dsa/strings/strings-and-characters-indexing.jpg";
+import stringOperationsImg from "@/images/dsa/strings/string-operations-pipeline.jpg";
+import stringScansImg from "@/images/dsa/strings/string-scans-and-counts.jpg";
 import type { LessonBuilder, Section, Step } from "../types";
 
 type StringInputs = { text: string };

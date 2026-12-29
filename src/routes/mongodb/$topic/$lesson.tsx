@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { MongoBackdrop } from "@/components/mongodb/journey/MongoBackdrop";
 import { SectionRenderer } from "@/components/mongodb/SectionRenderer";
 import { MONGODB_TOPICS } from "@/lessons/mongodb/nosql-concepts-content";
+import { MONGODB_TOPICS as MONGODB_TOPICS_OUTLINE } from "@/lessons/outline/mongodb/nosql-concepts-content";
 import { QuizGate } from "@/components/journey/QuizGate";
 import { isFinalQuiz } from "@/components/journey/rules";
 import { useProgress } from "@/hooks/use-progress";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/mongodb/$topic/$lesson")({
     }
   },
   head: ({ params }) => {
-    const content = MONGODB_TOPICS[params.topic]?.lessons.find(
+    const content = MONGODB_TOPICS_OUTLINE[params.topic]?.lessons.find(
       (item) => item.slug === params.lesson,
     );
     return {

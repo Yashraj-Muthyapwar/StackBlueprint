@@ -11,6 +11,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "datasets": "node scripts/datasets/build.mjs",
+    "lessons:outline": "node scripts/lessons/build-outline.mjs",
     "rivet:lessons": "node scripts/rivet/build-lesson-index.mjs",
     "preview": "vite preview",
     "lint": "eslint .",

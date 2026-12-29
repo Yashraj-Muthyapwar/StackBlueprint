@@ -7,24 +7,24 @@
 //   5. Engineering 'Gotchas' & Compliance
 
 import type { LessonContent, FoundationTopicMeta } from "./foundations-content";
-import booleanLogicImg from "@/images/sql/querying/boolean-logic-cycle-depot.png";
-import nullThreeValuedLogicImg from "@/images/sql/querying/null-three-valued-logic-cycle-depot.png";
-import patternMatchingImg from "@/images/sql/querying/pattern-matching-cycle-depot.png";
-import rangeSetFiltersImg from "@/images/sql/querying/range-set-filters-cycle-depot.png";
-import sargabilityImg from "@/images/sql/querying/sargability-cycle-depot.png";
-import aggregateFunctionsImg from "@/images/sql/querying/aggregate-functions-cycle-depot.png";
-import groupByImg from "@/images/sql/querying/group-by-cycle-depot.png";
-import havingImg from "@/images/sql/querying/having-cycle-depot.png";
-import shopflowInnerJoinExampleRowsImg from "@/images/sql/joins/inner-join-example-rows-shopflow.png";
-import shopflowInnerJoinVennImg from "@/images/sql/joins/inner-join-venn-ids-shopflow.png";
-import shopflowOuterJoinImg from "@/images/sql/joins/outer-join-null-shopflow.png";
-import shopflowFullJoinDiffImg from "@/images/sql/joins/full-join-table-diff-shopflow.png";
-import shopflowOuterJoinVennImg from "@/images/sql/joins/outer-joins-venn-comparison-shopflow.png";
-import shopflowCrossJoinImg from "@/images/sql/joins/cross-join-cartesian-shopflow.png";
-import shopflowSelfJoinImg from "@/images/sql/joins/self-join-pairs-shopflow.png";
-import shopflowCrossSelfVennComparisonImg from "@/images/sql/joins/cross-self-venn-comparison-shopflow.png";
-import shopflowSemiJoinExistsImg from "@/images/sql/joins/semi-join-exists-shopflow.png";
-import shopflowAntiJoinNullTrapImg from "@/images/sql/joins/anti-join-null-trap-shopflow.png";
+import booleanLogicImg from "@/images/sql/querying/boolean-logic-cycle-depot.jpg";
+import nullThreeValuedLogicImg from "@/images/sql/querying/null-three-valued-logic-cycle-depot.jpg";
+import patternMatchingImg from "@/images/sql/querying/pattern-matching-cycle-depot.jpg";
+import rangeSetFiltersImg from "@/images/sql/querying/range-set-filters-cycle-depot.jpg";
+import sargabilityImg from "@/images/sql/querying/sargability-cycle-depot.jpg";
+import aggregateFunctionsImg from "@/images/sql/querying/aggregate-functions-cycle-depot.jpg";
+import groupByImg from "@/images/sql/querying/group-by-cycle-depot.jpg";
+import havingImg from "@/images/sql/querying/having-cycle-depot.jpg";
+import shopflowInnerJoinExampleRowsImg from "@/images/sql/joins/inner-join-example-rows-shopflow.jpg";
+import shopflowInnerJoinVennImg from "@/images/sql/joins/inner-join-venn-ids-shopflow.jpg";
+import shopflowOuterJoinImg from "@/images/sql/joins/outer-join-null-shopflow.jpg";
+import shopflowFullJoinDiffImg from "@/images/sql/joins/full-join-table-diff-shopflow.jpg";
+import shopflowOuterJoinVennImg from "@/images/sql/joins/outer-joins-venn-comparison-shopflow.jpg";
+import shopflowCrossJoinImg from "@/images/sql/joins/cross-join-cartesian-shopflow.jpg";
+import shopflowSelfJoinImg from "@/images/sql/joins/self-join-pairs-shopflow.jpg";
+import shopflowCrossSelfVennComparisonImg from "@/images/sql/joins/cross-self-venn-comparison-shopflow.jpg";
+import shopflowSemiJoinExistsImg from "@/images/sql/joins/semi-join-exists-shopflow.jpg";
+import shopflowAntiJoinNullTrapImg from "@/images/sql/joins/anti-join-null-trap-shopflow.jpg";
 
 // =============================================================
 // MODULE 1: FILTERING & PREDICATES

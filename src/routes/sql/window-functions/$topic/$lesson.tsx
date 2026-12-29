@@ -2,12 +2,13 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 import { WINDOW_FUNCTION_TOPICS } from "@/lessons/sql/window-functions-content";
+import { WINDOW_FUNCTION_TOPICS as WINDOW_FUNCTION_TOPICS_OUTLINE } from "@/lessons/outline/sql/window-functions-content";
 import { SectionRenderer } from "@/components/sql/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 
 export const Route = createFileRoute("/sql/window-functions/$topic/$lesson")({
   head: ({ params }) => {
-    const t = WINDOW_FUNCTION_TOPICS[params.topic];
+    const t = WINDOW_FUNCTION_TOPICS_OUTLINE[params.topic];
     const l = t?.lessons.find((x) => x.slug === params.lesson);
     if (!t || !l) return { meta: [{ title: "Lesson — SQL Mastery" }] };
     return {

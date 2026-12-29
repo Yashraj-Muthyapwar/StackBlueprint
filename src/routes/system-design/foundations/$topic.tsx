@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import { FOUNDATIONS_TOPICS } from "@/lessons/system-design/foundations-content";
+import { FOUNDATIONS_TOPICS } from "@/lessons/outline/system-design/foundations-content";
 
 export const Route = createFileRoute("/system-design/foundations/$topic")({
   head: ({ params }) => {

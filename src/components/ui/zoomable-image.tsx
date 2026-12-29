@@ -247,6 +247,10 @@ export function ZoomableImage({ src, alt, caption, className }: ZoomableImagePro
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
+          // Keeps a place of about the right height until the image arrives.
+          style={{ aspectRatio: "auto 16 / 9" }}
           className={`transition-transform duration-200 group-hover:scale-[1.015] ${className || ""}`}
         />
         <span className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1.5 rounded-md bg-black/70 px-2.5 py-1 font-mono text-[11px] font-medium text-white shadow-sm backdrop-blur-xs opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">

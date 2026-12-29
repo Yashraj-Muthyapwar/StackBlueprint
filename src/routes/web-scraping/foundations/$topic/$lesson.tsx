@@ -2,12 +2,13 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 import { FOUNDATION_TOPICS } from "@/lessons/web-scraping/foundations-content";
+import { FOUNDATION_TOPICS as FOUNDATION_TOPICS_OUTLINE } from "@/lessons/outline/web-scraping/foundations-content";
 import { SectionRenderer } from "@/components/web-scraping/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 
 export const Route = createFileRoute("/web-scraping/foundations/$topic/$lesson")({
   head: ({ params }) => {
-    const t = FOUNDATION_TOPICS[params.topic];
+    const t = FOUNDATION_TOPICS_OUTLINE[params.topic];
     const l = t?.lessons.find((x) => x.slug === params.lesson);
     if (!t || !l) return { meta: [{ title: "Lesson — Web Scraping" }] };
     return {

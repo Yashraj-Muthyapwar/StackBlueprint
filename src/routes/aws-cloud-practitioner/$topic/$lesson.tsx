@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AWS_TOPICS } from "@/lessons/aws-cloud-practitioner/introduction-to-the-cloud-content";
+import { AWS_TOPICS as AWS_TOPICS_OUTLINE } from "@/lessons/outline/aws-cloud-practitioner/introduction-to-the-cloud-content";
 import { SectionRenderer } from "@/components/aws-cloud-practitioner/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
@@ -8,7 +9,7 @@ import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
 export const Route = createFileRoute("/aws-cloud-practitioner/$topic/$lesson")({
   head: ({ params }) => {
-    const content = AWS_TOPICS[params.topic]?.lessons.find(
+    const content = AWS_TOPICS_OUTLINE[params.topic]?.lessons.find(
       (item) => item.slug === params.lesson,
     );
     return {

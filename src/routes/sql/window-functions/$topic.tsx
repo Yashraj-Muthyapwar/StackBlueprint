@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import { WINDOW_FUNCTION_TOPICS } from "@/lessons/sql/window-functions-content";
+import { WINDOW_FUNCTION_TOPICS } from "@/lessons/outline/sql/window-functions-content";
 
 export const Route = createFileRoute("/sql/window-functions/$topic")({
   head: ({ params }) => {

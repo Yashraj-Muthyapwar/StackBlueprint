@@ -1,13 +1,13 @@
 import { type LessonContent } from "@/lessons/types";
 
-import howItWorksImg from "@/images/python/intermediate/file_handling/how-python-works-with-file.png";
-import filePathsImg from "@/images/python/intermediate/file_handling/file-paths.png";
-import fileReadImg from "@/images/python/intermediate/file_handling/file-read.png";
-import fileWriteImg from "@/images/python/intermediate/file_handling/file-write.png";
-import fileModesImg from "@/images/python/intermediate/file_handling/file-modes.png";
-import fileMethodsImg from "@/images/python/intermediate/file_handling/file-methods.png";
-import pickleOrAnotherFormatImg from "@/images/python/intermediate/file_handling/pickle-or-another-format.png";
-import pickleProductionConsiderationsImg from "@/images/python/intermediate/file_handling/pickle-production-considerations.png";
+import howItWorksImg from "@/images/python/intermediate/file_handling/how-python-works-with-file.jpg";
+import filePathsImg from "@/images/python/intermediate/file_handling/file-paths.jpg";
+import fileReadImg from "@/images/python/intermediate/file_handling/file-read.jpg";
+import fileWriteImg from "@/images/python/intermediate/file_handling/file-write.jpg";
+import fileModesImg from "@/images/python/intermediate/file_handling/file-modes.jpg";
+import fileMethodsImg from "@/images/python/intermediate/file_handling/file-methods.jpg";
+import pickleOrAnotherFormatImg from "@/images/python/intermediate/file_handling/pickle-or-another-format.jpg";
+import pickleProductionConsiderationsImg from "@/images/python/intermediate/file_handling/pickle-production-considerations.jpg";
 
 export const FILE_HANDLING_TOPICS: Record<string, { title: string; slug: string; lessons: LessonContent[] }> = {
   "file-handling": {

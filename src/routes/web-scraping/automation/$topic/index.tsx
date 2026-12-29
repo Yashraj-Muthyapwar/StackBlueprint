@@ -18,7 +18,7 @@ import {
   Bot,
   FileCode,
 } from "lucide-react";
-import { AUTOMATION_TOPICS } from "@/lessons/web-scraping/automation-content";
+import { AUTOMATION_TOPICS } from "@/lessons/outline/web-scraping/automation-content";
 import { useProgress } from "@/hooks/use-progress";
 
 const ICONS: Record<string, any> = {

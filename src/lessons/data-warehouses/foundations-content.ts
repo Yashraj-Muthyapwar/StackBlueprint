@@ -1,19 +1,19 @@
 import { type LessonContent, type Section } from "@/lessons/types";
 export type { Section };
 
-import gadgetGroveIntroImg from "@/images/datawarehouse/foundations/gadget-grove-intro.png";
-import gadgetGroveImg from "@/images/datawarehouse/foundations/gadget-grove.png";
-import journeyOfDataImg from "@/images/datawarehouse/foundations/journey-of-data.png";
-import olapVsOltpImg from "@/images/datawarehouse/foundations/olap_vs_oltp.png";
-import threeWaysToStoreImg from "@/images/datawarehouse/foundations/three-ways-to-store-data.png";
-import dataMartImg from "@/images/datawarehouse/foundations/data-mart.png";
-import dataMeshImg from "@/images/datawarehouse/foundations/data-mesh.png";
-import dataFabricImg from "@/images/datawarehouse/foundations/data-fabric.png";
-import underTheHoodImg from "@/images/datawarehouse/foundations/under_the_hood.png";
-import datawarehouseImg from "@/images/datawarehouse/foundations/data-warehouse.png";
-import etlVsEltImg from "@/images/datawarehouse/foundations/ETL-ELT.png";
-import starSchemaImg from "@/images/datawarehouse/foundations/star-schema.png";
-import dimensionalModelingImg from "@/images/datawarehouse/foundations/dimensinonal-modeling-star.png";
+import gadgetGroveIntroImg from "@/images/datawarehouse/foundations/gadget-grove-intro.jpg";
+import gadgetGroveImg from "@/images/datawarehouse/foundations/gadget-grove.jpg";
+import journeyOfDataImg from "@/images/datawarehouse/foundations/journey-of-data.jpg";
+import olapVsOltpImg from "@/images/datawarehouse/foundations/olap_vs_oltp.jpg";
+import threeWaysToStoreImg from "@/images/datawarehouse/foundations/three-ways-to-store-data.jpg";
+import dataMartImg from "@/images/datawarehouse/foundations/data-mart.jpg";
+import dataMeshImg from "@/images/datawarehouse/foundations/data-mesh.jpg";
+import dataFabricImg from "@/images/datawarehouse/foundations/data-fabric.jpg";
+import underTheHoodImg from "@/images/datawarehouse/foundations/under_the_hood.jpg";
+import datawarehouseImg from "@/images/datawarehouse/foundations/data-warehouse.jpg";
+import etlVsEltImg from "@/images/datawarehouse/foundations/ETL-ELT.jpg";
+import starSchemaImg from "@/images/datawarehouse/foundations/star-schema.jpg";
+import dimensionalModelingImg from "@/images/datawarehouse/foundations/dimensinonal-modeling-star.jpg";
 
 const dataJourney: LessonContent = {
   slug: "data-journey",

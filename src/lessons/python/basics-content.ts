@@ -1,6 +1,6 @@
 import { type LessonContent } from "@/lessons/types";
-import constantsModuleExample from "@/images/python/basics/constants-module-example.png";
-import inputTypeConversionFlow from "@/images/python/basics/input-type-conversion-flow.png";
+import constantsModuleExample from "@/images/python/basics/constants-module-example.jpg";
+import inputTypeConversionFlow from "@/images/python/basics/input-type-conversion-flow.jpg";
 
 
 export const BASIC_SYNTAX_LESSON: LessonContent = {

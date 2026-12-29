@@ -102,9 +102,11 @@ import { Route as SystemDesignFoundationsTopicLessonRouteImport } from './routes
 import { Route as SystemDesignFundamentalsTopicIndexRouteImport } from './routes/system-design/fundamentals/$topic/index'
 import { Route as SystemDesignFundamentalsTopicLessonRouteImport } from './routes/system-design/fundamentals/$topic/$lesson'
 import { Route as WebScrapingAutomationTopicIndexRouteImport } from './routes/web-scraping/automation/$topic/index'
+import { Route as WebScrapingAutomationTopicLessonRouteImport } from './routes/web-scraping/automation/$topic/$lesson'
 import { Route as WebScrapingFoundationsTopicIndexRouteImport } from './routes/web-scraping/foundations/$topic/index'
 import { Route as WebScrapingFoundationsTopicLessonRouteImport } from './routes/web-scraping/foundations/$topic/$lesson'
 import { Route as WebScrapingScaleTopicIndexRouteImport } from './routes/web-scraping/scale/$topic/index'
+import { Route as WebScrapingScaleTopicLessonRouteImport } from './routes/web-scraping/scale/$topic/$lesson'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -611,6 +613,12 @@ const WebScrapingAutomationTopicIndexRoute =
     path: '/web-scraping/automation/$topic/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WebScrapingAutomationTopicLessonRoute =
+  WebScrapingAutomationTopicLessonRouteImport.update({
+    id: '/web-scraping/automation/$topic/$lesson',
+    path: '/web-scraping/automation/$topic/$lesson',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WebScrapingFoundationsTopicIndexRoute =
   WebScrapingFoundationsTopicIndexRouteImport.update({
     id: '/',
@@ -627,6 +635,12 @@ const WebScrapingScaleTopicIndexRoute =
   WebScrapingScaleTopicIndexRouteImport.update({
     id: '/web-scraping/scale/$topic/',
     path: '/web-scraping/scale/$topic/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WebScrapingScaleTopicLessonRoute =
+  WebScrapingScaleTopicLessonRouteImport.update({
+    id: '/web-scraping/scale/$topic/$lesson',
+    path: '/web-scraping/scale/$topic/$lesson',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -710,7 +724,9 @@ export interface FileRoutesByFullPath {
   '/system-design/distributed-systems/$topic/$lesson': typeof SystemDesignDistributedSystemsTopicLessonRoute
   '/system-design/foundations/$topic/$lesson': typeof SystemDesignFoundationsTopicLessonRoute
   '/system-design/fundamentals/$topic/$lesson': typeof SystemDesignFundamentalsTopicLessonRoute
+  '/web-scraping/automation/$topic/$lesson': typeof WebScrapingAutomationTopicLessonRoute
   '/web-scraping/foundations/$topic/$lesson': typeof WebScrapingFoundationsTopicLessonRoute
+  '/web-scraping/scale/$topic/$lesson': typeof WebScrapingScaleTopicLessonRoute
   '/data-warehouses/cloud-warehouses/$topic/': typeof DataWarehousesCloudWarehousesTopicIndexRoute
   '/data-warehouses/foundations/$topic/': typeof DataWarehousesFoundationsTopicIndexRoute
   '/docker/advanced/$topic/': typeof DockerAdvancedTopicIndexRoute
@@ -788,7 +804,9 @@ export interface FileRoutesByTo {
   '/system-design/distributed-systems/$topic/$lesson': typeof SystemDesignDistributedSystemsTopicLessonRoute
   '/system-design/foundations/$topic/$lesson': typeof SystemDesignFoundationsTopicLessonRoute
   '/system-design/fundamentals/$topic/$lesson': typeof SystemDesignFundamentalsTopicLessonRoute
+  '/web-scraping/automation/$topic/$lesson': typeof WebScrapingAutomationTopicLessonRoute
   '/web-scraping/foundations/$topic/$lesson': typeof WebScrapingFoundationsTopicLessonRoute
+  '/web-scraping/scale/$topic/$lesson': typeof WebScrapingScaleTopicLessonRoute
   '/data-warehouses/cloud-warehouses/$topic': typeof DataWarehousesCloudWarehousesTopicIndexRoute
   '/data-warehouses/foundations/$topic': typeof DataWarehousesFoundationsTopicIndexRoute
   '/docker/advanced/$topic': typeof DockerAdvancedTopicIndexRoute
@@ -887,7 +905,9 @@ export interface FileRoutesById {
   '/system-design/distributed-systems/$topic/$lesson': typeof SystemDesignDistributedSystemsTopicLessonRoute
   '/system-design/foundations/$topic/$lesson': typeof SystemDesignFoundationsTopicLessonRoute
   '/system-design/fundamentals/$topic/$lesson': typeof SystemDesignFundamentalsTopicLessonRoute
+  '/web-scraping/automation/$topic/$lesson': typeof WebScrapingAutomationTopicLessonRoute
   '/web-scraping/foundations/$topic/$lesson': typeof WebScrapingFoundationsTopicLessonRoute
+  '/web-scraping/scale/$topic/$lesson': typeof WebScrapingScaleTopicLessonRoute
   '/data-warehouses/cloud-warehouses/$topic/': typeof DataWarehousesCloudWarehousesTopicIndexRoute
   '/data-warehouses/foundations/$topic/': typeof DataWarehousesFoundationsTopicIndexRoute
   '/docker/advanced/$topic/': typeof DockerAdvancedTopicIndexRoute
@@ -987,7 +1007,9 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic/$lesson'
     | '/system-design/foundations/$topic/$lesson'
     | '/system-design/fundamentals/$topic/$lesson'
+    | '/web-scraping/automation/$topic/$lesson'
     | '/web-scraping/foundations/$topic/$lesson'
+    | '/web-scraping/scale/$topic/$lesson'
     | '/data-warehouses/cloud-warehouses/$topic/'
     | '/data-warehouses/foundations/$topic/'
     | '/docker/advanced/$topic/'
@@ -1065,7 +1087,9 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic/$lesson'
     | '/system-design/foundations/$topic/$lesson'
     | '/system-design/fundamentals/$topic/$lesson'
+    | '/web-scraping/automation/$topic/$lesson'
     | '/web-scraping/foundations/$topic/$lesson'
+    | '/web-scraping/scale/$topic/$lesson'
     | '/data-warehouses/cloud-warehouses/$topic'
     | '/data-warehouses/foundations/$topic'
     | '/docker/advanced/$topic'
@@ -1163,7 +1187,9 @@ export interface FileRouteTypes {
     | '/system-design/distributed-systems/$topic/$lesson'
     | '/system-design/foundations/$topic/$lesson'
     | '/system-design/fundamentals/$topic/$lesson'
+    | '/web-scraping/automation/$topic/$lesson'
     | '/web-scraping/foundations/$topic/$lesson'
+    | '/web-scraping/scale/$topic/$lesson'
     | '/data-warehouses/cloud-warehouses/$topic/'
     | '/data-warehouses/foundations/$topic/'
     | '/docker/advanced/$topic/'
@@ -1237,6 +1263,8 @@ export interface RootRouteChildren {
   PandasTopicIndexRoute: typeof PandasTopicIndexRoute
   PythonTopicIndexRoute: typeof PythonTopicIndexRoute
   RustTopicIndexRoute: typeof RustTopicIndexRoute
+  WebScrapingAutomationTopicLessonRoute: typeof WebScrapingAutomationTopicLessonRoute
+  WebScrapingScaleTopicLessonRoute: typeof WebScrapingScaleTopicLessonRoute
   WebScrapingAutomationTopicIndexRoute: typeof WebScrapingAutomationTopicIndexRoute
   WebScrapingScaleTopicIndexRoute: typeof WebScrapingScaleTopicIndexRoute
 }
@@ -1894,6 +1922,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebScrapingAutomationTopicIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/web-scraping/automation/$topic/$lesson': {
+      id: '/web-scraping/automation/$topic/$lesson'
+      path: '/web-scraping/automation/$topic/$lesson'
+      fullPath: '/web-scraping/automation/$topic/$lesson'
+      preLoaderRoute: typeof WebScrapingAutomationTopicLessonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/web-scraping/foundations/$topic/': {
       id: '/web-scraping/foundations/$topic/'
       path: '/'
@@ -1913,6 +1948,13 @@ declare module '@tanstack/react-router' {
       path: '/web-scraping/scale/$topic'
       fullPath: '/web-scraping/scale/$topic/'
       preLoaderRoute: typeof WebScrapingScaleTopicIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-scraping/scale/$topic/$lesson': {
+      id: '/web-scraping/scale/$topic/$lesson'
+      path: '/web-scraping/scale/$topic/$lesson'
+      fullPath: '/web-scraping/scale/$topic/$lesson'
+      preLoaderRoute: typeof WebScrapingScaleTopicLessonRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -2285,6 +2327,8 @@ const rootRouteChildren: RootRouteChildren = {
   PandasTopicIndexRoute: PandasTopicIndexRoute,
   PythonTopicIndexRoute: PythonTopicIndexRoute,
   RustTopicIndexRoute: RustTopicIndexRoute,
+  WebScrapingAutomationTopicLessonRoute: WebScrapingAutomationTopicLessonRoute,
+  WebScrapingScaleTopicLessonRoute: WebScrapingScaleTopicLessonRoute,
   WebScrapingAutomationTopicIndexRoute: WebScrapingAutomationTopicIndexRoute,
   WebScrapingScaleTopicIndexRoute: WebScrapingScaleTopicIndexRoute,
 }
