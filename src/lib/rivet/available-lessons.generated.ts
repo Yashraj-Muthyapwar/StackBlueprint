@@ -73,6 +73,7 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "hash-map/hash-set-membership",
   "hash-map/set-vs-dict",
   "hash-map/why-hashing",
+  "mongodb/databases-collections-and-documents",
   "mongodb/introduction-to-mongodb",
   "mongodb/introduction-to-nosql",
   "mongodb/mongodb-module-1-final-quiz",

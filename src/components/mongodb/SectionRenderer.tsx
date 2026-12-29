@@ -5,6 +5,8 @@ import { ChoicePractice } from "./ChoicePractice";
 import { CodeBlock } from "./CodeBlock";
 import { FourAnalogiesFlow } from "./nosql-concepts/FourAnalogiesFlow";
 import { FourQueriesFlow } from "./nosql-concepts/FourQueriesFlow";
+import { FilingCabinetFlow } from "./nosql-concepts/FilingCabinetFlow";
+import { ImplicitCreateFlow } from "./nosql-concepts/ImplicitCreateFlow";
 import { FormsAndFoldersFlow } from "./nosql-concepts/FormsAndFoldersFlow";
 import { CatalogRecordFlow } from "./nosql-concepts/CatalogRecordFlow";
 import { InsertFindFlow } from "./nosql-concepts/InsertFindFlow";
@@ -13,6 +15,8 @@ import { OrderRecordsFlow } from "./nosql-concepts/OrderRecordsFlow";
 import { SharedCollectionFlow } from "./nosql-concepts/SharedCollectionFlow";
 
 const VISUALS = {
+  "filing-cabinet": FilingCabinetFlow,
+  "implicit-create": ImplicitCreateFlow,
   "catalog-record": CatalogRecordFlow,
   "insert-find": InsertFindFlow,
   "order-records": OrderRecordsFlow,

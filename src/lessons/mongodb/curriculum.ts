@@ -2,6 +2,7 @@ import { introductionToNoSQL } from "./nosql-concepts/introduction-to-nosql";
 import { typesOfNoSQLDatabases } from "./nosql-concepts/types-of-nosql-databases";
 import { sqlVsNoSQL } from "./nosql-concepts/sql-vs-nosql-when-to-use-each";
 import { introductionToMongoDB } from "./nosql-concepts/introduction-to-mongodb";
+import { databasesCollectionsAndDocuments } from "./nosql-concepts/databases-collections-and-documents";
 import { module1FinalQuiz } from "./nosql-concepts/final-quiz";
 import type { MongoLesson } from "./types";
 
@@ -28,11 +29,7 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           typesOfNoSQLDatabases,
           sqlVsNoSQL,
           introductionToMongoDB,
-          {
-            title: "Databases, collections and documents",
-            slug: "databases-collections-and-documents",
-            sections: [],
-          },
+          databasesCollectionsAndDocuments,
           {
             title: "JSON vs. BSON and BSON data types",
             slug: "documents-collections-and-bson",

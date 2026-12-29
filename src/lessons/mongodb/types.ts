@@ -19,7 +19,9 @@ export type MongoSection =
         | "order-records"
         | "order-queries"
         | "catalog-record"
-        | "insert-find";
+        | "insert-find"
+        | "filing-cabinet"
+        | "implicit-create";
       caption: string;
     }
   | { kind: "mongodb-choice-practice"; tasks: ChoiceTask[]; summary: string };

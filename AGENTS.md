@@ -96,3 +96,26 @@ Claude writes the Databricks lesson content itself; do not wait for the user to 
 **Technical rules:** prioritize Azure Databricks and give AWS equivalents where relevant. Use Free Edition when it supports the task, and say when a paid or enterprise feature is needed. Build portfolio projects progressively. Use the two supplied books (Alhussein, Associate Study Guide; Malhotra, Ultimate Data Engineering with Databricks, both under `/Volumes/Software/PDF BOOKS/Data Engineering/Databricks/`) without copying their wording, check current names and APIs against official docs, and give the modern equivalent of outdated technology.
 
 **Visuals:** code and data-flow animations in the style of the Python OOP lessons (code editor with highlighted lines, values flying between panels, output console, step controls). Write a `Scene` for `fundamentals/FlowPlayer.tsx` (see `RawSalesFlow.tsx`), with components in `src/components/databricks/<module>/`, registered in `VISUALS` in `SectionRenderer.tsx` as `databricks-visual`. Show data or requests actually moving, not highlighted boxes with a table. Analogy animations are drawn scenes (vehicles, people, objects in SVG) with the analogy on the left and the matching Databricks concept on the right: use `render` on a `Scene` (see `InventoryStory.tsx`).
+
+### 7. MongoDB Lesson Template
+Follow `.agents/skills/mongodb-lesson-revamp/SKILL.md` for the full rules. This is the short form.
+
+Claude writes the MongoDB lesson content itself; do not wait for the user to supply it. If the user does paste a lesson, use their wording (replace em dashes with colons) and their section order, and turn their diagrams into theme-aware components.
+
+**Learner:** beginner aiming for advanced. Goals: interviews, practical projects, deep expertise.
+
+**Order** (numbered headings are `N. NAME: subtitle`):
+- Opening definition: `prose` with no heading. An interview-ready answer.
+- The lesson image, when one is supplied, with a caption.
+- `1. WHY`, `2. INTUITION` (one analogy and an animation), `3. HOW` (about three key parts), `4. EXAMPLE` (`mongosh`, plus PyMongo for Python lessons, expected result, code animation), `5. TRADE-OFFS` (with the main pitfall in a warning callout).
+- `6. PRACTICE`: choice and Atlas lessons only.
+- `takeaways`, then `quiz` last (about five questions). No "Conclusion" callout and no next-lesson teaser.
+
+**Practice:** there is no notebook. Choose one type and tell the user which.
+- **Quiz** for concepts and design choices: the end quiz is the practice, with at least two scenario questions. No `6. PRACTICE` section and no second quiz.
+- **Choice practice** (`mongodb-choice-practice`) for designing documents or picking a database: the learner selects the right option, with feedback. Do not ask a beginner to type values that the lesson has not given.
+- **Atlas** for anything the learner can run or inspect: scenario, tool, data, two to four tasks, an expected result after each, and a reset step. Writes and index changes go only in the `stackblueprint_practice` database. Never include real credentials. Say that tasks are untested on Atlas unless you ran them there.
+
+**Images:** each image goes in its own module's folder, `src/images/mongodb/<module>/`, where `<module>` is the module slug (for example `nosql-concepts`). Ship compressed JPGs.
+
+**Components:** `src/components/mongodb/<module>/`. Do not change SQL or Databricks files for MongoDB work.
