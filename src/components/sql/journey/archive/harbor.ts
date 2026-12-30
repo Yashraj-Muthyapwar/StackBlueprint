@@ -1,7 +1,7 @@
 import * as T from "three";
 import { Model, group, beam, brass, wood, oak, cream, stone, copper, pine, pi } from "./model";
 
-function skiff(m: Model, sea: T.Group, x: number, z: number, s: number, red: boolean) {
+export function skiff(m: Model, sea: T.Group, x: number, z: number, s: number, red: boolean) {
   const g = group(sea, x, -0.55, z);
   g.scale.setScalar(s);
   g.rotation.y = 0.28;
@@ -283,7 +283,7 @@ export function harbor(m: Model, g: T.Group) {
         s * 0.33,
       );
     }
-  return (time: number) => {
+  const move = (time: number) => {
     boats.forEach((boat, i) => {
       boat.rotation.z = 0.04 * Math.sin(time + i);
       boat.position.y = -0.55 + 0.033 * Math.sin(time * 2 + i);
@@ -292,4 +292,5 @@ export function harbor(m: Model, g: T.Group) {
     gulls.position.x = -4 + Math.sin(time * 0.17) * 4;
     gulls.position.y = 6 + 0.21 * Math.sin(time * 0.52);
   };
+  return { water, move };
 }

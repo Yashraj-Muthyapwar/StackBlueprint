@@ -119,6 +119,33 @@ export function cart(m: Model, parent: Group) {
   return { body, wheels, pile, setProgress };
 }
 
+/** The answer to a demonstration, printed on one slip that goes back into the cart. */
+export function resultSlip(m: Model, parent: Group) {
+  const g = group(parent);
+  m.box(g, brass, 0, 0, 0, 1.8, 1.26, 0.06);
+  const { ctx, map } = m.print(g, 0, 0, 0.036, 1.74, 1.2, (c) => c.clearRect(0, 0, 512, 354));
+  let printed: string[][] | undefined;
+  const write = (rows: string[][]) => {
+    if (rows === printed) return;
+    printed = rows;
+    ctx.fillStyle = "#fff2c0";
+    ctx.fillRect(0, 0, 512, 354);
+    ctx.fillStyle = "#156050";
+    ctx.fillRect(0, 0, 512, 84);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fff2c0";
+    ctx.font = "bold 58px Georgia";
+    ctx.fillText("Result", 256, 62);
+    const line = Math.min(74, 262 / rows.length);
+    ctx.fillStyle = "#284433";
+    ctx.font = "bold " + Math.round(line * 0.82) + "px Arial";
+    const top = 84 + (270 - line * rows.length) / 2;
+    rows.forEach((row, i) => ctx.fillText(row.join("  ·  "), 256, top + line * (i + 0.8), 480));
+    map.needsUpdate = true;
+  };
+  return { g, write };
+}
+
 export function resultTable(m: Model, parent: Group) {
   const g = group(parent);
   m.box(g, brass, 0, 0, 0, 2.1, 1.38, 0.08);

@@ -6,7 +6,9 @@ import { harbor } from "./harbor";
 import { gate, slots, storehouse } from "./storehouse";
 import { step, landmark, terrace, approach } from "./city";
 import { motions } from "./motions";
-import { cart, record, resultTable } from "./cart";
+import { standBack, vista } from "./vista";
+import { chapters, commitExample } from "./chapters";
+import { cart, record, resultSlip, resultTable } from "./cart";
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => {
@@ -65,6 +67,8 @@ export function mount(
   sun.shadow.bias = -0.00025;
   scene.add(sun, sun.target);
   const lights = group(scene);
+  // The stars are a backdrop for the street view, so the flyover hides them.
+  const sky = group(lights);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -83,13 +87,13 @@ export function mount(
     for (let i = 0; i < 600; i++)
       points.push(Math.sin(i * 12.83) * 56, 6 + ((i * 37) % 291) * 0.058, -39);
     stars.setAttribute("position", new T.Float32BufferAttribute(points, 3));
-    lights.add(
+    sky.add(
       new T.Points(stars, new T.PointsMaterial({ color: 0xfff2c9, size: 0.094, fog: false })),
     );
   }
   const m = new Model(night),
     town = group(scene);
-  const afloat = harbor(m, town);
+  const { water, move: afloat } = harbor(m, town);
   approach(m, town);
   const places = Array.from({ length: 17 }, (_, i) => {
     const root = i ? group(scene) : town;
@@ -102,6 +106,7 @@ export function mount(
   });
   const hero = cart(m, group(scene));
   const table = resultTable(m, group(scene));
+  const slip = resultSlip(m, group(scene));
   const work = group(scene);
   const display = motions(m, work);
   const route = new T.Group();
@@ -141,7 +146,15 @@ export function mount(
     town.add(link);
     return link;
   });
+  const land = group(scene);
+  vista(m, land);
   m.flush();
+  // Everything the flyover has to show: each terrace from its paving to its roof.
+  const sights = places.flatMap(({ root }) =>
+    [new T.Vector3(-4, 0, 8), new T.Vector3(12, 0, 8), new T.Vector3(2, 10, -4)].map((v) =>
+      v.add(root.position),
+    ),
+  );
   const path = new T.CatmullRomCurve3([
     new T.Vector3(4.2, 0.03, 2.63),
     new T.Vector3(5.94, 0.03, 0.52),
@@ -161,13 +174,14 @@ export function mount(
     time = 0,
     zoom = 0,
     show = 0,
+    filed = 0,
     lastDemo = 0;
   let travel = state.failed ? 0.85 : Math.max(0, state.progress * 0.71 - 0.12);
   let view = state.scroll,
     arrival = state.arrival >= 0 ? 0 : 1;
   const origin = new T.Vector3(),
     aim = new T.Vector3(),
-    overhead = new T.Vector3();
+    forward = new T.Vector3();
   const fog = scene.fog;
   const density = fog.density;
   let aspect = 1;
@@ -218,15 +232,20 @@ export function mount(
     }
     const priorShow = show;
     show = lastDemo ? state.time : 0;
+    // When the last step is over, the result goes back to the cart.
+    const over = !!lastDemo && show === 1 && (index !== 16 || state.delivered);
+    const priorFiled = filed;
+    filed = over ? (still ? 1 : clamp(filed + elapsed / 1.1)) : 0;
     const target = state.demo ? 1 : 0;
     const priorZoom = zoom;
     zoom = moveFocus(zoom, target, dt, still);
     const fly = index === 16 && lastDemo ? ease(show / 0.19) * (1 - ease((show - 0.54) / 0.22)) : 0;
 
-    route.visible = fly > 0.01;
+    route.visible = land.visible = fly > 0.01;
+    water.visible = sky.visible = !land.visible;
     road.geometry.setDrawRange(0, Math.floor(544 * clamp((show - 0.12) / 0.43)) * 36);
     beacons.forEach((v, i) => (v.visible = show > 0.12 + i * 0.025));
-    fog.density = mix(density, 0.001, fly);
+    fog.density = density * (0.0011 / density) ** fly;
     origin.copy(step).multiplyScalar(view);
     lights.position.copy(origin);
     sun.target.position.copy(origin);
@@ -241,7 +260,6 @@ export function mount(
         );
     });
     work.position.copy(step).multiplyScalar(index);
-    display(index, show, state.commit);
 
     const phone = aspect < 1.12;
     // Frame the facade and the cart together even on narrow screens.
@@ -264,11 +282,27 @@ export function mount(
       aim.x += offset;
     }
     if (fly) {
-      overhead.copy(step).multiplyScalar(8);
-      const range = Math.max(170, 220 / (aspect * spread));
-      camera.position.lerp(new T.Vector3(overhead.x, range * 0.86, range * 0.61), fly);
-      aim.lerp(overhead, fly);
+      // Look up the route from the harbor. A tall screen looks more along it than across it, and
+      // both keep the town clear of the SQL panel.
+      const yaw = phone ? 0.95 : 0.48,
+        pitch = phone ? 0.5 : 0.43;
+      forward.set(
+        Math.sin(yaw) * Math.cos(pitch),
+        -Math.sin(pitch),
+        -Math.cos(yaw) * Math.cos(pitch),
+      );
+      const stand = standBack(
+        sights,
+        forward,
+        0.393 * spread,
+        aspect,
+        phone ? [-0.7, 0.9, -0.12, 0.72] : [-0.85, 0.92, -0.78, 0.7],
+      );
+      camera.position.lerp(stand, fly);
+      aim.lerp(stand.addScaledVector(forward, 200), fly);
     }
+    camera.near = fly ? 0.5 : 0.1;
+    camera.far = fly ? 12000 : 540;
     camera.lookAt(aim);
     camera.updateProjectionMatrix();
     const x = mix(phone ? 0.53 : -0.73, phone ? 5.26 : 5.18, travel);
@@ -313,6 +347,23 @@ export function mount(
     table.position.lerp(aim.set(2, 1.86, 1.38).add(origin), delivery);
     table.position.y += Math.sin(delivery * pi) * 1.22;
     table.scale.setScalar(mix(hero.body.scale.x * 0.82, 1.22, delivery));
+    slip.g.visible = filed > 0;
+    if (filed) {
+      const p = ease(filed);
+      slip.write((index === 11 && state.commit ? commitExample : chapters[index]!).rows);
+      slip.g.position.set(0, 1.66, 0.5).applyMatrix4(hero.body.matrix);
+      slip.g.position.lerp(aim.set(2, 1.6, 2.1).add(origin), 1 - p);
+      slip.g.position.y += Math.sin(p * pi) * 0.9;
+      slip.g.rotation.y = hero.body.rotation.y * p;
+      slip.g.scale.setScalar(hero.body.scale.x * (0.4 + 0.6 * ease(filed / 0.35)));
+    }
+    const taken = display(index, show, state.commit, (i, to) => {
+      if (hero.pile[i]) hero.pile[i].getWorldPosition(to);
+      else hero.body.localToWorld(to.set(0, 1.4, 0.2));
+    });
+    hero.pile.forEach((item, i) => {
+      if (taken.has(i)) item.visible = false;
+    });
     for (const w of hero.wheels) w.rotation.z = -travel * 16 - view * 38;
     afloat(time);
     if (
@@ -321,13 +372,14 @@ export function mount(
       prevView !== view ||
       priorZoom !== zoom ||
       priorShow !== show ||
+      priorFiled !== filed ||
       renderer.info.render.frame < 2
     )
       renderer.shadowMap.needsUpdate = true;
     files.forEach(({ card, end }, i) => {
       const p = index === 0 ? ease((show - 0.08 - i * 0.151) / 0.24) : 0;
       const source = hero.pile[i]!;
-      source.visible = p === 0 && !complete;
+      if (p > 0) source.visible = false;
       card.visible = p > 0;
       if (!card.visible) return;
       source.getWorldPosition(card.position);
@@ -350,6 +402,7 @@ export function mount(
         zoom !== target ||
         crossing ||
         view < 1.55 ||
+        (over && filed < 1) ||
         (!!state.demo && state.playing))
     ) {
       wake();
