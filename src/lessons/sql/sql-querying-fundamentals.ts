@@ -1,14 +1,14 @@
 import type { LessonContent } from "./foundations-content";
 import { type QuizQuestion } from "@/components/lesson/Quiz";
-import commentsAndOperatorsImg from "@/images/sql/querying-fundamentals/comments-and-operators.png";
-import distinctOrderLimitImg from "@/images/sql/querying-fundamentals/distinct-order-limit.png";
-import logicalQueryOrderImg from "@/images/sql/querying-fundamentals/logical-query-order.png";
-import logicalQueryOrderMnemonicImg from "@/images/sql/querying-fundamentals/logical-query-order-mnemonic.png";
-import sqlOperatorsImg from "@/images/sql/querying-fundamentals/sql-operators.png";
-import whereFiltersImg from "@/images/sql/querying-fundamentals/where-filters.png";
-import caseWhenImg from "@/images/sql/querying-fundamentals/case-when-labels.png";
-import caseFirstMatchFlowImg from "@/images/sql/querying-fundamentals/case-first-match-flow.png";
-import yourFirstQueryImg from "@/images/sql/querying-fundamentals/your-first-query.png";
+import commentsAndOperatorsImg from "@/images/sql/querying-fundamentals/comments-and-operators.jpg";
+import distinctOrderLimitImg from "@/images/sql/querying-fundamentals/distinct-order-limit.jpg";
+import logicalQueryOrderImg from "@/images/sql/querying-fundamentals/logical-query-order.jpg";
+import logicalQueryOrderMnemonicImg from "@/images/sql/querying-fundamentals/logical-query-order-mnemonic.jpg";
+import sqlOperatorsImg from "@/images/sql/querying-fundamentals/sql-operators.jpg";
+import whereFiltersImg from "@/images/sql/querying-fundamentals/where-filters.jpg";
+import caseWhenImg from "@/images/sql/querying-fundamentals/case-when-labels.jpg";
+import caseFirstMatchFlowImg from "@/images/sql/querying-fundamentals/case-first-match-flow.jpg";
+import yourFirstQueryImg from "@/images/sql/querying-fundamentals/your-first-query.jpg";
 
 const selectFrom: LessonContent = {
   slug: "your-first-query",

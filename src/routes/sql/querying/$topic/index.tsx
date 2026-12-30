@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight, Database, Table, Terminal, CheckCircle2 } from "lucide-react";
-import { QUERYING_TOPICS } from "@/lessons/sql/querying-content";
+import { QUERYING_TOPICS } from "@/lessons/outline/sql/querying-content";
 import { useProgress } from "@/hooks/use-progress";
 
 const ICONS = { table: Table, database: Database, terminal: Terminal } as const;

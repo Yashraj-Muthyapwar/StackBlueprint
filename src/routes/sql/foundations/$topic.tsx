@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import { FOUNDATION_TOPICS } from "@/lessons/sql/foundations-content";
+import { FOUNDATION_TOPICS } from "@/lessons/outline/sql/foundations-content";
 
 export const Route = createFileRoute("/sql/foundations/$topic")({
   head: ({ params }) => {

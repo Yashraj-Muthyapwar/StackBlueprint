@@ -10,13 +10,14 @@ import { useProgress } from "@/hooks/use-progress";
 import { recordQuizPass, recordQuizScore, useQuizRecords } from "@/hooks/use-quiz-records";
 import { QUIZ_RESULTS_EVENT, type QuizResults } from "@/lib/rivet/quiz";
 import { DATABRICKS_MODULES } from "@/lessons/databricks/curriculum";
+import { DATABRICKS_MODULES as DATABRICKS_MODULES_OUTLINE } from "@/lessons/outline/databricks/curriculum";
 
 export const Route = createFileRoute("/databricks/$topic/$lesson")({
   loader: ({ params }) => {
-    const topic = DATABRICKS_MODULES.find((module) => module.slug === params.topic);
+    const topic = DATABRICKS_MODULES_OUTLINE.find((module) => module.slug === params.topic);
     const lesson = topic?.lessons.find((item) => item.slug === params.lesson);
     if (!topic || !lesson) throw notFound();
-    return { topic, lesson };
+    return { topic: { slug: topic.slug }, lesson: { slug: lesson.slug, title: lesson.title } };
   },
   head: ({ loaderData }) => ({
     meta: loaderData ? [{ title: `${loaderData.lesson.title} · Databricks` }] : [],
@@ -25,7 +26,10 @@ export const Route = createFileRoute("/databricks/$topic/$lesson")({
 });
 
 function DatabricksLessonPage() {
-  const { topic, lesson } = Route.useLoaderData();
+  const found = Route.useLoaderData();
+  // The loader checks that the lesson exists. Its text comes with this page only.
+  const topic = DATABRICKS_MODULES.find((module) => module.slug === found.topic.slug)!;
+  const lesson = topic.lessons.find((item) => item.slug === found.lesson.slug)!;
   const { isCompleted, markComplete, markIncomplete } = useProgress();
   const completed = isCompleted(lesson.slug);
   const records = useQuizRecords();

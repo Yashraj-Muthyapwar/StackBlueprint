@@ -3,7 +3,7 @@ import { LevelPage } from "@/components/journey/LevelPage";
 import { ZoneBackdrop } from "@/components/databricks/journey/ZoneBackdrop";
 import { DATABRICKS_GATE } from "@/components/databricks/journey/theme";
 import { useDatabricksJourney } from "@/components/databricks/journey/useDatabricksJourney";
-import { DATABRICKS_MODULES } from "@/lessons/databricks/curriculum";
+import { DATABRICKS_MODULES } from "@/lessons/outline/databricks/curriculum";
 
 export const Route = createFileRoute("/databricks/$topic/")({
   loader: ({ params }) => {

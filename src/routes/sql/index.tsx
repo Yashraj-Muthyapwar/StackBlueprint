@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useProgress } from "@/hooks/use-progress";
 import { TrackCard } from "@/components/learning-paths/TrackCard";
-import { FOUNDATION_TOPICS, type FoundationTopicMeta } from "@/lessons/sql/foundations-content";
-import { WINDOW_FUNCTION_TOPICS } from "@/lessons/sql/window-functions-content";
-import { QUERYING_TOPICS } from "@/lessons/sql/querying-content";
-import { SPECIALIZED_TOPICS } from "@/lessons/sql/specialized-content";
+import { FOUNDATION_TOPICS } from "@/lessons/outline/sql/foundations-content";
+import { WINDOW_FUNCTION_TOPICS } from "@/lessons/outline/sql/window-functions-content";
+import { QUERYING_TOPICS } from "@/lessons/outline/sql/querying-content";
+import { SPECIALIZED_TOPICS } from "@/lessons/outline/sql/specialized-content";
 import sqlLogo from "@/images/logos/sql-logo.png";
 import {
   AlertTriangle,
@@ -553,7 +553,7 @@ function SqlIndex() {
                   const Icon = t.icon;
                   const isLocked = !t.unlocked;
 
-                  let realTopic: FoundationTopicMeta | undefined;
+                  let realTopic: (typeof FOUNDATION_TOPICS)[string] | undefined;
                   if (t.routeBase === "specialized") {
                     realTopic = SPECIALIZED_TOPICS[t.slug as keyof typeof SPECIALIZED_TOPICS];
                   } else if (t.routeBase === "window-functions") {

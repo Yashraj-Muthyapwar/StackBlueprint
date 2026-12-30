@@ -18,7 +18,7 @@ import {
   Bot,
   FileCode,
 } from "lucide-react";
-import { FOUNDATION_TOPICS } from "@/lessons/web-scraping/foundations-content";
+import { FOUNDATION_TOPICS } from "@/lessons/outline/web-scraping/foundations-content";
 import { useProgress } from "@/hooks/use-progress";
 
 const ICONS: Record<string, any> = {

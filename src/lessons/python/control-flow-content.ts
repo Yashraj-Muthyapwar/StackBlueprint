@@ -1,5 +1,5 @@
 import { type LessonContent } from "@/lessons/types";
-import operatorPrecedenceMnemonic from "@/images/python/control-flow/operator-precedence-mnemonic.png";
+import operatorPrecedenceMnemonic from "@/images/python/control-flow/operator-precedence-mnemonic.jpg";
 
 export const OPERATORS_LESSON: LessonContent = {
   slug: "operators",

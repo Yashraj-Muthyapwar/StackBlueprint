@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { LevelPage } from "@/components/journey/LevelPage";
 import { MongoBackdrop } from "@/components/mongodb/journey/MongoBackdrop";
 import { useMongoJourney } from "@/components/mongodb/journey/useMongoJourney";
-import { MONGODB_TOPICS } from "@/lessons/mongodb/nosql-concepts-content";
+import { MONGODB_TOPICS } from "@/lessons/outline/mongodb/nosql-concepts-content";
 
 export const Route = createFileRoute("/mongodb/$topic/")({
   component: MongoDbTopicPage,

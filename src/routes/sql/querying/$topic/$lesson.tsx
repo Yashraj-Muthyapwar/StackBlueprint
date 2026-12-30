@@ -2,12 +2,13 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 import { QUERYING_TOPICS } from "@/lessons/sql/querying-content";
+import { QUERYING_TOPICS as QUERYING_TOPICS_OUTLINE } from "@/lessons/outline/sql/querying-content";
 import { SectionRenderer } from "@/components/sql/SectionRenderer";
 import { useProgress } from "@/hooks/use-progress";
 
 export const Route = createFileRoute("/sql/querying/$topic/$lesson")({
   head: ({ params }) => {
-    const t = QUERYING_TOPICS[params.topic];
+    const t = QUERYING_TOPICS_OUTLINE[params.topic];
     const l = t?.lessons.find((x) => x.slug === params.lesson);
     if (!t || !l) return { meta: [{ title: "Lesson — SQL Mastery" }] };
     return {

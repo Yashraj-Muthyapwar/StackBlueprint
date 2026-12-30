@@ -18,7 +18,7 @@ import {
   Bot,
   FileCode,
 } from "lucide-react";
-import { SCALE_TOPICS } from "@/lessons/web-scraping/scale-content";
+import { SCALE_TOPICS } from "@/lessons/outline/web-scraping/scale-content";
 import { useProgress } from "@/hooks/use-progress";
 
 const ICONS: Record<string, any> = {

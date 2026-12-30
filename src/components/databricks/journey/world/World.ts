@@ -26,6 +26,7 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createBurst, createGlowTexture } from "@/components/journey/world/effects";
 import { clamp, lerp, smooth } from "@/components/journey/world/layout";
+import { warmUp } from "@/components/journey/world/warm-up";
 import type { LevelStatus } from "@/components/journey/types";
 import { createCore } from "./core";
 import { createGates, createQuarantine } from "./gates";
@@ -191,6 +192,7 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
   let frameId = 0;
   let running = true;
   let ready = false;
+  let warm = false;
   let previous = 0;
   let slow = 0;
   let measured = 0;
@@ -523,7 +525,7 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
   }
 
   function schedule() {
-    if (running && !frameId) frameId = requestAnimationFrame(frame);
+    if (running && warm && !frameId) frameId = requestAnimationFrame(frame);
   }
   function finishDemo() {
     if (!demo || demo.finished) return;
@@ -583,6 +585,11 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
   canvas.addEventListener("click", onClick);
   canvas.addEventListener("webglcontextlost", onLost);
   gates.setLevels(levels, true);
+
+  const stopWarmUp = warmUp(renderer, scene, camera, () => {
+    warm = true;
+    schedule();
+  });
 
   return {
     resize(w: number, h: number) {
@@ -689,6 +696,7 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
     },
     dispose() {
       running = false;
+      stopWarmUp();
       cancelAnimationFrame(frameId);
       window.clearInterval(demoTimer);
       canvas.removeEventListener("pointermove", onMove);

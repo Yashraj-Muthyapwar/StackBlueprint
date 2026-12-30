@@ -11,11 +11,12 @@ import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 import { SectionRenderer as PythonSectionRenderer } from "@/components/python/SectionRenderer";
 import { BuilderRivet } from "@/components/rivet";
 import { useProgress } from "@/hooks/use-progress";
-import { PATTERN_BY_SLUG, PATTERN_SECTION_BY_SLUG } from "@/lessons/roadmap";
+import { PATTERN_BY_SLUG } from "@/lessons/patterns";
+import { PATTERN_BY_SLUG as PATTERN_OUTLINE, PATTERN_SECTION_BY_SLUG } from "@/lessons/roadmap";
 
 export const Route = createFileRoute("/patterns/$pattern/$lesson")({
   head: ({ params }) => {
-    const p = PATTERN_BY_SLUG[params.pattern];
+    const p = PATTERN_OUTLINE[params.pattern];
     const l = p?.lessons.find((x) => x.builder.slug === params.lesson)?.builder;
     if (!l) return { meta: [{ title: "Lesson" }] };
     return {

@@ -1,12 +1,12 @@
 import { type LessonContent } from "@/lessons/types";
 import { type FoundationTopicMeta } from "@/lessons/docker/foundations-content";
 
-import dockerImageImg from "@/images/docker/images-and-containers/docker-image.png";
-import multiStageBuildImg from "@/images/docker/images-and-containers/multi-stage-build.png";
-import pullingImagesImg from "@/images/docker/images-and-containers/pulling-and-inspecting-images.png";
-import runningContainersImg from "@/images/docker/images-and-containers/docker-running-containers.png";
-import containerLifecycleImg from "@/images/docker/images-and-containers/master_the_container_lifecycle.png";
-import imgvsContainerImg from "@/images/docker/images-and-containers/images-vs-containers.png";
+import dockerImageImg from "@/images/docker/images-and-containers/docker-image.jpg";
+import multiStageBuildImg from "@/images/docker/images-and-containers/multi-stage-build.jpg";
+import pullingImagesImg from "@/images/docker/images-and-containers/pulling-and-inspecting-images.jpg";
+import runningContainersImg from "@/images/docker/images-and-containers/docker-running-containers.jpg";
+import containerLifecycleImg from "@/images/docker/images-and-containers/master_the_container_lifecycle.jpg";
+import imgvsContainerImg from "@/images/docker/images-and-containers/images-vs-containers.jpg";
 
 const whatIsImage: LessonContent = {
   slug: "what-is-a-docker-image",

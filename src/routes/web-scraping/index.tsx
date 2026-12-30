@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
-import { FOUNDATION_TOPICS } from "@/lessons/web-scraping/foundations-content";
-import { AUTOMATION_TOPICS } from "@/lessons/web-scraping/automation-content";
-import { SCALE_TOPICS } from "@/lessons/web-scraping/scale-content";
+import { FOUNDATION_TOPICS } from "@/lessons/outline/web-scraping/foundations-content";
+import { AUTOMATION_TOPICS } from "@/lessons/outline/web-scraping/automation-content";
+import { SCALE_TOPICS } from "@/lessons/outline/web-scraping/scale-content";
 import webScraperLogo from "@/images/logos/web-scraper-logo.png";
 
 export const Route = createFileRoute("/web-scraping/")({

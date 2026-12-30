@@ -3,13 +3,14 @@ import { useEffect } from "react";
 import { useProgress } from "@/hooks/use-progress";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
 import { TRANSFORMER_TOPICS } from "@/lessons/transformers/foundations-content";
+import { TRANSFORMER_TOPICS as TRANSFORMER_TOPICS_OUTLINE } from "@/lessons/outline/transformers/foundations-content";
 import { SectionRenderer } from "@/components/transformers/SectionRenderer";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
 export const Route = createFileRoute("/transformers/$topic/$lesson")({
   head: ({ params }) => {
-    const content = TRANSFORMER_TOPICS[
-      params.topic as keyof typeof TRANSFORMER_TOPICS
+    const content = TRANSFORMER_TOPICS_OUTLINE[
+      params.topic as keyof typeof TRANSFORMER_TOPICS_OUTLINE
     ]?.lessons.find((item) => item.slug === params.lesson);
     return {
       meta: content

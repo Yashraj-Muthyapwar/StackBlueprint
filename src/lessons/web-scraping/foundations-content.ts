@@ -1,12 +1,12 @@
 import { type LessonContent } from "@/lessons/types";
-import howWebWorksImg from "@/images/web-scraping/foundations/how-web-works.png";
-import httpMethodsImg from "@/images/web-scraping/foundations/http-methods.png";
-import httpQueryMethodImg from "@/images/web-scraping/foundations/http-query-method.png";
-import httpStatusCodesImg from "@/images/web-scraping/foundations/http-status-codes.png";
-import httpHeadersCookiesImg from "@/images/web-scraping/foundations/http-headers-cookies.png";
-import htmlDOMImg from "@/images/web-scraping/foundations/html-DOM.png";
-import devToolsImg from "@/images/web-scraping/foundations/developer-tools.png";
-import renderingLadderImg from "@/images/web-scraping/foundations/client-side-server-side.png";
+import howWebWorksImg from "@/images/web-scraping/foundations/how-web-works.jpg";
+import httpMethodsImg from "@/images/web-scraping/foundations/http-methods.jpg";
+import httpQueryMethodImg from "@/images/web-scraping/foundations/http-query-method.jpg";
+import httpStatusCodesImg from "@/images/web-scraping/foundations/http-status-codes.jpg";
+import httpHeadersCookiesImg from "@/images/web-scraping/foundations/http-headers-cookies.jpg";
+import htmlDOMImg from "@/images/web-scraping/foundations/html-DOM.jpg";
+import devToolsImg from "@/images/web-scraping/foundations/developer-tools.jpg";
+import renderingLadderImg from "@/images/web-scraping/foundations/client-side-server-side.jpg";
 
 export type WebScrapingFoundationTopicMeta = {
   slug: string;

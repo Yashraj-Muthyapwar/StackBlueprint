@@ -1,19 +1,19 @@
 // Rich lesson content for SQL Foundations. Each lesson is composed of
 // typed sections rendered by src/routes/sql.foundations.$topic.$lesson.tsx.
 
-import clientServerImg from "@/images/sql/foundations/client-server-architecture.png";
-import databasecomponentsImg from "@/images/sql/foundations/database-components.png";
-import datastoredandreadImg from "@/images/sql/foundations/data-stored-and-read-disk.png";
-import normalizationImg from "@/images/sql/foundations/database_normalization.png";
-import denormalizationImg from "@/images/sql/foundations/database_denormalization.png";
-import sqlCommandsImg from "@/images/sql/foundations/sql-command-families.png";
-import filesVsDatabasesImg from "@/images/sql/foundations/files-vs-databases.png";
-import databaseVsDbmsImg from "@/images/sql/foundations/database-vs-dbms.png";
-import theRelationalModelImg from "@/images/sql/foundations/the-relational-model.png";
+import clientServerImg from "@/images/sql/foundations/client-server-architecture.jpg";
+import databasecomponentsImg from "@/images/sql/foundations/database-components.jpg";
+import datastoredandreadImg from "@/images/sql/foundations/data-stored-and-read-disk.jpg";
+import normalizationImg from "@/images/sql/foundations/database_normalization.jpg";
+import denormalizationImg from "@/images/sql/foundations/database_denormalization.jpg";
+import sqlCommandsImg from "@/images/sql/foundations/sql-command-families.jpg";
+import filesVsDatabasesImg from "@/images/sql/foundations/files-vs-databases.jpg";
+import databaseVsDbmsImg from "@/images/sql/foundations/database-vs-dbms.jpg";
+import theRelationalModelImg from "@/images/sql/foundations/the-relational-model.jpg";
 import { type QuizQuestion } from "@/components/lesson/Quiz";
-import databaseKeysImg from "@/images/sql/foundations/database-keys.png";
-import levelsOfAbstractionImg from "@/images/sql/foundations/database-levels.png";
-import databaseLandscapeImg from "@/images/sql/foundations/database-landscape.png";
+import databaseKeysImg from "@/images/sql/foundations/database-keys.jpg";
+import levelsOfAbstractionImg from "@/images/sql/foundations/database-levels.jpg";
+import databaseLandscapeImg from "@/images/sql/foundations/database-landscape.jpg";
 import { sqlQueryingFundamentalsTopic } from "./sql-querying-fundamentals";
 import type { AnyVariant } from "@/components/sql/animation-registry";
 

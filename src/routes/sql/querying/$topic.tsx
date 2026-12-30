@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
-import { QUERYING_TOPICS } from "@/lessons/sql/querying-content";
+import { QUERYING_TOPICS } from "@/lessons/outline/sql/querying-content";
 
 export const Route = createFileRoute("/sql/querying/$topic")({
   // Window functions moved to /sql/window-functions. Keep old links working.

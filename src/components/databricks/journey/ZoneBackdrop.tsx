@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { DATABRICKS_MODULES } from "@/lessons/databricks/curriculum";
+import { DATABRICKS_MODULES } from "@/lessons/outline/databricks/curriculum";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
 
 /** Flat colours of each zone, by day and by night, as CSS variables for the shapes below. */
