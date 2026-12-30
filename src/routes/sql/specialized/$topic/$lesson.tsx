@@ -1,10 +1,7 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { LessonLayout } from "@/components/learning-paths/LessonLayout";
+import { createFileRoute } from "@tanstack/react-router";
 import { SPECIALIZED_TOPICS } from "@/lessons/sql/specialized-content";
 import { SPECIALIZED_TOPICS as SPECIALIZED_TOPICS_OUTLINE } from "@/lessons/outline/sql/specialized-content";
-import { SectionRenderer } from "@/components/sql/SectionRenderer";
-import { useProgress } from "@/hooks/use-progress";
+import { SqlLessonPage } from "@/components/sql/journey/SqlLessonPage";
 
 export const Route = createFileRoute("/sql/specialized/$topic/$lesson")({
   head: ({ params }) => {
@@ -25,47 +22,12 @@ export const Route = createFileRoute("/sql/specialized/$topic/$lesson")({
 
 function LessonPage() {
   const { topic, lesson } = Route.useParams();
-  const t = SPECIALIZED_TOPICS[topic];
-  const { isCompleted, markComplete, markIncomplete } = useProgress();
-  const idx = t?.lessons.findIndex((x) => x.slug === lesson) ?? -1;
-  const l = idx >= 0 ? t!.lessons[idx] : undefined;
-
-  if (!t || !l) {
-    return (
-      <div className="px-6 py-16 text-center text-muted-foreground">
-        Lesson not found.{" "}
-        <Link to="/sql" className="text-mint underline-offset-4 hover:underline">
-          Back to SQL Mastery
-        </Link>
-      </div>
-    );
-  }
-
-  const prev = idx > 0 ? t.lessons[idx - 1] : undefined;
-  const next = idx < t.lessons.length - 1 ? t.lessons[idx + 1] : undefined;
-
-  const hasQuiz = l.sections.some((s) => s.kind === "quiz");
-
-  useEffect(() => {
-    const handleQuizPassed = () => {
-      markComplete(l.slug);
-    };
-    window.addEventListener("quiz-passed", handleQuizPassed);
-    return () => window.removeEventListener("quiz-passed", handleQuizPassed);
-  }, [l.slug, markComplete]);
-
   return (
-    <LessonLayout
-      trackTitle="SQL Mastery"
-      trackPath="/sql"
+    <SqlLessonPage
+      topics={SPECIALIZED_TOPICS}
+      topicSlug={topic}
+      lessonSlug={lesson}
       basePath="/sql/specialized"
-      topic={t as any}
-      lesson={l}
-      hasQuiz={hasQuiz}
-      isCompleted={isCompleted(l.slug)}
-      onToggleComplete={() => isCompleted(l.slug) ? markIncomplete(l.slug) : markComplete(l.slug)}
-      sections={l.sections}
-      renderSection={(s, onQuizActiveChange) => <SectionRenderer section={s} onQuizActiveChange={onQuizActiveChange} />}
     />
   );
 }

@@ -65,6 +65,8 @@ export type JourneyTheme<Place = { place: string; biome: BiomeId }> = {
   regions: Place[];
   modules: Record<string, { landmark?: LandmarkId; objectives: string[] }>;
   destination: { name: string; blurb: string };
+  /** Set by a track whose final quizzes do not use the usual slug ending. */
+  isFinalQuiz?: (lessonSlug: string) => boolean;
 };
 
 /** A theme for a track with its own world, which needs no biomes. */

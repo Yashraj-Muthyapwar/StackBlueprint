@@ -4274,7 +4274,7 @@ export const WINDOW_FUNCTION_TOPICS: Record<string, FoundationTopicMeta> = {
   },
   "multi-dimensional-aggregations": {
     slug: "multi-dimensional-aggregations",
-    title: "Window Functions",
+    title: "Multi-Dimensional Aggregations",
     category: "Advanced SQL",
     iconKey: "database",
     blurb:
