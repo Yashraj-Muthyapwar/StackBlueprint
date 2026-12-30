@@ -126,6 +126,26 @@
   min-height: 2lh;
   font-weight: 500;
 }
+.archive-stage canvas {
+  opacity: 0;
+}
+.archive-stage canvas[data-shown="true"] {
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-stage canvas[data-shown="true"] {
+    transition: none;
+  }
+}
+.archive-loading {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 7rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
 .archive-stage:has(.archive-demo) .archive-light {
   display: none;
 }

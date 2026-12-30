@@ -44,6 +44,26 @@ import "./archive.css";
 const key = "stackblueprint-sql-view";
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The 3D code is separate, so the rest of the site never pays for it. */
+let code: Promise<typeof import("./world")> | undefined;
+function loadWorld() {
+  code ??= import("./world").catch((error) => {
+    code = undefined;
+    throw error;
+  });
+  return code;
+}
+// Fetch it while the page is still starting, not after the saved progress is read.
+if (typeof window !== "undefined") {
+  let list = false;
+  try {
+    list = localStorage.getItem(key) === "list";
+  } catch {
+    /* Browsing privately */
+  }
+  if (!list) loadWorld().catch(() => {});
+}
+
 export function GreatArchive() {
   const [list, setList] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
@@ -142,6 +162,7 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
   const pauseButton = useRef<HTMLButtonElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
   const [dark, setDark] = useState(false);
+  const [shown, setShown] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const control = useRef<ReturnType<typeof mount> | null>(null);
@@ -305,7 +326,7 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
     const fail = () => {
       if (!disposed) unavailable();
     };
-    import("./world")
+    loadWorld()
       .then(({ mount }) => {
         if (!disposed)
           control.current = mount(
@@ -318,11 +339,15 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
             },
             fail,
             (time, playing) => moved.current(time, playing),
+            window.matchMedia("(max-width: 767px), (pointer: coarse)").matches ||
+              (navigator.hardwareConcurrency ?? 8) <= 4,
+            () => setShown(true),
           );
       })
       .catch(fail);
     return () => {
       disposed = true;
+      setShown(false);
       control.current?.dispose();
       control.current = null;
     };
@@ -448,9 +473,15 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
       <div className="archive-stage">
         <canvas
           ref={canvas}
+          data-shown={shown}
           aria-label={"An archive cart at " + chapter.name + " in " + district}
         />
         <div className="archive-light" />
+        {!shown && (
+          <p role="status" className="archive-loading">
+            Opening the archive
+          </p>
+        )}
         <div className="absolute top-3 right-3 z-10 sm:top-5 sm:right-5">{toggle}</div>
         {!demo && (
           <header className="archive-intro">

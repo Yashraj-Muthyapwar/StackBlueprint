@@ -39,8 +39,16 @@ export function mount(
   open: () => void,
   fail: () => void,
   moved: (time: number, playing: boolean) => void,
+  /** A small or low-power device: smaller shadows and fewer pixels. */
+  light: boolean,
+  shown: () => void,
 ) {
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "high-performance",
+  });
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(43, 1, 0.1, 540);
   scene.fog = new T.FogExp2(night ? 0x364768 : 0xfff4de, night ? 0.032 : 0.024);
@@ -62,7 +70,7 @@ export function mount(
     near: 0.5,
     far: 42,
   });
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(light ? 1024 : 2048);
   sun.shadow.normalBias = 0.022;
   sun.shadow.bias = -0.00025;
   scene.add(sun, sun.target);
@@ -109,25 +117,6 @@ export function mount(
   const slip = resultSlip(m, group(scene));
   const work = group(scene);
   const display = motions(m, work);
-  const route = new T.Group();
-  scene.add(route);
-  const fire = new T.MeshBasicMaterial({ color: 0xffd934, fog: false });
-  const points = places.flatMap(({ root }) =>
-    [
-      new T.Vector3(0, 0.39, 3),
-      new T.Vector3(5, 0.39, 2),
-      new T.Vector3(6, 0.39, -1.53),
-      new T.Vector3(12, 2.39, -1.53),
-    ].map((v) => v.add(root.position)),
-  );
-  const road = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points), 544, 0.47, 6), fire);
-  route.add(road);
-  const beacons = places.map(({ root }) => {
-    const star = new T.Mesh(new T.SphereGeometry(1.57, 10, 8), fire);
-    star.position.copy(root.position).add(new T.Vector3(2, 7, 0));
-    route.add(star);
-    return star;
-  });
   const files = slots.map(([x, y], i) => {
     const card = record(m, town, i);
     return { card, end: new T.Vector3(x, y, 0.693) };
@@ -146,9 +135,34 @@ export function mount(
     town.add(link);
     return link;
   });
-  const land = group(scene);
-  vista(m, land);
   m.flush();
+  // Only the last stop flies over the town, so its land and route wait until the learner is near.
+  function buildFlyover() {
+    const all = group(scene);
+    const fire = new T.MeshBasicMaterial({ color: 0xffd934, fog: false });
+    const points = places.flatMap(({ root }) =>
+      [
+        new T.Vector3(0, 0.39, 3),
+        new T.Vector3(5, 0.39, 2),
+        new T.Vector3(6, 0.39, -1.53),
+        new T.Vector3(12, 2.39, -1.53),
+      ].map((v) => v.add(root.position)),
+    );
+    const road = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points), 544, 0.47, 6), fire);
+    all.add(road);
+    const beacons = places.map(({ root }) => {
+      const star = new T.Mesh(new T.SphereGeometry(1.57, 10, 8), fire);
+      star.position.copy(root.position).add(new T.Vector3(2, 7, 0));
+      all.add(star);
+      return star;
+    });
+    vista(m, all);
+    m.flush();
+    all.visible = false;
+    renderer.compile(scene, camera);
+    return { all, road, beacons };
+  }
+  let flyover: ReturnType<typeof buildFlyover> | undefined;
   // Everything the flyover has to show: each terrace from its paving to its roof.
   const sights = places.flatMap(({ root }) =>
     [new T.Vector3(-4, 0, 8), new T.Vector3(12, 0, 8), new T.Vector3(2, 10, -4)].map((v) =>
@@ -169,6 +183,7 @@ export function mount(
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let active = false,
     ready = false,
+    drawn = false,
     frame = 0,
     previous = 0,
     time = 0,
@@ -185,10 +200,31 @@ export function mount(
   const fog = scene.fog;
   const density = fog.density;
   let aspect = 1;
+  let ratio = Math.min(light ? 1.25 : 1.5, window.devicePixelRatio);
+  let frames = 0,
+    spent = 0;
+  /** Lowers resolution, then shadows, when a device cannot keep up. */
+  function tuneQuality(seconds: number) {
+    // The first frame after a pause says nothing, and a very long one is a hidden tab.
+    if (!seconds || seconds > 0.25) {
+      frames = spent = 0;
+      return;
+    }
+    frames++;
+    spent += seconds;
+    if (frames < 70) return;
+    const average = spent / frames;
+    frames = spent = 0;
+    if (average < 0.027) return;
+    if (ratio > 1) {
+      ratio = Math.max(1, ratio - 0.25);
+      updateSize();
+    } else if (sun.castShadow && average > 0.036) sun.castShadow = false;
+  }
   const updateSize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     aspect = w / Math.max(h, 1);
-    renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio));
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
     renderer.shadowMap.needsUpdate = true;
@@ -200,6 +236,7 @@ export function mount(
     // visibility() resets previous so time spent in another tab never counts.
     const elapsed = previous ? (now - previous) / 1000 : 0;
     const dt = Math.min(0.05, elapsed);
+    tuneQuality(elapsed);
     previous = now;
     const still = motion.matches;
     const prevView = view;
@@ -241,10 +278,13 @@ export function mount(
     zoom = moveFocus(zoom, target, dt, still);
     const fly = index === 16 && lastDemo ? ease(show / 0.19) * (1 - ease((show - 0.54) / 0.22)) : 0;
 
-    route.visible = land.visible = fly > 0.01;
-    water.visible = sky.visible = !land.visible;
-    road.geometry.setDrawRange(0, Math.floor(544 * clamp((show - 0.12) / 0.43)) * 36);
-    beacons.forEach((v, i) => (v.visible = show > 0.12 + i * 0.025));
+    if (state.scroll > 14.5) flyover ??= buildFlyover();
+    if (flyover) {
+      flyover.all.visible = fly > 0.01;
+      water.visible = sky.visible = !flyover.all.visible;
+      flyover.road.geometry.setDrawRange(0, Math.floor(544 * clamp((show - 0.12) / 0.43)) * 36);
+      flyover.beacons.forEach((v, i) => (v.visible = show > 0.12 + i * 0.025));
+    }
     fog.density = density * (0.0011 / density) ** fly;
     origin.copy(step).multiplyScalar(view);
     lights.position.copy(origin);
@@ -395,6 +435,10 @@ export function mount(
     });
     if (fly > 0.06) renderer.shadowMap.needsUpdate = false;
     renderer.render(scene, camera);
+    if (!drawn) {
+      drawn = true;
+      shown();
+    }
     if (
       !still &&
       (view !== state.scroll ||
