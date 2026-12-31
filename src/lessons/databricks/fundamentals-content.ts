@@ -2,6 +2,10 @@ import introToDatabricksImg from "@/images/databricks/foundations/Intro-to-datab
 import evolutionImg from "@/images/databricks/foundations/Evolution_of_Data_Architectures.jpg";
 import comparisonImg from "@/images/databricks/foundations/Data_Lake_vs_Data_Warehouse_vs_Data_Lakehouse.jpg";
 import architectureImg from "@/images/databricks/foundations/Databricks_Platform_Architecture.jpg";
+import workspaceImg from "@/images/databricks/foundations/Workspace_Notebooks_and_Git_Folders.jpg";
+import computeImg from "@/images/databricks/foundations/Compute_Types_and_Databricks_Runtime.jpg";
+import catalogImg from "@/images/databricks/foundations/Unity_Catalog_and_SQL_Warehouses.jpg";
+import { fundamentalsFinalQuiz } from "./fundamentals-final-quiz";
 import type { DatabricksModule } from "./types";
 
 export const fundamentals: DatabricksModule = {
@@ -979,7 +983,7 @@ export const fundamentals: DatabricksModule = {
         {
           kind: "prose",
           body: [
-            "We will examine both in next Lesson.",
+            "We will examine both in a later lesson.",
             "### Storage",
             "Data is stored in scalable cloud object storage. `Delta Lake` manages transactional tables using data files and a transaction log.",
             "Because storage is separate from compute, terminating compute resources does not delete data already committed to persistent storage.",
@@ -1188,28 +1192,1007 @@ export const fundamentals: DatabricksModule = {
       ],
     },
     {
-      slug: "databricks-compute-resources-compute-types-and-databricks-runtime",
-      title: "Compute resources, compute types and Databricks Runtime",
-      subtitle: "",
-      sections: [],
+      slug: "databricks-workspace-notebooks-sql-warehouses-and-git-folders",
+      title: "Workspace, notebooks and Git folders",
+      subtitle: "Organize, develop, run and version your code.",
+      sections: [
+        {
+          kind: "prose",
+          heading: "",
+          body: [
+            "A `Databricks` workspace is a collaborative cloud environment where data engineers, analysts and data scientists develop, execute and manage data workloads. `Notebooks` provide an interactive interface for writing and executing code, while `Git folders` integrate version control to support collaborative development, code reviews and deployment workflows.",
+          ],
+        },
+        {
+          kind: "image",
+          src: workspaceImg,
+          alt: "Diagram of a Databricks account with development, staging and production workspaces, a notebook whose cells run on attached compute, and a Git folder that pulls from and pushes to GitHub, followed by five hands-on steps",
+          caption: "Organize, develop, execute and version your code",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: More than running code",
+          body: [
+            "Data engineering requires more than executing code. Engineers must organize source files, collaborate with team members, track code changes and manage different development environments.",
+            "`Databricks` provides three integrated capabilities:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Workspace:** organizes development resources.",
+            "**Notebooks:** support interactive development and execution.",
+            "**Git folders:** provide source control and collaborative development.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Together, these capabilities support the transition from experimental code to production-ready pipelines.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "2. INTUITION: A software development office",
+          body: ["Imagine a software development office."],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Workspace, the office:** contains the tools, documents and resources that engineering teams need.",
+            "**Notebook, the workbench:** where engineers write, execute, test and refine their code.",
+            "**Git folder, the version-controlled archive:** keeps the code history and synchronizes changes with a remote repository.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "office",
+          caption: "A development office next to the Databricks workspace",
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Inside the workspace",
+          body: [
+            "### Workspace",
+            "A `workspace` organizes development assets such as notebooks, source files, Git folders, jobs and dashboards.",
+            "A Databricks `account` can contain multiple workspaces. Organizations commonly separate development, staging and production environments.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "workspaces",
+          caption: "Example organization of Databricks workspaces and development assets",
+        },
+        {
+          kind: "prose",
+          body: [
+            "### Notebooks",
+            "A `notebook` is an interactive document that contains executable code cells, documentation and execution results.",
+            "Notebooks separate development from execution. The notebook contains the instructions, while the attached `compute` resource executes them.",
+            "`Databricks` supports cell-level language selection through `magic commands`.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Magic commands",
+          headers: ["Magic command", "Purpose"],
+          rows: [
+            ["%python", "Execute Python code"],
+            ["%sql", "Execute SQL queries"],
+            ["%md", "Add Markdown documentation"],
+            ["%scala", "Execute Scala on supported compute"],
+            ["%r", "Execute R on supported compute"],
+            ["%pip", "Install Python packages"],
+            ["%run", "Execute another notebook on supported compute"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Language and command availability depend on the selected compute environment.",
+            "### Git folders",
+            "`Git folders`, formerly known as Databricks Repos, connect workspace development assets to Git repositories. They support operations such as cloning, branching, committing, pulling and pushing changes.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "git-flow",
+          caption: "From a cloned repository to a merged change",
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          title: "Important distinction",
+          body: "Git tracks source code and supported development assets. It does not automatically version the contents of your Delta tables. `Delta Lake` provides its own data versioning mechanism.",
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: A sales notebook",
+          body: ["**Step 1: Create the notebook.** In your Databricks workspace:"],
+        },
+        {
+          kind: "list",
+          items: [
+            "Select **New → Notebook**.",
+            "Name it `sales_analysis`.",
+            "Select `Python` as the default language.",
+            "Connect the notebook to available compute.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: ["**Step 2: Document it.**"],
+        },
+        {
+          kind: "code",
+          language: "markdown",
+          caption: "Markdown cell",
+          code: "%md\n# Retail Sales Analysis\n\nCalculate revenue by product using PySpark and SQL.",
+        },
+        {
+          kind: "prose",
+          body: ["**Step 3: Create the data.**"],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'data = [\n    (101, "Laptop", 1200),\n    (102, "Phone", 800),\n    (103, "Laptop", 1500)\n]\n\ndf = spark.createDataFrame(\n    data, ["order_id", "product", "amount"]\n)\n\ndf.createOrReplaceTempView("sales")',
+        },
+        {
+          kind: "prose",
+          body: ["**Step 4: Query it with SQL.**"],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nSELECT\n    product,\n    SUM(amount) AS total_revenue\nFROM sales\nGROUP BY product;",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (2 rows)",
+          headers: ["product", "total_revenue"],
+          rows: [
+            ["Laptop", "2700"],
+            ["Phone", "800"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "The Python and SQL cells can work with the same `temporary view` within the same notebook Spark session.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "notebook-cells",
+          caption: "Cells send code to compute, and the results come back",
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 5: Version it with Git.** If Git integration is available in your workspace:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "Configure your Git provider credentials.",
+            "Select **New → Git folder**.",
+            "Enter your GitHub repository URL.",
+            "Create a branch named `feature/sales-analysis`.",
+            "Create or copy your notebook into the Git folder.",
+            "Commit and push your changes.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "If your GitHub workflow already uses `main`, `staging` and feature branches, you can apply the same branching strategy to Databricks projects.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "5. TRADE-OFFS: Engineering decisions",
+          body: [],
+        },
+        {
+          kind: "table",
+          caption: "Benefits and risks",
+          headers: ["Component", "Benefit", "Engineering risk"],
+          rows: [
+            ["Workspace", "Centralized collaboration", "Requires permission management"],
+            [
+              "Notebooks",
+              "Rapid experimentation and debugging",
+              "Hidden state and out-of-order cell execution",
+            ],
+            [
+              "Git folders",
+              "Version control and collaboration",
+              "Merge conflicts and branch management",
+            ],
+            [
+              "Python source files",
+              "Reusability and testability",
+              "Less interactive than notebooks",
+            ],
+            [
+              "Multiple workspaces",
+              "Environment isolation",
+              "Additional administrative complexity",
+            ],
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "info",
+          title: "Best practice",
+          body: "Use notebooks for exploration and interactive development. Move reusable business logic into `Python` modules and maintain production code in `Git`.",
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: ["Create a notebook named `employee_analysis`."],
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Add a Markdown cell describing its purpose.",
+            "Create a DataFrame containing five employee records with employee ID, department and salary.",
+            "Register it as a temporary view.",
+            "Use a SQL cell to calculate the average salary per department.",
+            "If Git integration is available, commit the notebook to a feature branch.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, one cell for each task and a check after each task that can be checked. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-05-workspace-notebooks-and-git-folders.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "A `workspace` organizes notebooks, source files, Git folders, jobs and dashboards.",
+            "A notebook holds the instructions. The attached `compute` executes them.",
+            "`Magic commands` select the language of one cell.",
+            "`Git folders` version your code, not the contents of your Delta tables.",
+            "Explore in notebooks. Move reusable logic into Python modules and keep it in Git.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-output",
+              question:
+                "The sales view has Laptop 1200, Phone 800 and Laptop 1500. You group by product and sum amount. How many rows return?",
+              options: ["1", "2", "3", "4"],
+              correctIndex: 1,
+              explanation: "There are two products: Laptop (2700) and Phone (800).",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-approach",
+              question:
+                "Several notebooks need the same cleaning logic, and the team wants to test it. What fits?",
+              options: [
+                "Copy the cell into each notebook",
+                "Move it into a Python module kept in Git",
+                "Put it in a Markdown cell",
+                "Create one workspace for each notebook",
+              ],
+              correctIndex: 1,
+              explanation: "Source files are easier to reuse and test.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-query",
+              question:
+                "In a notebook whose default language is Python, which cell runs a SQL query?",
+              options: [
+                "A cell that starts with %md",
+                "A cell that starts with %sql",
+                "A cell that starts with %pip",
+                "A cell that starts with %run",
+              ],
+              correctIndex: 1,
+              explanation: "`%sql` sets the language of that cell to SQL.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-compute",
+              question:
+                "A notebook is open but no compute is attached. What happens when you want to run a cell?",
+              options: [
+                "The browser runs the code",
+                "The code cannot run until compute is attached",
+                "GitHub runs the code",
+                "The control plane stores the result as a table",
+              ],
+              correctIndex: 1,
+              explanation: "The notebook contains the instructions. Compute executes them.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-pitfall",
+              question:
+                "A bad job overwrote rows in a Delta table. What do you use to see the earlier versions of the data?",
+              options: [
+                "The Git commit history",
+                "Delta Lake table history",
+                "The notebook name",
+                "A new feature branch",
+              ],
+              correctIndex: 1,
+              explanation: "Git versions code. `Delta Lake` versions table data.",
+            },
+          ],
+        },
+      ],
     },
     {
-      slug: "databricks-workspace-notebooks-sql-warehouses-and-git-folders",
-      title: "Workspace, notebooks, SQL warehouses and Git folders",
-      subtitle: "",
-      sections: [],
+      slug: "databricks-compute-resources-compute-types-and-databricks-runtime",
+      title: "Compute types and Databricks Runtime",
+      subtitle: "Choose the right compute for the workload.",
+      sections: [
+        {
+          kind: "prose",
+          heading: "",
+          body: [
+            "`Databricks` compute refers to the computing resources used to execute data engineering, analytics and machine learning workloads. Databricks provides different compute types based on workload characteristics, scalability and infrastructure requirements.",
+            "`Databricks Runtime` (DBR) is an optimized software environment that includes `Apache Spark`, `Delta Lake` support, programming language environments, libraries and performance enhancements required to execute these workloads.",
+          ],
+        },
+        {
+          kind: "image",
+          src: computeImg,
+          alt: "Diagram comparing classic all-purpose compute to a car, classic jobs compute to a truck, serverless compute to a taxi and a SQL warehouse to a train, with the driver and worker layout of classic compute, the layers of Databricks Runtime and one sum run in PySpark and SQL",
+          caption: "Choose the right compute for the workload",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: One size does not fit every workload",
+          body: [
+            "Different data workloads have different resource requirements. An engineer experimenting with a notebook, an automated ETL pipeline processing millions of records and a business analyst executing SQL queries do not necessarily require the same computing environment.",
+            "Using identical compute resources for every workload can introduce unnecessary costs, resource contention and performance bottlenecks.",
+            "`Databricks` provides specialized compute options to balance performance, scalability, cost and operational complexity.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "2. INTUITION: A transportation company",
+          body: [
+            "Imagine a transportation company that selects different vehicles based on its requirements.",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**All-purpose compute, a personal car:** available for interactive, flexible and repeated use.",
+            "**Jobs compute, a delivery truck:** allocated to perform a specific scheduled operation.",
+            "**Serverless compute, a taxi service:** available on demand without managing the vehicle.",
+            "**SQL warehouse, a specialized train:** optimized for a particular class of workloads.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Compute represents the vehicle. `Databricks Runtime` represents the software environment that enables the vehicle to perform its work.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Compute types and the runtime",
+          body: ["### Compute types"],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Classic all-purpose compute:** designed primarily for interactive development, exploration and debugging. Engineers can configure and reuse compute resources across notebook sessions.",
+            "**Classic jobs compute:** designed for automated workloads. Databricks provisions compute for a job run or its tasks and terminates that compute when it is no longer required by the run.",
+            "**Serverless compute:** Databricks manages infrastructure provisioning, scaling and maintenance. It supports notebooks, jobs and pipelines, subject to workload compatibility.",
+            "**SQL warehouse:** a specialized compute resource optimized for SQL queries, analytical workloads and business intelligence. It supports serverless, pro and classic deployment options.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: ["### Inside classic compute"],
+        },
+        {
+          kind: "table",
+          caption: "Compute settings",
+          headers: ["Parameter", "Responsibility"],
+          rows: [
+            ["Driver node", "Coordinates Spark execution"],
+            ["Worker nodes", "Host executors that process data"],
+            ["Node type", "Determines CPU and memory capacity"],
+            ["Autoscaling", "Adjusts the number of workers within configured limits"],
+            ["Auto-termination", "Stops idle all-purpose compute"],
+            ["Access mode", "Determines how users can securely use compute"],
+            ["Runtime version", "Determines the execution environment and supported features"],
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "cluster",
+          caption: "A driver, its workers, autoscaling and auto-termination",
+        },
+        {
+          kind: "prose",
+          body: [
+            "Driver, executor and distributed execution mechanics will be covered in Module 2.",
+            "### Databricks Runtime",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Runtime layers, from top to bottom",
+          headers: ["Layer", "What it provides"],
+          rows: [
+            ["Databricks optimizations", "Performance and platform integrations"],
+            ["Apache Spark + Delta Lake", "Distributed processing and transactional tables"],
+            ["Languages and libraries", "Python, Scala, Java, R and packages"],
+            ["System environment", "Operating system and dependencies"],
+            ["Underlying compute infrastructure", "CPU, memory and network"],
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Runtime variants",
+          headers: ["Runtime", "Purpose"],
+          rows: [
+            ["Standard Databricks Runtime", "General data processing and engineering"],
+            ["LTS Runtime", "Long-term support and production stability"],
+            ["Databricks Runtime ML", "Preconfigured machine learning environment"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "For example, `Databricks Runtime` 17.3 LTS includes `Apache Spark` 4.0.0. DBR and Apache Spark have independent version numbers.",
+            "`Serverless compute` differs because Databricks manages the underlying runtime. For serverless notebooks and jobs, `environment versions` help control Python and library compatibility.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: The same result on different compute",
+          body: [
+            "**Step 1: Inspect your environment.** Create a Python notebook and connect it to available compute.",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'import sys\n\nprint("Python Version:", sys.version)\nprint("Spark Version:", spark.version)',
+        },
+        {
+          kind: "prose",
+          body: [
+            "The output depends on your selected execution environment.",
+            "**Step 2: Run a PySpark aggregation.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'from pyspark.sql.functions import sum\n\ndf = spark.range(1, 100001)\n\ndf.agg(\n    sum("id").alias("total")\n).show()',
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 3: Run the same work in SQL.** Use a SQL notebook cell, or the SQL Editor connected to a `SQL warehouse`.",
+          ],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nSELECT SUM(id) AS total\nFROM range(1, 100001);",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (1 row)",
+          headers: ["total"],
+          rows: [["5000050000"]],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Both approaches produce the same result, but they can execute using different compute resources.",
+            "If you use `Databricks Free Edition`, perform the serverless exercises. Classic compute configurations require a suitable paid workspace or trial.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "same-sum",
+          caption: "One calculation, two kinds of compute",
+        },
+        {
+          kind: "prose",
+          heading: "5. TRADE-OFFS: Engineering decisions",
+          body: [],
+        },
+        {
+          kind: "table",
+          caption: "Benefits and limits",
+          headers: ["Compute type", "Suitable workload", "Limitation"],
+          rows: [
+            ["Classic all-purpose", "Interactive development", "Idle compute costs"],
+            [
+              "Classic jobs",
+              "Automated jobs requiring custom configurations",
+              "Provisioning overhead",
+            ],
+            [
+              "Serverless",
+              "Interactive development and supported automated workloads",
+              "Restricted infrastructure customization",
+            ],
+            [
+              "SQL warehouse",
+              "SQL analytics and BI dashboards",
+              "Not a general-purpose Python execution environment",
+            ],
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Which one do you choose?",
+          headers: ["Your situation", "Compute"],
+          rows: [
+            ["Developing and debugging a notebook", "Serverless notebook compute"],
+            ["Running a scheduled ETL pipeline", "Serverless jobs compute"],
+            ["Requiring custom infrastructure settings", "Classic compute"],
+            ["Executing SQL analytics and BI queries", "SQL warehouse"],
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "info",
+          title: "How to choose",
+          body: "Select compute based on workload compatibility, performance requirements, infrastructure control and total execution cost.",
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: ["Consider a retail organization with four workloads:"],
+        },
+        {
+          kind: "list",
+          heading: "Workloads",
+          items: [
+            "A data engineer developing a PySpark pipeline.",
+            "An automated ETL pipeline running every night.",
+            "A Power BI dashboard displaying sales metrics.",
+            "A workload requiring customized infrastructure and networking.",
+          ],
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Select an appropriate compute type for each workload.",
+            "Explain the reason for each selection.",
+            "Inspect the Python and Spark versions in your notebook.",
+            "Execute a PySpark aggregation and its equivalent SQL query.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, one cell for each task and a check after each task. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-06-compute-types-and-databricks-runtime.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "Compute runs your workload. `Databricks Runtime` is the software environment on that compute.",
+            "Use all-purpose compute for interactive work and jobs compute for automated runs.",
+            "With `serverless compute`, Databricks manages the infrastructure.",
+            "A `SQL warehouse` is for SQL analytics and BI, not general Python code.",
+            "DBR and Apache Spark have independent version numbers.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-compute-resources-compute-types-and-databricks-runtime-output",
+              question: "What does `SELECT SUM(id) AS total FROM range(1, 5)` return?",
+              options: ["15", "10", "5 rows", "4 rows"],
+              correctIndex: 1,
+              explanation:
+                "`range(1, 5)` gives 1, 2, 3 and 4. The end value is not included, and the sum is one row.",
+            },
+            {
+              id: "databricks-compute-resources-compute-types-and-databricks-runtime-approach",
+              question: "A Power BI dashboard runs SQL queries all day. Which compute fits best?",
+              options: [
+                "Classic jobs compute",
+                "SQL warehouse",
+                "Classic all-purpose compute",
+                "Databricks Runtime ML",
+              ],
+              correctIndex: 1,
+              explanation: "A SQL warehouse is optimized for SQL analytics and BI.",
+            },
+            {
+              id: "databricks-compute-resources-compute-types-and-databricks-runtime-query",
+              question: "Which line prints the Spark version of the current session?",
+              options: [
+                "print(sys.version)",
+                "print(spark.version)",
+                "print(spark.sql.version)",
+                "print(dbr.version)",
+              ],
+              correctIndex: 1,
+              explanation:
+                "`spark.version` is the Spark version. `sys.version` is the Python version.",
+            },
+            {
+              id: "databricks-compute-resources-compute-types-and-databricks-runtime-runtime",
+              question: "What is Databricks Runtime?",
+              options: [
+                "A type of virtual machine",
+                "The software environment that runs on the compute",
+                "A cloud storage account",
+                "A job scheduler",
+              ],
+              correctIndex: 1,
+              explanation:
+                "It includes Spark, Delta Lake support, libraries and performance improvements.",
+            },
+            {
+              id: "databricks-compute-resources-compute-types-and-databricks-runtime-pitfall",
+              question:
+                "A team leaves classic all-purpose compute running without auto-termination. What is the main risk?",
+              options: [
+                "Tables are deleted",
+                "They pay for idle compute",
+                "The runtime version changes",
+                "SQL stops working",
+              ],
+              correctIndex: 1,
+              explanation: "Idle compute still costs money.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: "databricks-unity-catalog-and-sql-warehouses",
+      title: "Unity Catalog and SQL warehouses",
+      subtitle: "Govern data centrally and query it with independent compute.",
+      sections: [
+        {
+          kind: "prose",
+          body: [
+            "`Unity Catalog` is a centralized governance layer in Databricks that manages access control, metadata, data discovery, auditing and lineage for data and AI assets across workspaces.",
+            "A `SQL warehouse` is a specialized compute resource that executes SQL queries for data exploration, analytics, reporting and business intelligence. `Unity Catalog` governs access to the data, while SQL warehouses provide the computational resources to process it.",
+          ],
+        },
+        {
+          kind: "image",
+          src: catalogImg,
+          alt: "Unity Catalog governance across workspaces, the catalog hierarchy, SQL query execution and a hands-on retail sales example",
+          caption: "Govern data centrally. Query it with independent compute.",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: Shared data needs one set of rules",
+          body: [
+            "In large organizations, multiple teams access shared datasets. Without centralized governance, engineers must manage permissions independently across different environments. This creates security risks, inconsistent access policies and administrative overhead.",
+            "Databricks addresses these problems through two complementary components:",
+          ],
+        },
+        {
+          kind: "list",
+          heading: "Two components",
+          items: [
+            "`Unity Catalog`: Centralizes data governance and access management.",
+            "`SQL warehouses`: Provide independently scalable compute for SQL workloads.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "This separation allows organizations to govern data consistently without restricting teams to a single compute environment.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "2. INTUITION: A university library",
+          body: ["Imagine a university library."],
+        },
+        {
+          kind: "list",
+          heading: "The parts of the library",
+          items: [
+            "**Library catalog:** Organizes books and maintains their information.",
+            "**Librarian:** Determines who can access restricted books.",
+            "**Reading rooms:** Provide resources for students to use the books.",
+            "**Bookshelves:** Store the actual books.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "`Unity Catalog` acts as the catalog and librarian. SQL warehouses act as the reading rooms, while `cloud object storage` maintains the actual data.",
+            "Multiple reading rooms can access the same collection of books without maintaining separate copies.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "library",
+          caption: "The library on one side, Databricks on the other",
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Names, permissions and compute",
+          body: [
+            "### The three-level namespace",
+            "`Unity Catalog` organizes data assets through a hierarchical structure. A full table name has three parts, `catalog.schema.table`. For example, `retail.sales.orders`.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "The hierarchy",
+          headers: ["Component", "Responsibility", "Example"],
+          rows: [
+            ["Metastore", "Top-level container for governance metadata", "One for the region"],
+            [
+              "Catalog",
+              "Organizes data by business domain, project or environment",
+              "retail, finance",
+            ],
+            ["Schema", "Groups related tables, views, volumes and functions", "sales, inventory"],
+            ["Table", "Represents structured data", "orders, products"],
+            ["Volume", "Provides governed access to non-tabular files", "Images, PDF files"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "The three-level namespace uniquely identifies data objects within a `metastore`.",
+            "### SQL warehouses",
+            "A `SQL warehouse` provides compute resources optimized for SQL workloads. You can use it through the `SQL Editor`, dashboards and external BI tools.",
+            "### What happens when you run a query",
+          ],
+        },
+        {
+          kind: "list",
+          heading: "SQL query execution",
+          items: [
+            "**Submit:** You send a SQL query from the workspace.",
+            "**Authorize:** The warehouse resolves the table name and checks your access through `Unity Catalog`.",
+            "**Process:** The authorized compute reads and processes data from cloud storage.",
+            "**Return:** The `SQL warehouse` returns the results to you.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "uc-query",
+          caption: "One query, from submit to result",
+        },
+        {
+          kind: "prose",
+          body: [
+            "To read a `Unity Catalog` table, you generally need the following privileges. You also need permission to use the `SQL warehouse`.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Privileges needed to read one table",
+          headers: ["Privilege", "Granted on", "Lets you"],
+          rows: [
+            ["CAN USE", "SQL warehouse", "Run queries on the compute"],
+            ["USE CATALOG", "Catalog", "Reach objects inside the catalog"],
+            ["USE SCHEMA", "Schema", "Reach objects inside the schema"],
+            ["SELECT", "Table", "Read the rows"],
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          title: "Compute access is not data access",
+          body: "Permission to use a `SQL warehouse` does not automatically grant permission to read a table.",
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: Create and query a sales table",
+          body: [
+            "A retail engineer wants to create a sales table and allow analysts to query it.",
+            "Open the `SQL Editor`, connect to an available `SQL warehouse` and select a writable catalog and schema.",
+            "**Step 1: Identify the current namespace.**",
+          ],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL Editor",
+          code: "SELECT current_catalog(), current_schema();",
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 2: Create a Delta table.** Use a new table name if this learning table already exists.",
+          ],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL Editor",
+          code: "CREATE TABLE lesson17_sales\nUSING DELTA\nAS\nSELECT * FROM VALUES\n    (101, 'Laptop', 1200),\n    (102, 'Phone', 800),\n    (103, 'Laptop', 1500)\nAS sales(order_id, product, amount);",
+        },
+        { kind: "prose", body: ["**Step 3: Execute an analytical query.**"] },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL Editor",
+          code: "SELECT\n    product,\n    SUM(amount) AS total_sales\nFROM lesson17_sales\nGROUP BY product\nORDER BY product;",
+        },
+        {
+          kind: "databricks-visual",
+          id: "sales-total",
+          caption: "Three order rows become two totals",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (2 rows)",
+          headers: ["product", "total_sales"],
+          rows: [
+            ["Laptop", "2700"],
+            ["Phone", "800"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 4: Inspect the table in Catalog Explorer.** Open your catalog and schema, then select `lesson17_sales`. Explore its columns, metadata and permissions.",
+            "`Unity Catalog` manages the governance of the table, the `SQL warehouse` executes the query, and `cloud object storage` maintains the persisted `Delta` table.",
+          ],
+        },
+        { kind: "prose", heading: "5. TRADE-OFFS: Benefits and risks", body: [] },
+        {
+          kind: "table",
+          caption: "What you gain and what can go wrong",
+          headers: ["Feature", "Benefit", "Engineering risk"],
+          rows: [
+            [
+              "Centralized governance",
+              "Consistent access policies",
+              "Incorrect permissions can block workloads",
+            ],
+            [
+              "Three-level namespace",
+              "Structured data organization",
+              "Requires careful catalog and schema design",
+            ],
+            [
+              "SQL warehouses",
+              "Scalable SQL execution",
+              "Inefficient queries can increase compute costs",
+            ],
+            [
+              "Privilege inheritance",
+              "Simplified permission management",
+              "Broad privileges can expose sensitive data",
+            ],
+            [
+              "Independent compute",
+              "Multiple teams can access shared data",
+              "Concurrent workloads can increase costs",
+            ],
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: ["Use your Databricks workspace."],
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Identify your current catalog and schema.",
+            "Create a `Delta` table named `lesson17_employees` with five employee records that contain employee ID, name, department and salary.",
+            "Calculate the average salary for each department.",
+            "Locate the table in `Catalog Explorer` and inspect its permissions.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, one cell for each task and a check after each task. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-07-unity-catalog-and-sql-warehouses.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "`Unity Catalog` governs the data. A `SQL warehouse` runs the SQL.",
+            "A full table name is `catalog.schema.table`.",
+            "To read a table you generally need `USE CATALOG`, `USE SCHEMA` and `SELECT`.",
+            "Permission to use compute does not grant permission to read data.",
+            "Grants are inherited by the objects inside, so keep broad grants rare.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-unity-catalog-and-sql-warehouses-output",
+              question:
+                "`lesson17_sales` has 3 rows: two Laptop orders and one Phone order. How many rows does `GROUP BY product` return?",
+              options: ["1", "2", "3", "5"],
+              correctIndex: 1,
+              explanation: "There is one row for each product: Laptop and Phone.",
+            },
+            {
+              id: "databricks-unity-catalog-and-sql-warehouses-approach",
+              question:
+                "An analyst has `CAN USE` on a SQL warehouse but cannot read `retail.sales.orders`. What is missing?",
+              options: [
+                "A larger warehouse",
+                "Privileges on the catalog, schema and table",
+                "A Python notebook",
+                "A second copy of the table",
+              ],
+              correctIndex: 1,
+              explanation:
+                "Compute access does not grant data access. The analyst needs `USE CATALOG`, `USE SCHEMA` and `SELECT`.",
+            },
+            {
+              id: "databricks-unity-catalog-and-sql-warehouses-query",
+              question:
+                "Which query uses the three-level namespace correctly for the `orders` table in the `sales` schema of the `retail` catalog?",
+              options: [
+                "SELECT * FROM sales.retail.orders",
+                "SELECT * FROM retail.sales.orders",
+                "SELECT * FROM orders.sales.retail",
+                "SELECT * FROM retail.orders.sales",
+              ],
+              correctIndex: 1,
+              explanation: "The order is catalog, schema, table.",
+            },
+            {
+              id: "databricks-unity-catalog-and-sql-warehouses-component",
+              question: "Which component executes a SQL query?",
+              options: ["Metastore", "Catalog", "SQL warehouse", "Cloud object storage"],
+              correctIndex: 2,
+              explanation:
+                "The warehouse is the compute. The metastore holds metadata and storage holds the data.",
+            },
+            {
+              id: "databricks-unity-catalog-and-sql-warehouses-pitfall",
+              question:
+                "A team grants `SELECT` on a whole catalog to a large group. What is the main risk?",
+              options: [
+                "The warehouse stops working",
+                "The group can read sensitive tables inside that catalog",
+                "The tables are copied to each workspace",
+                "Table names become two-level",
+              ],
+              correctIndex: 1,
+              explanation: "Privileges are inherited by the schemas and tables inside the catalog.",
+            },
+          ],
+        },
+      ],
     },
     {
       slug: "databricks-fundamentals-final-quiz",
       title: "Databricks Fundamentals: Final Quiz",
-      subtitle: "",
-      sections: [],
+      subtitle:
+        "20 questions on the seven lessons of this module. Answer at least 16 correctly to pass.",
+      sections: [{ kind: "quiz", questions: fundamentalsFinalQuiz, isFinalQuiz: true }],
     },
     {
       slug: "databricks-fundamentals-cheatsheet",
       title: "Databricks Fundamentals: Cheatsheet",
-      subtitle: "",
-      sections: [],
+      subtitle: "The whole module on one page.",
+      sections: [{ kind: "cheatsheet", cheatsheetId: "fundamentals" }],
     },
   ],
 };
