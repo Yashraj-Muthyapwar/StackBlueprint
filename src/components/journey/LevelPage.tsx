@@ -29,6 +29,12 @@ type Props = {
   describe: (lessonSlug: string) => string | undefined;
   /** The track's own name for its gates. */
   words?: GateWords;
+  /** Finds the final quiz in a track that does not use the usual slug ending. */
+  isQuiz?: (lessonSlug: string) => boolean;
+  /** The track's own next step and gate text. */
+  guide?: ReturnType<typeof levelGuide>;
+  /** Shown in place of the final quiz card when a level has no final quiz. */
+  gateNote?: ReactNode;
 };
 
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -36,11 +42,22 @@ const CARD = "rounded-2xl border-2 bg-card shadow-sm";
 const LINK_CARD = cn(CARD, FOCUS, "group transition-[border-color,box-shadow] hover:shadow-md");
 
 /** Module page for a journey track: what the level teaches, what to do next, and what opens the gate. */
-export function LevelPage({ level, levels, region, trackTitle, mapPath, describe, words }: Props) {
-  const { action, goal, retry, failed, unpublished } = levelGuide(level, levels.length, words);
+export function LevelPage({
+  level,
+  levels,
+  region,
+  trackTitle,
+  mapPath,
+  describe,
+  words,
+  isQuiz = isFinalQuiz,
+  guide = levelGuide(level, levels.length, words),
+  gateNote,
+}: Props) {
+  const { action, goal, retry, failed, unpublished } = guide;
   const next = nextLesson(level);
-  const lessons = level.lessons.filter((l) => !isFinalQuiz(l.slug));
-  const finalQuiz = level.lessons.find((l) => isFinalQuiz(l.slug));
+  const lessons = level.lessons.filter((l) => !isQuiz(l.slug));
+  const finalQuiz = level.lessons.find((l) => isQuiz(l.slug));
   const planned = level.lessons.length - level.readyCount;
   const previous = levels[level.number - 2];
   const following = levels[level.number];
@@ -49,7 +66,7 @@ export function LevelPage({ level, levels, region, trackTitle, mapPath, describe
   const target = onward ? following.href : action.to;
   const label = onward
     ? `Go to level ${following.number}`
-    : next && !isFinalQuiz(next.slug) && !retry
+    : next && !isQuiz(next.slug) && !retry
       ? `${level.completedCount ? "Continue" : "Start"}: ${next.title}`
       : action.label;
 
@@ -146,6 +163,7 @@ export function LevelPage({ level, levels, region, trackTitle, mapPath, describe
           ))}
         </ol>
 
+        {!finalQuiz && gateNote}
         {finalQuiz && (
           <GateCard
             lesson={finalQuiz}

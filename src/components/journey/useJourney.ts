@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useProgress } from "@/hooks/use-progress";
 import { useQuizRecords } from "@/hooks/use-quiz-records";
 import { sectionPatterns, type RoadmapCategory } from "@/lessons/roadmap";
-import { LESSON_REACH, isFinalQuiz, refreshDue } from "./rules";
+import { LESSON_REACH, isFinalQuiz as endsLikeFinalQuiz, refreshDue } from "./rules";
 import type { JourneyLevel, JourneyRegion, PlainTheme } from "./types";
 
 /**
@@ -24,6 +24,7 @@ export function useJourney(
 
   const journey = useMemo(() => {
     const done = new Set(completedLessons);
+    const isFinalQuiz = theme.isFinalQuiz ?? endsLikeFinalQuiz;
     const levels: JourneyLevel[] = [];
     const regions: JourneyRegion[] = [];
     let currentTaken = false;

@@ -733,7 +733,7 @@ export const roadmap: RoadmapCategory[] = [
             slug: "numeric-functions",
             path: "/sql/specialized/numeric-functions",
             blurb:
-              "ROUND, TRUNC, CEIL/FLOOR, ABS, MOD/%, POWER/SQRT/EXP/LOG — the math layer of SQL.",
+              "ROUND, TRUNC, CEIL/FLOOR, ABS, MOD/%, POWER/SQRT/EXP/LOG: the math layer of SQL.",
             lessons: [
               {
                 title: "ROUND / TRUNC / CEIL / FLOOR: Shape Numbers",
@@ -846,7 +846,7 @@ export const roadmap: RoadmapCategory[] = [
             title: "Conversions",
             slug: "conversions",
             path: "/sql/specialized/conversions",
-            blurb: "CAST and CONVERT — for schema evolution and cross-type operations.",
+            blurb: "CAST and CONVERT for schema evolution and cross-type operations.",
             lessons: [
               {
                 title: "CAST / TO_CHAR (Type Casting)",
@@ -1090,11 +1090,10 @@ export const roadmap: RoadmapCategory[] = [
             ],
           },
           {
-            title: "Window Functions",
+            title: "Multi-Dimensional Aggregations",
             slug: "multi-dimensional-aggregations",
             path: "/sql/window-functions/multi-dimensional-aggregations",
-            blurb:
-              "Advanced analytical SQL, beginning with multi-dimensional GROUPING SETS, ROLLUP, and CUBE.",
+            blurb: "Several levels of totals in one query with GROUPING SETS, ROLLUP, and CUBE.",
             lessons: [
               {
                 title: "Multi-Dimensional Aggregations (GROUPING SETS / ROLLUP / CUBE)",
