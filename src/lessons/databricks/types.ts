@@ -7,6 +7,10 @@ export type DatabricksSection =
       id:
         | "shared-pantry"
         | "inventory"
+        | "office"
+        | "workspaces"
+        | "git-flow"
+        | "notebook-cells"
         | "factory"
         | "request-path"
         | "persist"

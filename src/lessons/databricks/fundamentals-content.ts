@@ -2,6 +2,7 @@ import introToDatabricksImg from "@/images/databricks/foundations/Intro-to-datab
 import evolutionImg from "@/images/databricks/foundations/Evolution_of_Data_Architectures.jpg";
 import comparisonImg from "@/images/databricks/foundations/Data_Lake_vs_Data_Warehouse_vs_Data_Lakehouse.jpg";
 import architectureImg from "@/images/databricks/foundations/Databricks_Platform_Architecture.jpg";
+import workspaceImg from "@/images/databricks/foundations/Workspace_Notebooks_and_Git_Folders.jpg";
 import type { DatabricksModule } from "./types";
 
 export const fundamentals: DatabricksModule = {
@@ -979,7 +980,7 @@ export const fundamentals: DatabricksModule = {
         {
           kind: "prose",
           body: [
-            "We will examine both in next Lesson.",
+            "We will examine both in a later lesson.",
             "### Storage",
             "Data is stored in scalable cloud object storage. `Delta Lake` manages transactional tables using data files and a transaction log.",
             "Because storage is separate from compute, terminating compute resources does not delete data already committed to persistent storage.",
@@ -1188,14 +1189,347 @@ export const fundamentals: DatabricksModule = {
       ],
     },
     {
-      slug: "databricks-compute-resources-compute-types-and-databricks-runtime",
-      title: "Compute resources, compute types and Databricks Runtime",
-      subtitle: "",
-      sections: [],
+      slug: "databricks-workspace-notebooks-sql-warehouses-and-git-folders",
+      title: "Workspace, notebooks and Git folders",
+      subtitle: "Organize, develop, run and version your code.",
+      sections: [
+        {
+          kind: "prose",
+          heading: "",
+          body: [
+            "A `Databricks` workspace is a collaborative cloud environment where data engineers, analysts and data scientists develop, execute and manage data workloads. `Notebooks` provide an interactive interface for writing and executing code, while `Git folders` integrate version control to support collaborative development, code reviews and deployment workflows.",
+          ],
+        },
+        {
+          kind: "image",
+          src: workspaceImg,
+          alt: "Diagram of a Databricks account with development, staging and production workspaces, a notebook whose cells run on attached compute, and a Git folder that pulls from and pushes to GitHub, followed by five hands-on steps",
+          caption: "Organize, develop, execute and version your code",
+        },
+        {
+          kind: "prose",
+          heading: "1. WHY: More than running code",
+          body: [
+            "Data engineering requires more than executing code. Engineers must organize source files, collaborate with team members, track code changes and manage different development environments.",
+            "`Databricks` provides three integrated capabilities:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Workspace:** organizes development resources.",
+            "**Notebooks:** support interactive development and execution.",
+            "**Git folders:** provide source control and collaborative development.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Together, these capabilities support the transition from experimental code to production-ready pipelines.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "2. INTUITION: A software development office",
+          body: ["Imagine a software development office."],
+        },
+        {
+          kind: "list",
+          items: [
+            "**Workspace, the office:** contains the tools, documents and resources that engineering teams need.",
+            "**Notebook, the workbench:** where engineers write, execute, test and refine their code.",
+            "**Git folder, the version-controlled archive:** keeps the code history and synchronizes changes with a remote repository.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "office",
+          caption: "A development office next to the Databricks workspace",
+        },
+        {
+          kind: "prose",
+          heading: "3. HOW: Inside the workspace",
+          body: [
+            "### Workspace",
+            "A `workspace` organizes development assets such as notebooks, source files, Git folders, jobs and dashboards.",
+            "A Databricks `account` can contain multiple workspaces. Organizations commonly separate development, staging and production environments.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "workspaces",
+          caption: "Example organization of Databricks workspaces and development assets",
+        },
+        {
+          kind: "prose",
+          body: [
+            "### Notebooks",
+            "A `notebook` is an interactive document that contains executable code cells, documentation and execution results.",
+            "Notebooks separate development from execution. The notebook contains the instructions, while the attached `compute` resource executes them.",
+            "`Databricks` supports cell-level language selection through `magic commands`.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Magic commands",
+          headers: ["Magic command", "Purpose"],
+          rows: [
+            ["%python", "Execute Python code"],
+            ["%sql", "Execute SQL queries"],
+            ["%md", "Add Markdown documentation"],
+            ["%scala", "Execute Scala on supported compute"],
+            ["%r", "Execute R on supported compute"],
+            ["%pip", "Install Python packages"],
+            ["%run", "Execute another notebook on supported compute"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "Language and command availability depend on the selected compute environment.",
+            "### Git folders",
+            "`Git folders`, formerly known as Databricks Repos, connect workspace development assets to Git repositories. They support operations such as cloning, branching, committing, pulling and pushing changes.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "git-flow",
+          caption: "From a cloned repository to a merged change",
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          title: "Important distinction",
+          body: "Git tracks source code and supported development assets. It does not automatically version the contents of your Delta tables. `Delta Lake` provides its own data versioning mechanism.",
+        },
+        {
+          kind: "prose",
+          heading: "4. EXAMPLE: A sales notebook",
+          body: ["**Step 1: Create the notebook.** In your Databricks workspace:"],
+        },
+        {
+          kind: "list",
+          items: [
+            "Select **New → Notebook**.",
+            "Name it `sales_analysis`.",
+            "Select `Python` as the default language.",
+            "Connect the notebook to available compute.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: ["**Step 2: Document it.**"],
+        },
+        {
+          kind: "code",
+          language: "markdown",
+          caption: "Markdown cell",
+          code: "%md\n# Retail Sales Analysis\n\nCalculate revenue by product using PySpark and SQL.",
+        },
+        {
+          kind: "prose",
+          body: ["**Step 3: Create the data.**"],
+        },
+        {
+          kind: "code",
+          language: "python",
+          caption: "Python cell",
+          code: 'data = [\n    (101, "Laptop", 1200),\n    (102, "Phone", 800),\n    (103, "Laptop", 1500)\n]\n\ndf = spark.createDataFrame(\n    data, ["order_id", "product", "amount"]\n)\n\ndf.createOrReplaceTempView("sales")',
+        },
+        {
+          kind: "prose",
+          body: ["**Step 4: Query it with SQL.**"],
+        },
+        {
+          kind: "code",
+          language: "sql",
+          caption: "SQL cell",
+          code: "%sql\nSELECT\n    product,\n    SUM(amount) AS total_revenue\nFROM sales\nGROUP BY product;",
+        },
+        {
+          kind: "table",
+          caption: "Expected output (2 rows)",
+          headers: ["product", "total_revenue"],
+          rows: [
+            ["Laptop", "2700"],
+            ["Phone", "800"],
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "The Python and SQL cells can work with the same `temporary view` within the same notebook Spark session.",
+          ],
+        },
+        {
+          kind: "databricks-visual",
+          id: "notebook-cells",
+          caption: "Cells send code to compute, and the results come back",
+        },
+        {
+          kind: "prose",
+          body: [
+            "**Step 5: Version it with Git.** If Git integration is available in your workspace:",
+          ],
+        },
+        {
+          kind: "list",
+          items: [
+            "Configure your Git provider credentials.",
+            "Select **New → Git folder**.",
+            "Enter your GitHub repository URL.",
+            "Create a branch named `feature/sales-analysis`.",
+            "Create or copy your notebook into the Git folder.",
+            "Commit and push your changes.",
+          ],
+        },
+        {
+          kind: "prose",
+          body: [
+            "If your GitHub workflow already uses `main`, `staging` and feature branches, you can apply the same branching strategy to Databricks projects.",
+          ],
+        },
+        {
+          kind: "prose",
+          heading: "5. TRADE-OFFS: Engineering decisions",
+          body: [],
+        },
+        {
+          kind: "table",
+          caption: "Benefits and risks",
+          headers: ["Component", "Benefit", "Engineering risk"],
+          rows: [
+            ["Workspace", "Centralized collaboration", "Requires permission management"],
+            [
+              "Notebooks",
+              "Rapid experimentation and debugging",
+              "Hidden state and out-of-order cell execution",
+            ],
+            [
+              "Git folders",
+              "Version control and collaboration",
+              "Merge conflicts and branch management",
+            ],
+            [
+              "Python source files",
+              "Reusability and testability",
+              "Less interactive than notebooks",
+            ],
+            [
+              "Multiple workspaces",
+              "Environment isolation",
+              "Additional administrative complexity",
+            ],
+          ],
+        },
+        {
+          kind: "callout",
+          tone: "info",
+          title: "Best practice",
+          body: "Use notebooks for exploration and interactive development. Move reusable business logic into `Python` modules and maintain production code in `Git`.",
+        },
+        {
+          kind: "prose",
+          heading: "6. PRACTICE: Your turn",
+          body: ["Create a notebook named `employee_analysis`."],
+        },
+        {
+          kind: "list",
+          heading: "Tasks",
+          items: [
+            "Add a Markdown cell describing its purpose.",
+            "Create a DataFrame containing five employee records with employee ID, department and salary.",
+            "Register it as a temporary view.",
+            "Use a SQL cell to calculate the average salary per department.",
+            "If Git integration is available, commit the notebook to a feature branch.",
+          ],
+        },
+        {
+          kind: "databricks-notebook",
+          heading: "Solve it in Databricks",
+          task: "The notebook has the worked example, one cell for each task and a check after each task that can be checked. A check prints PASS when the task is correct.",
+          notebookPath: "/notebooks/databricks/01-05-workspace-notebooks-and-git-folders.py",
+        },
+        {
+          kind: "takeaways",
+          items: [
+            "A `workspace` organizes notebooks, source files, Git folders, jobs and dashboards.",
+            "A notebook holds the instructions. The attached `compute` executes them.",
+            "`Magic commands` select the language of one cell.",
+            "`Git folders` version your code, not the contents of your Delta tables.",
+            "Explore in notebooks. Move reusable logic into Python modules and keep it in Git.",
+          ],
+        },
+        {
+          kind: "quiz",
+          questions: [
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-output",
+              question:
+                "The sales view has Laptop 1200, Phone 800 and Laptop 1500. You group by product and sum amount. How many rows return?",
+              options: ["1", "2", "3", "4"],
+              correctIndex: 1,
+              explanation: "There are two products: Laptop (2700) and Phone (800).",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-approach",
+              question:
+                "Several notebooks need the same cleaning logic, and the team wants to test it. What fits?",
+              options: [
+                "Copy the cell into each notebook",
+                "Move it into a Python module kept in Git",
+                "Put it in a Markdown cell",
+                "Create one workspace for each notebook",
+              ],
+              correctIndex: 1,
+              explanation: "Source files are easier to reuse and test.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-query",
+              question:
+                "In a notebook whose default language is Python, which cell runs a SQL query?",
+              options: [
+                "A cell that starts with %md",
+                "A cell that starts with %sql",
+                "A cell that starts with %pip",
+                "A cell that starts with %run",
+              ],
+              correctIndex: 1,
+              explanation: "`%sql` sets the language of that cell to SQL.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-compute",
+              question:
+                "A notebook is open but no compute is attached. What happens when you want to run a cell?",
+              options: [
+                "The browser runs the code",
+                "The code cannot run until compute is attached",
+                "GitHub runs the code",
+                "The control plane stores the result as a table",
+              ],
+              correctIndex: 1,
+              explanation: "The notebook contains the instructions. Compute executes them.",
+            },
+            {
+              id: "databricks-workspace-notebooks-sql-warehouses-and-git-folders-pitfall",
+              question:
+                "A bad job overwrote rows in a Delta table. What do you use to see the earlier versions of the data?",
+              options: [
+                "The Git commit history",
+                "Delta Lake table history",
+                "The notebook name",
+                "A new feature branch",
+              ],
+              correctIndex: 1,
+              explanation: "Git versions code. `Delta Lake` versions table data.",
+            },
+          ],
+        },
+      ],
     },
     {
-      slug: "databricks-workspace-notebooks-sql-warehouses-and-git-folders",
-      title: "Workspace, notebooks, SQL warehouses and Git folders",
+      slug: "databricks-compute-resources-compute-types-and-databricks-runtime",
+      title: "Compute resources, compute types and Databricks Runtime",
       subtitle: "",
       sections: [],
     },

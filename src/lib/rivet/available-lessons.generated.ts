@@ -57,6 +57,7 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "databricks/databricks-databricks-architecture-control-plane-and-compute-plane",
   "databricks/databricks-evolution-of-data-architectures",
   "databricks/databricks-what-is-databricks",
+  "databricks/databricks-workspace-notebooks-sql-warehouses-and-git-folders",
   "docker/basic-docker-commands",
   "docker/containers-vs-vms",
   "docker/docker-architecture",

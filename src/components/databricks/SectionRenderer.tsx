@@ -19,8 +19,18 @@ import {
 import { RawSalesFlow } from "./fundamentals/RawSalesFlow";
 import { LakehouseFlow } from "./fundamentals/LakehouseStory";
 import { ShuffleVisual } from "./fundamentals/ShuffleVisual";
+import {
+  GitFolderFlow,
+  NotebookCellsFlow,
+  OfficeFlow,
+  WorkspacesFlow,
+} from "./fundamentals/WorkspaceFlows";
 
 const VISUALS = {
+  office: OfficeFlow,
+  workspaces: WorkspacesFlow,
+  "git-flow": GitFolderFlow,
+  "notebook-cells": NotebookCellsFlow,
   "shared-pantry": LakehouseFlow,
   "run-internals": InternalsFlow,
   inventory: InventoryFlow,
