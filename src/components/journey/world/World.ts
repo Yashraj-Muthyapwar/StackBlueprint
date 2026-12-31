@@ -48,6 +48,7 @@ import {
 import { createExplorer } from "./explorer";
 import { buildCitadel, buildCitadelWindows, buildLandmark, buildSails } from "./landmarks";
 import { SEA_LEVEL, STEP, clamp, createLayout, lerp, seeded, smooth } from "./layout";
+import { dwell, follow } from "./scroll";
 import { ACCENT, DAY, NIGHT, mixMood, newMood } from "./palettes";
 import { createGates } from "./gates";
 import { createScenery } from "./scenery";
@@ -371,7 +372,10 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
   let width = 1;
   let height = 1;
   let scroll = 0;
+  /** The scroll position as the camera follows it. */
+  let flow = 0;
   let viewScroll = 0;
+  const moveCamera = follow();
   let zoom = 0;
   let selected: number | null = null;
   let hovered: number | null = null;
@@ -592,9 +596,8 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
     shared.uTime.value = time;
 
     const ease = (rate: number) => (reducedMotion ? 1 : 1 - Math.exp(-dt * rate));
-    const wanted = (scroll - viewScroll) * ease(4.2);
-    viewScroll += reducedMotion ? wanted : clamp(wanted, -dt * 5.5, dt * 5.5);
-    if (Math.abs(scroll - viewScroll) < 0.0004) viewScroll = scroll;
+    flow = moveCamera(flow, scroll, dt, reducedMotion);
+    viewScroll = dwell(flow);
     zoom += ((selected === null ? 0 : 1) - zoom) * ease(4);
     shift.x += (inset.right / 2 - shift.x) * ease(5);
     shift.y += (inset.bottom / 2 - shift.y) * ease(5);
@@ -740,7 +743,7 @@ export function createWorld(canvas: HTMLCanvasElement, options: WorldOptions) {
     /** 0 is the opening view, 1 is the first level, `count + 1` is the citadel. */
     setScroll(value: number, jump = false) {
       scroll = clamp(value, 0, count + 1);
-      if (jump) viewScroll = scroll;
+      if (jump) viewScroll = flow = scroll;
       schedule();
     },
     setLevels(next: WorldLevel[]) {

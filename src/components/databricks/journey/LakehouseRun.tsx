@@ -31,13 +31,12 @@ import { RunDock } from "./RunDock";
 import { ZoneBadge } from "./ZoneBadge";
 import { DATABRICKS_JOURNEY, demoPhase, machineFor } from "./theme";
 import { continueLabel, useDatabricksJourney } from "./useDatabricksJourney";
+import { PACE, settleNear } from "@/components/journey/world/scroll";
 import type { RunWorld } from "./world/World";
 
 const VIEW_KEY = "stackblueprint-databricks-view";
 const SEEN_KEY = `stackblueprint-journey-${DATABRICKS_JOURNEY.id}`;
 const HEADER = 48;
-/** Scroll distance between two levels, as a share of the stage height. */
-const PACE = 0.75;
 const CORE = DATABRICKS_JOURNEY.destination;
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -155,12 +154,12 @@ function Refinery({
   const latest = useRef({ levels, selected });
   latest.current = { levels, selected };
 
-  const travel = useCallback((to: number) => {
+  const travel = useCallback((to: number, behavior: ScrollBehavior = "instant") => {
     const el = track.current;
     const height = stage.current?.clientHeight;
     if (!el || !height) return;
     const top = el.getBoundingClientRect().top + window.scrollY - HEADER;
-    window.scrollTo({ top: Math.round(top + to * height * PACE), behavior: "instant" });
+    window.scrollTo({ top: Math.round(top + to * height * PACE), behavior });
   }, []);
   const open = useCallback(
     (index: number) => {
@@ -276,6 +275,12 @@ function Refinery({
         mode.observe(document.documentElement, { attributeFilter: ["class"] });
         const stop = () => (following.current = false);
         window.addEventListener("scroll", read, { passive: true });
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const unsettle = settleNear(
+          () => progress.current,
+          (level) => travel(level, calm.matches ? "instant" : "smooth"),
+          () => following.current || latest.current.selected !== null,
+        );
         window.addEventListener("wheel", stop, { passive: true });
         window.addEventListener("touchstart", stop, { passive: true });
         window.addEventListener("keydown", stop);
@@ -285,6 +290,7 @@ function Refinery({
           sight.disconnect();
           mode.disconnect();
           window.removeEventListener("scroll", read);
+          unsettle();
           window.removeEventListener("wheel", stop);
           window.removeEventListener("touchstart", stop);
           window.removeEventListener("keydown", stop);

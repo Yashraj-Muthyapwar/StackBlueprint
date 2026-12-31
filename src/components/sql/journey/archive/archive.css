@@ -1,6 +1,3 @@
-.archive-road {
-  height: calc(1380svh - 48px);
-}
 .archive-stage {
   position: sticky;
   isolation: isolate;

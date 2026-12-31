@@ -26,6 +26,7 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createBurst, createGlowTexture } from "@/components/journey/world/effects";
 import { clamp, lerp, smooth } from "@/components/journey/world/layout";
+import { dwell, follow } from "@/components/journey/world/scroll";
 import { warmUp } from "@/components/journey/world/warm-up";
 import type { LevelStatus } from "@/components/journey/types";
 import { createCore } from "./core";
@@ -174,9 +175,9 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
   let height = 1;
   let scroll = 0;
   let viewScroll = 0;
-  /** The scroll position as the camera follows it, and its speed. */
+  /** The scroll position as the camera follows it. */
   let flow = 0;
-  let flowSpeed = 0;
+  const moveCamera = follow();
   let zoom = 0;
   let zoomAt = 0;
   let selected: number | null = null;
@@ -221,12 +222,9 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
   const pB = new Vector3();
   const lB = new Vector3();
 
-  /** Slows the camera near a machine and speeds it up between two, so each one gets its moment. */
-  const dwell = (s: number) =>
-    s <= 1 || s >= count ? s : s - (Math.sin((s % 1) * Math.PI * 2) / (Math.PI * 2)) * 0.6;
-
   function levelPose(u: number, tall: number, p: Vector3, l: Vector3) {
-    const y = lerp(route.deckY(u), route.lift(u), 0.85);
+    // Climb almost evenly, so the camera does not surge between two machines.
+    const y = lerp(route.deckY(u), route.lift(u), 0.35);
     route.onRing(u + 0.1, RING + lerp(23, 29, tall), y + lerp(6, 8, tall), p);
     route.onRing(u + 0.05, RING - 1, y + lerp(2.7, 2.2, tall), l);
   }
@@ -439,16 +437,8 @@ export function createRunWorld(canvas: HTMLCanvasElement, options: RunWorldOptio
     shared.uTime.value = time;
 
     const ease = (rate: number) => (reducedMotion ? 1 : 1 - Math.exp(-dt * rate));
-    if (reducedMotion) flow = scroll;
-    else {
-      // A damped spring: the camera eases into a move as well as out of it.
-      const stiff = 7;
-      flowSpeed += ((scroll - flow) * stiff * stiff - flowSpeed * 2 * stiff) * dt;
-      flowSpeed = clamp(flowSpeed, -5, 5);
-      flow += flowSpeed * dt;
-      if (Math.abs(scroll - flow) < 0.0004 && Math.abs(flowSpeed) < 0.002) flow = scroll;
-    }
-    viewScroll = dwell(clamp(flow, 0, count + 1));
+    flow = moveCamera(flow, scroll, dt, reducedMotion);
+    viewScroll = dwell(flow);
     const close = demo?.level ?? selected;
     if (close !== null) zoomAt = zoom < 0.02 ? close : lerp(zoomAt, close, ease(4));
     zoom += ((close === null ? 0 : 1) - zoom) * ease(3.4);
