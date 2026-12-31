@@ -2,11 +2,17 @@ import type { LessonContent, Section } from "../types";
 
 export type DatabricksSection =
   | Section
+  | { kind: "cheatsheet"; cheatsheetId: "fundamentals" }
   | {
       kind: "databricks-visual";
       id:
         | "shared-pantry"
         | "inventory"
+        | "library"
+        | "uc-query"
+        | "sales-total"
+        | "cluster"
+        | "same-sum"
         | "office"
         | "workspaces"
         | "git-flow"

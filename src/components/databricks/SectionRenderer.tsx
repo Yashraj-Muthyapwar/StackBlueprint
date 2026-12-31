@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { SectionRenderer as DataSectionRenderer } from "@/components/data-engineering/SectionRenderer";
+import { Quiz } from "@/components/lesson/Quiz";
 import { highlightPython } from "@/components/lesson/highlightPython";
 import { highlightSql } from "@/components/lesson/highlightSql";
 import { Button } from "@/components/ui/button";
@@ -25,8 +27,17 @@ import {
   OfficeFlow,
   WorkspacesFlow,
 } from "./fundamentals/WorkspaceFlows";
+import { ClusterFlow, SameSumFlow } from "./fundamentals/ComputeFlows";
+import { LibraryFlow, QueryFlow, SalesTotalFlow } from "./fundamentals/CatalogFlows";
+
+const FundamentalsCheatsheet = lazy(() => import("./fundamentals/FundamentalsCheatsheet"));
 
 const VISUALS = {
+  library: LibraryFlow,
+  "uc-query": QueryFlow,
+  "sales-total": SalesTotalFlow,
+  cluster: ClusterFlow,
+  "same-sum": SameSumFlow,
   office: OfficeFlow,
   workspaces: WorkspacesFlow,
   "git-flow": GitFolderFlow,
@@ -143,6 +154,30 @@ export function SectionRenderer({
   if (section.kind === "databricks-visual") {
     const Visual = VISUALS[section.id];
     return <Visual caption={section.caption} />;
+  }
+
+  if (section.kind === "cheatsheet") {
+    const loading = <div className="h-96 animate-pulse rounded-2xl bg-surface-2/40" />;
+    return (
+      <ClientOnly fallback={loading}>
+        <Suspense fallback={loading}>
+          <FundamentalsCheatsheet />
+        </Suspense>
+      </ClientOnly>
+    );
+  }
+
+  if (
+    section.kind === "quiz" &&
+    section.isFinalQuiz &&
+    section.questions.every((q) => q.options?.length && !q.interactiveCode && !q.commandAnswer)
+  ) {
+    return (
+      <Quiz
+        data={{ questions: section.questions, isFinalQuiz: true, compact: true }}
+        onActiveChange={onQuizActiveChange}
+      />
+    );
   }
 
   if (section.kind === "code") {
