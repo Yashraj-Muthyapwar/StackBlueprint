@@ -3,7 +3,13 @@
 This specification outlines the architecture for allowing learners to load a local CSV into the SQL Playground and query it with DuckDB-WASM, entirely in the browser.
 
 > [!NOTE]  
-> The first release supports CSV files only and runs exclusively on DuckDB. It does not upload files to a server or persist file contents across sessions.
+> This is the original specification for the first release. The built feature is different:
+> - CSV upload works in **both** DuckDB (`read_csv_auto`) and PostgreSQL (`COPY` into a table whose types come from the first data row).
+> - Learners can also open `.db` and `.sqlite` files. Their tables are converted to CSV in the browser.
+> - Files are limited to 50 MB.
+> - The data preview in section 5 and the privacy message in section 4 are **not built**.
+>
+> Files stay in the browser. The code is in `src/components/sql-playground/CsvUploader.tsx` and `src/components/sql-playground/db/db-client.ts`.
 
 ## 1. System Architecture Diagram
 

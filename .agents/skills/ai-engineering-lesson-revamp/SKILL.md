@@ -1,6 +1,6 @@
 ---
 name: ai-engineering-lesson-revamp
-description: "Create or revamp DataVizCore AI Engineering lessons from user-provided content and reference sources, with original explanations, shared components, accurate model visualizations, and verified examples and evaluations. Use for AI Engineering lesson creation or a learner-focused refresh."
+description: "Create or revamp StackBlueprint AI Engineering lessons from user-provided content and reference sources, with original explanations, shared components, accurate model visualizations, and verified examples and evaluations. Use for AI Engineering lesson creation or a learner-focused refresh."
 ---
 
 # AI Engineering Lesson Creation and Revamp

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Track Design Template"
+  short_description: "Build a track with a 3D roadmap, the standard List view and matching page backgrounds"
+  default_prompt: "Use $track-creation to build this track: a themed 3D roadmap, the shared List view, module and lesson pages on the same scenery, shared scroll, and full registration."

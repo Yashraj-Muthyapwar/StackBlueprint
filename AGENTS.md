@@ -22,19 +22,20 @@ When acting on requests to create lessons, chapters, or tracks in this project, 
 * **Placeholders**: If a lesson is just a placeholder (i.e., its content is coming soon), its `sections` array MUST be completely empty (`sections: []`). Do NOT add prose sections that say "Placeholder...". This ensures the global `LessonLayout` correctly intercepts the state and renders the stylized "Lesson Content Coming Soon" UI.
 
 ### 3. Track Creation
-* **Design Uniformity**: When creating a new learning track, you must strictly follow the design and layout patterns of existing tracks (e.g., the Data Engineering track, typically at `/data-engineering`).
-* **Required Elements**: Ensure the new track includes:
-  * Uniform cards for displaying topics/modules.
-  * Consistent scroll behaviors.
-  * Standard side headers.
-  * Appropriate logos matching the UI system.
-* **Goal**: The layout, feel, and functionality must be perfectly uniform across all tracks in the application.
+Follow `.agents/skills/track-creation/SKILL.md` for every new track, and for any change to a track roadmap, module page or lesson page background. It is the full rule set. This is the short form.
+* **Reference tracks**: Databricks (`/databricks`) and MongoDB (`/mongodb`). Copy their structure, not their theme.
+* **3D view**: a real themed place that explains the subject, with one landmark for each module. It is the default view.
+* **List view**: the shared `TrackIndexLayout`, the same in every new track. When an existing track gets a 3D view, its current page becomes the List view with no changes.
+* **Module and lesson pages**: the same place as the 3D view, as a still, flat backdrop. Module pages use `LevelPage`. Lesson pages use `LessonLayout` on a solid sheet.
+* **Scroll**: all 3D views use `src/components/journey/world/scroll.ts`. Do not write another scroll or camera motion.
+* **Fallback**: without WebGL, the page switches to the List view.
 
 ### 4. Navigation, Visibility & Registration Checklist
 Whenever you are asked to add, create, or rewrite a lesson (from any module or track), you MUST automatically complete the following checklist to ensure the new content is visible, routes correctly, and renders perfectly:
-- [ ] **Global Roadmap (`src/lessons/roadmap.ts`)**: Update the roadmap array with the new lesson slug, title, and exact `path` (e.g. `path: "/python/file-handling/file-basics"`). This powers the global sidebar navigation.
-- [ ] **Track Index (`src/routes/[track-name]/index.tsx`)**: If the track has a local `[TRACK]_SECTIONS` registry, you MUST update it with the new lesson and **ensure the `path` attribute is included**. Missing the `path` attribute will break the module cards and breadcrumb navigation (`track > module > 01 / 10`).
-- [ ] **Content Registry (`src/lessons/[track-name]/[module]-content.ts`)**: Add the lesson content ensuring `slug` and structure matches the roadmap.
+- [ ] **Content Registry (`src/lessons/[track-name]/`)**: Add the lesson content, with the same `slug` as the roadmap. Some tracks have one content file for each module, and others have a `curriculum.ts`.
+- [ ] **Outline (`src/lessons/outline/`)**: Generated from the content files. Never edit it by hand. The dev server and the build update it, or run `npm run lessons:outline`. The sidebar, search, track pages and page titles read it.
+- [ ] **Global Roadmap (`src/lessons/roadmap.ts`)**: Tracks with a `curriculum.ts` (Databricks, MongoDB, Rust) fill the roadmap from the outline, so check the result and do not add the lesson twice. For the other tracks, add the lesson slug, title and exact `path` (e.g. `path: "/python/file-handling/file-basics"`).
+- [ ] **Track Index**: Most track pages read the roadmap and need no change. Git and GitHub, Pandas, Python, System Design, Terraform and Web Scraping keep their own list of modules in `src/routes/[track-name]/index.tsx`, and SQL keeps its list in `src/components/sql/journey/SqlTrackList.tsx`. For those tracks, update that list too, and include the `path` data its cards need.
 - [ ] **Section Renderer (`src/components/[track-name]/SectionRenderer.tsx`)**: Ensure the track's `SectionRenderer` properly implements all required section types used in your content (especially `quiz`, `image-carousel`, `takeaways`). Do not assume they are implemented by default; verify and add them if they are missing.
 
 ### 5. SQL Lesson Template (follow for every SQL lesson, based on `group-by-vs-window`)
@@ -76,7 +77,7 @@ Claude writes the Databricks lesson content itself; do not wait for the user to 
 
 **Order** (numbered headings are `N. NAME: subtitle`):
 - Opening definition: `prose` with no heading. An interview-ready answer.
-- The lesson image, when one is supplied (compressed JPG in `src/images/databricks/`, with a caption).
+- The lesson image, when one is supplied (compressed JPG in the module's folder, such as `src/images/databricks/foundations/`, with a caption).
 - `1. WHY`: the problem it solves, tied to real engineering work.
 - `2. INTUITION`: one memorable analogy and an animation, before technical detail.
 - `3. HOW`: how it works inside, about three key parts, each named with a `### ` line.

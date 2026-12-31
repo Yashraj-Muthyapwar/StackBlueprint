@@ -15,8 +15,8 @@ Use this skill to create or revamp a lesson in the Patterns track (`/patterns/<p
 
 ## 0. Choose the mode
 
-- **Create**: the lesson does not exist. Add the lesson file, register it in `src/lessons/roadmap.ts` (`PATTERNS` → the pattern's `lessons` array), and build its stage, problems, sections, exercises and quiz together.
-- **Revamp**: the lesson exists. Keep its `slug`, route, roadmap position and progress id. Replace the content, then remove what the old version no longer uses (old player canvases, view types, Step fields, helper files) after confirming nothing else imports them. This folder may not be a git repository: copy anything you delete to a backup first.
+- **Create**: the lesson does not exist. Add the lesson file, register it in `src/lessons/patterns.ts` (the pattern's `lessons` array, as `{ builder, icon }`), and build its stage, problems, sections, exercises and quiz together.
+- **Revamp**: the lesson exists. Keep its `slug`, route, roadmap position and progress id. Replace the content, then remove what the old version no longer uses (old player canvases, view types, Step fields, helper files) after confirming nothing else imports them. Commit or ask before you delete files with uncommitted changes.
 
 ### Content fidelity
 
@@ -55,7 +55,8 @@ export const myLesson: LessonBuilder<Record<string, never>> = {
 ```
 src/
   lessons/
-    roadmap.ts                         # registers the lesson in PATTERNS → lessons
+    patterns.ts                        # registers the lesson in its pattern's lessons array
+    roadmap.ts                         # sidebar groups (dsaSections); only a new pattern needs a change here
     types.ts                           # Section kinds, incl. pattern-canvas / -example / -stepper / -exercises
     <pattern>/<lesson>.ts              # LessonBuilder + sections + quiz (content only)
   components/
@@ -76,6 +77,8 @@ src/
           problems.tsx                 # PatternProblem[] with listings, builders, inputs, Stage
           <Lesson>Intuition.tsx        # optional lesson-specific scene (+ a section kind)
 ```
+
+`src/lessons/outline/` is a generated copy of titles and paths. The dev server and the build update it, or run `npm run lessons:outline`. Never edit it by hand. The sidebar, track page and search read that copy.
 
 References: `src/components/dsa/two-pointers/three-sum/` (`TripletStage.tsx`, `triplet-step.ts`, `problems.tsx`, `ThreeSumIntuition.tsx`: a fixed pointer plus left and right, a 30-line listing, a single problem), `src/components/dsa/two-pointers/opposite-ends/` (`ArrayStage.tsx`, `array-step.ts`, `problems.tsx`, `OppositeEndsIntuition.tsx`) `src/components/dsa/two-pointers/fast-slow/` (`ScanStage.tsx`, `scan-step.ts`, `problems.tsx`, `FastSlowIntuition.tsx`) and `src/components/dsa/two-pointers/dutch-flag/` (`FlagStage.tsx`, `flag-step.ts`, `problems.tsx`, `DutchFlagIntuition.tsx`, three pointers and one builder shared by two problems).
 
@@ -411,14 +414,13 @@ The Claude browser pane may be hidden, which freezes `motion` and CSS animations
 
 ## 9. Shipping changes
 
-The working folder may not be a git repository; changes often reach the `staging` branch by uploading files to GitHub. Tell the user exactly what to move, because a partial upload breaks the build.
+Work reaches `staging` through a branch and a pull request. Commit and push only when the user asks. Tell the user exactly what changed, because a partial commit breaks the build.
 
-- **List every file**, grouped as *add*, *update* and *delete*, with a one-line reason each. Base the list on file modification times compared with the user's last upload (for example `find src .agents -type f -mmin -<minutes>`), not on memory.
-- **Exclude unrelated changes.** If other files (for example Rivet) changed in the same window but not as part of this work, name them and tell the user not to ship them unless they know what they contain.
+- **List every file**, grouped as *add*, *update* and *delete*, with a one-line reason each. Base the list on `git status` and `git diff`, not on memory.
+- **Exclude unrelated changes.** If other files (for example Rivet) changed in the same window but not as part of this work, name them and leave them out of the commit.
 - **Name the dependencies that must ship together.** For pattern lessons these are:
   - the lesson file, `src/lessons/types.ts`, `src/components/python/SectionRenderer.tsx` and the whole `src/components/dsa/shared/` folder;
   - the lesson's component folder (stage, step helpers, `problems.tsx`) and its entry in `shared/problem-sets.ts`;
   - any player file (`LessonPlayer.tsx`) together with the removal of a canvas it used to import.
-- **Upload before deleting.** Add and update files first, then delete the replaced ones, and say that staging can be briefly broken in between when using the web uploader.
+- **One change, one commit set.** Put added, updated and deleted files in the same pull request.
 - **Give a post-deploy check**: the lesson's canvas dropdown and `Try it` sync, the stepper, the exercises, the table of contents, quiz completion, and that the other lessons in the same pattern still load.
-- **Back up deletions.** When deleting files in a folder without version control, copy them somewhere first and tell the user where, and whether that location survives the session.

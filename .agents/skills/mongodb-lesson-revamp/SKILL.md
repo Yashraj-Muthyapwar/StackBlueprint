@@ -136,10 +136,16 @@ Show documents or requests moving, not highlighted boxes. If you simplify real o
 ## Registration
 
 - Content: `src/lessons/mongodb/<module>/<lesson-slug>.ts`.
-- Curriculum: in `src/lessons/mongodb/curriculum.ts`, replace the placeholder that has the same slug with the imported lesson. The sidebar, roadmap and lesson pages read this file.
+- Curriculum: in `src/lessons/mongodb/curriculum.ts`, replace the placeholder that has the same slug with the imported lesson. Lesson pages read this file. The sidebar, roadmap and 3D map read a copy in `src/lessons/outline/mongodb/`, which the dev server and the build generate. Do not edit that copy.
 - The track page `src/routes/mongodb/index.tsx` reads the roadmap. Do not create a second registry.
 - A placeholder lesson has no content or `sections: []`.
 - If a module has a final quiz and a cheatsheet, keep them last and follow [sql-module-quiz](../sql-module-quiz/SKILL.md) and [sql-module-cheatsheet](../sql-module-cheatsheet/SKILL.md) for structure, with MongoDB content.
+
+## Module and lesson pages
+
+The lesson route already adds the background (`MongoBackdrop`), the solid sheet behind the text and the `QuizGate` above a final quiz. Do not add them in a lesson. A new module also needs a `landmark` and three `objectives` in `src/components/mongodb/journey/theme.ts`. For any change to those pages or the roadmap, follow [track-creation](../track-creation/SKILL.md).
+
+The final quiz slug is `mongodb-module-<number>-final-quiz`. Passing it with 80% opens the next level.
 
 ## Quiz
 
