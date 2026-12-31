@@ -7,7 +7,7 @@ export const MONGODB_TOPICS: TopicOutlines = { "nosql-concepts": { "title": "1. 
 { "title": "1.3 SQL vs. NoSQL: When to use each", "slug": "sql-vs-nosql-when-to-use-each", "subtitle": "Compare relational and document models on the same order, then choose between them.", "ready": true, "quizQuestions": 5 },
 { "title": "1.4 Introduction to MongoDB", "slug": "introduction-to-mongodb", "subtitle": "What MongoDB is, its core components and your first insert and find.", "ready": true, "quizQuestions": 5 },
 { "title": "1.5 Databases, collections and documents", "slug": "databases-collections-and-documents", "subtitle": "The three levels of MongoDB data, and when each one is created.", "ready": true, "quizQuestions": 5 },
-{ "title": "1.6 JSON vs. BSON and BSON data types", "slug": "documents-collections-and-bson", "ready": false },
+{ "title": "1.6 BSON and MongoDB data types", "slug": "documents-collections-and-bson", "subtitle": "How MongoDB stores the type of every value, and why it changes your results.", "ready": true, "quizQuestions": 5 },
 { "title": "1.7 Flexible schemas, nested documents and arrays", "slug": "flexible-schemas-nested-documents-and-arrays", "ready": false },
 { "title": "1.8 MongoDB architecture overview", "slug": "mongodb-architecture-overview", "ready": false },
 { "title": "NoSQL and the Document Model: Final Quiz", "slug": "mongodb-module-1-final-quiz", "kind": "quiz", "subtitle": "15 questions on the published lessons of this module. Answer at least 12 correctly to pass.", "ready": true, "quizQuestions": 15 },

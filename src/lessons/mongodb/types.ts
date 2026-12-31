@@ -21,7 +21,9 @@ export type MongoSection =
         | "catalog-record"
         | "insert-find"
         | "filing-cabinet"
-        | "implicit-create";
+        | "implicit-create"
+        | "labelled-containers"
+        | "typed-document";
       caption: string;
     }
   | { kind: "mongodb-choice-practice"; tasks: ChoiceTask[]; summary: string };

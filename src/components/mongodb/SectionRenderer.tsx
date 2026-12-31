@@ -7,6 +7,8 @@ import { FourAnalogiesFlow } from "./nosql-concepts/FourAnalogiesFlow";
 import { FourQueriesFlow } from "./nosql-concepts/FourQueriesFlow";
 import { FilingCabinetFlow } from "./nosql-concepts/FilingCabinetFlow";
 import { ImplicitCreateFlow } from "./nosql-concepts/ImplicitCreateFlow";
+import { LabelledContainersFlow } from "./nosql-concepts/LabelledContainersFlow";
+import { TypedDocumentFlow } from "./nosql-concepts/TypedDocumentFlow";
 import { FormsAndFoldersFlow } from "./nosql-concepts/FormsAndFoldersFlow";
 import { CatalogRecordFlow } from "./nosql-concepts/CatalogRecordFlow";
 import { InsertFindFlow } from "./nosql-concepts/InsertFindFlow";
@@ -15,6 +17,8 @@ import { OrderRecordsFlow } from "./nosql-concepts/OrderRecordsFlow";
 import { SharedCollectionFlow } from "./nosql-concepts/SharedCollectionFlow";
 
 const VISUALS = {
+  "labelled-containers": LabelledContainersFlow,
+  "typed-document": TypedDocumentFlow,
   "filing-cabinet": FilingCabinetFlow,
   "implicit-create": ImplicitCreateFlow,
   "catalog-record": CatalogRecordFlow,
