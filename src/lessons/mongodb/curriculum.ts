@@ -4,6 +4,8 @@ import { sqlVsNoSQL } from "./nosql-concepts/sql-vs-nosql-when-to-use-each";
 import { introductionToMongoDB } from "./nosql-concepts/introduction-to-mongodb";
 import { databasesCollectionsAndDocuments } from "./nosql-concepts/databases-collections-and-documents";
 import { bsonAndDataTypes } from "./nosql-concepts/documents-collections-and-bson";
+import { flexibleSchemas } from "./nosql-concepts/flexible-schemas-nested-documents-and-arrays";
+import { architectureOverview } from "./nosql-concepts/mongodb-architecture-overview";
 import { module1FinalQuiz } from "./nosql-concepts/final-quiz";
 import type { MongoLesson } from "./types";
 
@@ -32,22 +34,14 @@ const curriculum: { title: string; blurb: string; modules: MongoModule[] }[] = [
           introductionToMongoDB,
           databasesCollectionsAndDocuments,
           bsonAndDataTypes,
-          {
-            title: "Flexible schemas, nested documents and arrays",
-            slug: "flexible-schemas-nested-documents-and-arrays",
-            sections: [],
-          },
-          {
-            title: "MongoDB architecture overview",
-            slug: "mongodb-architecture-overview",
-            sections: [],
-          },
+          flexibleSchemas,
+          architectureOverview,
           module1FinalQuiz,
           {
             title: "Cheatsheet",
             slug: "mongodb-module-1-cheatsheet",
             kind: "cheatsheet",
-            sections: [],
+            sections: [{ kind: "cheatsheet", cheatsheetId: "nosql-concepts" }],
           },
         ],
       },
