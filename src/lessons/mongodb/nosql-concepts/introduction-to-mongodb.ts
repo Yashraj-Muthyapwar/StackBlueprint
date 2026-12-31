@@ -1,4 +1,5 @@
 import introMongoImg from "@/images/mongodb/nosql-concepts/Introduction_to_MongoDB.jpg";
+import macCommandsImg from "@/images/mongodb/nosql-concepts/MongoDB_Terminal_Commands_macOS.jpg";
 import type { MongoLesson } from "../types";
 
 export const introductionToMongoDB: MongoLesson = {
@@ -95,6 +96,34 @@ export const introductionToMongoDB: MongoLesson = {
           "You manage infrastructure, upgrades and backups.",
           "MongoDB manages much of the infrastructure and operational work.",
         ],
+      ],
+    },
+    {
+      kind: "prose",
+      body: [
+        "### Optional: run MongoDB on your Mac",
+        "To practice without a cloud account, install `MongoDB Community Edition` with `Homebrew`. You need Homebrew and the Xcode Command Line Tools first.",
+      ],
+    },
+    {
+      kind: "code",
+      language: "bash",
+      caption: "Terminal: Install MongoDB on macOS",
+      code: `brew tap mongodb/brew
+brew trust mongodb/brew
+brew update
+brew install mongodb-community`,
+    },
+    {
+      kind: "image",
+      src: macCommandsImg,
+      alt: "Reference card of macOS terminal commands to start, stop and check the MongoDB service, connect with mongosh, view the configuration file and update MongoDB",
+      caption: "Everyday commands for a local MongoDB server on macOS",
+    },
+    {
+      kind: "prose",
+      body: [
+        "A local install runs as a single `standalone` server. It is for learning and development, not for production.",
       ],
     },
     {
