@@ -21,9 +21,19 @@ export type MongoSection =
         | "catalog-record"
         | "insert-find"
         | "filing-cabinet"
-        | "implicit-create";
+        | "implicit-create"
+        | "labelled-containers"
+        | "typed-document"
+        | "employee-folder"
+        | "elem-match"
+        | "order-read"
+        | "warehouse-network"
+        | "replica-set"
+        | "sharded-cluster"
+        | "order-routing";
       caption: string;
     }
+  | { kind: "cheatsheet"; cheatsheetId: "nosql-concepts" }
   | { kind: "mongodb-choice-practice"; tasks: ChoiceTask[]; summary: string };
 
 export type MongoLesson = {

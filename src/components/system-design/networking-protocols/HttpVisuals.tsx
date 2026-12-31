@@ -136,7 +136,7 @@ const SCENARIOS: Scenario[] = [
       h("Cache-Control: max-age=300", "Any cache may serve this for 5 minutes without asking again."),
       blank,
       b('{ "id": 42, "title": "Designing a VPC",'),
-      b('  "author": "yash", "readMinutes": 9 }'),
+      b('  "author": "StackBlueprint", "readMinutes": 9 }'),
     ],
   },
   {
