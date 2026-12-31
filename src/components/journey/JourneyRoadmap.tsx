@@ -19,6 +19,7 @@ import type { JourneyTheme } from "./types";
 import { nextLesson, useJourney } from "./useJourney";
 import { PASS_MARK } from "./rules";
 import { LevelMedal, RegionCrest, SURFACE, levelState } from "./ui";
+import { PACE, settleNear } from "./world/scroll";
 import type { World } from "./world/World";
 
 type Props = {
@@ -32,8 +33,6 @@ type Props = {
 
 const VIEW_KEY = "stackblueprint-roadmap-view";
 const HEADER = 48;
-/** Scroll distance between two levels, as a share of the stage height. */
-const PACE = 0.62;
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -139,12 +138,12 @@ function JourneyMap({
   const latest = useRef({ levels, selected });
   latest.current = { levels, selected };
 
-  const travel = useCallback((to: number) => {
+  const travel = useCallback((to: number, behavior: ScrollBehavior = "instant") => {
     const el = track.current;
     const height = stage.current?.clientHeight;
     if (!el || !height) return;
     const top = el.getBoundingClientRect().top + window.scrollY - HEADER;
-    window.scrollTo({ top: Math.round(top + to * height * PACE), behavior: "instant" });
+    window.scrollTo({ top: Math.round(top + to * height * PACE), behavior });
   }, []);
 
   const open = useCallback(
@@ -268,6 +267,12 @@ function JourneyMap({
         mode.observe(document.documentElement, { attributeFilter: ["class"] });
         const stop = () => (following.current = false);
         window.addEventListener("scroll", read, { passive: true });
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const unsettle = settleNear(
+          () => progress.current,
+          (level) => travel(level, calm.matches ? "instant" : "smooth"),
+          () => following.current || latest.current.selected !== null,
+        );
         window.addEventListener("wheel", stop, { passive: true });
         window.addEventListener("touchstart", stop, { passive: true });
         window.addEventListener("keydown", stop);
@@ -277,6 +282,7 @@ function JourneyMap({
           sight.disconnect();
           mode.disconnect();
           window.removeEventListener("scroll", read);
+          unsettle();
           window.removeEventListener("wheel", stop);
           window.removeEventListener("touchstart", stop);
           window.removeEventListener("keydown", stop);

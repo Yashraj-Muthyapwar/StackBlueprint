@@ -33,6 +33,7 @@ import {
 import { LevelMedal, SURFACE } from "@/components/journey/ui";
 import { FindRecord } from "./FindRecord";
 import { nextLesson } from "@/components/journey/useJourney";
+import { PACE, settleNear } from "@/components/journey/world/scroll";
 import { SqlTrackList } from "../SqlTrackList";
 import { gateRule, useSqlJourney } from "../useSqlJourney";
 import { chapters, commitExample, finalQuery } from "./chapters";
@@ -181,21 +182,21 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
     delivered: false,
   });
   const initial = useRef(false);
-  const settled = useRef(0);
+  /** Page position that puts a stop in view. */
+  const stopTop = useCallback((i: number) => {
+    const top = stage.current!.getBoundingClientRect().top + window.scrollY - 48;
+    return top + canvas.current!.clientHeight * PACE * i;
+  }, []);
   const jump = useCallback(
     (i: number) => {
-      const root = stage.current!,
-        y = root.getBoundingClientRect().top + window.scrollY - 48;
-      const stride = (root.offsetHeight - canvas.current!.clientHeight) / levels.length;
-      window.scrollTo({ top: y + stride * i, behavior: "instant" });
+      window.scrollTo({ top: stopTop(i), behavior: "instant" });
       if (i !== state.current.home) state.current.arrival = -1;
-      settled.current = i;
       state.current.scroll = i;
       select(i);
       play(0);
       control.current?.wake();
     },
-    [levels.length],
+    [stopTop],
   );
 
   const openButton = useRef<HTMLButtonElement>(null);
@@ -270,19 +271,6 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
         control.current?.wake();
       }
     }
-    // Settle on a facade when a touch gesture or wheel scroll ends.
-    function settle() {
-      const at = state.current.scroll;
-      const nearest = Math.round(at);
-      if (demo) return;
-      const distance = at - settled.current;
-      // A single wheel notch should be enough to leave a stop.
-      if (nearest === settled.current && Math.abs(distance) > 0.08)
-        jump(nearest + Math.sign(distance));
-      else if (Math.abs(at - nearest) > 0.002) jump(nearest);
-      else settled.current = nearest;
-    }
-    window.addEventListener("scrollend", settle);
     let width = window.innerWidth;
     const resize = () => {
       if (!demo && window.innerWidth !== width) jump(index);
@@ -292,11 +280,18 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
     window.addEventListener("resize", resize);
     return () => {
       window.removeEventListener("keydown", keyboard);
-      window.removeEventListener("scrollend", settle);
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", resize);
     };
   }, [loaded, demo, index, jump, levels.length, panel]);
+  useEffect(() => {
+    if (!loaded) return;
+    return settleNear(
+      () => state.current.scroll,
+      (level) => window.scrollTo({ top: stopTop(level), behavior: calm() ? "instant" : "smooth" }),
+      () => !!state.current.demo,
+    );
+  }, [loaded, stopTop]);
   useEffect(() => {
     if (!demo || !summit) return;
     let stopped = false;
@@ -469,7 +464,7 @@ function Harbor({ toggle, unavailable }: { toggle: React.ReactNode; unavailable:
     </section>
   );
   return (
-    <div ref={stage} className="archive-road">
+    <div ref={stage} style={{ height: `calc((100svh - 48px) * ${1 + PACE * levels.length})` }}>
       <div className="archive-stage">
         <canvas
           ref={canvas}

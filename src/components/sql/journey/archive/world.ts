@@ -1,7 +1,7 @@
 import * as T from "three";
 import { warmUp } from "@/components/journey/world/warm-up";
 import { group, Model, dispose, pi } from "./model";
-import { glide } from "./glide";
+import { dwell, follow, glide } from "@/components/journey/world/scroll";
 import { harbor } from "./harbor";
 import { gate, slots, storehouse } from "./storehouse";
 import { step, landmark, terrace, approach } from "./city";
@@ -177,7 +177,7 @@ export function mount(
     new T.Vector3(12, 2.05, -1.55),
     new T.Vector3(15.3, 2.05, -1.45),
   ]);
-  const moveCamera = glide(8.2, 1.8);
+  const moveCamera = follow();
   const moveCart = glide(5.2);
   const moveFocus = glide(9.5);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -192,7 +192,9 @@ export function mount(
     filed = 0,
     lastDemo = 0;
   let travel = state.failed ? 0.85 : Math.max(0, state.progress * 0.71 - 0.12);
-  let view = state.scroll,
+  /** Where the camera has got to, before it slows near a stop. */
+  let flow = state.scroll;
+  let view = dwell(flow),
     arrival = state.arrival >= 0 ? 0 : 1;
   const origin = new T.Vector3(),
     aim = new T.Vector3(),
@@ -246,9 +248,10 @@ export function mount(
       if (arrival === 1) state.arrival = -1;
     }
     const crossing = arrival < 1;
-    view = crossing
+    flow = crossing
       ? state.arrival + ease((arrival - 0.24) / 0.76)
-      : moveCamera(view, state.scroll, dt, still);
+      : moveCamera(flow, state.scroll, dt, still);
+    view = crossing ? flow : dwell(flow);
     const index = Math.round(state.scroll);
     const dest = state.progress * (state.failed ? 0.59 : 0.71);
     const prior = travel;
@@ -441,7 +444,7 @@ export function mount(
     }
     if (
       !still &&
-      (view !== state.scroll ||
+      (flow !== state.scroll ||
         travel !== dest ||
         zoom !== target ||
         crossing ||
