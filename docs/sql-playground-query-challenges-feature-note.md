@@ -44,11 +44,15 @@ Challenge content is stored strictly as TypeScript definitions in `src/component
 ```ts
 type ResultValidator = {
   kind: "result-set";
-  expectedSql: Record<ChallengeEngine, string>;
+  expectedSql: Partial<Record<ChallengeEngine, string>>;
   requiredColumns: string[];
+  columnOrder: "exact" | "any";
   rowOrder: "exact" | "any";
+  numericTolerance?: number;
 }
 ```
+
+There are two more kinds: `scalar` checks one value, and `numeric-range` checks results that are random by design. The full types are in `src/components/sql-playground/challenges/types.ts`.
 
 > [!IMPORTANT]  
 > **Matching Rules:** The validator checks the *output result set*, not the exact SQL string. A learner using `NOT EXISTS` instead of `LEFT JOIN ... IS NULL` will successfully pass the challenge.

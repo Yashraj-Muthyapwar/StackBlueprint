@@ -59,11 +59,12 @@ Pass needs all three, each proven by auto graded evidence:
 - Fire `quiz-started` on Start and on Retake.
 - Call `emitQuizResults(items)` when the Results tab opens, with the review items.
 - Fire `quiz-passed` on a pass so the lesson completes.
+- Call `emitAssessmentResult` (`src/components/sql/assessment/result.ts`) with the points, the pass rules still open and the missed question ids. The Commit Gate above the quiz shows this result.
 - Do not show the generic placeholder Key Takeaways box. `LessonLayout.tsx` hides it for `assessment` pages.
 
 ## Register
 
-Follow section 4 of `AGENTS.md`: roadmap, track index, content registry, `SectionRenderer`. Add the new `assessmentId` to the section type, the renderer, and the component's config lookup. Then run `npm run rivet:lessons`.
+Follow section 4 of `AGENTS.md`: roadmap, track index, content registry, `SectionRenderer`. Add the new `assessmentId` to the section type, the renderer, and the component's config lookup. Add the quiz slug to `SQL_FINAL_QUIZ` in `src/components/sql/journey/theme.ts`, or passing it does not open the next level, and link its question ids to lessons in `src/components/sql/journey/review.ts`. Then run `npm run rivet:lessons`.
 
 ## Verify (do not skip)
 

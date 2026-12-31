@@ -131,10 +131,11 @@ Give each question a unique `id` prefixed with the lesson slug (`<slug>-row-coun
 ## Step 6: Registration checklist (AGENTS.md section 4)
 
 - [ ] `src/lessons/roadmap.ts`: slug, title, exact `path`, `icon`.
-- [ ] Track index `src/routes/sql/index.tsx`: topic card with `routeBase` and `modules` list. Include `path` data the cards need.
+- [ ] List view `src/components/sql/journey/SqlTrackList.tsx`: topic card with `routeBase` and `modules` list. Update its data only, never its design. `src/routes/sql/index.tsx` only renders the page.
+- [ ] A new module also needs three `objectives` in `src/components/sql/journey/theme.ts` and a stop in the 3D view (`src/components/sql/journey/archive/`). Follow [track-creation](../track-creation/SKILL.md).
 - [ ] Content registry: the lesson is in the module's topic `lessons` array in the right content file (for window lessons, `src/lessons/sql/window-functions-content.ts`, `WINDOW_FUNCTION_TOPICS`).
 - [ ] `src/components/sql/SectionRenderer.tsx` renders every section kind used (`visual`, `list`, `sql-practice`, `animation`, `takeaways`, `quiz`).
-- [ ] A new module group gets its own route folder under `src/routes/sql/<module>/$topic` and its own content file under `src/lessons/sql/`, like `window-functions`.
+- [ ] A new module group gets its own route folder under `src/routes/sql/<module>/$topic` and its own content file under `src/lessons/sql/`, like `window-functions`. Its routes render `SqlModulePage` and `SqlLessonPage` from `src/components/sql/journey/`, which add the background and the Commit Gate.
 - [ ] Placeholders stay `sections: []`.
 
 ## Step 7: Verify (all of it)

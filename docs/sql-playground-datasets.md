@@ -40,12 +40,12 @@ flowchart TD
 
 | Dataset | Rows | Description |
 | --- | --- | --- |
-| **Cycle Depot** | 541 | Small synthetic lab, hand-built for tutorials. Twelve tables, including `staff_salaries`, `customer_orders`, `department_salaries`, `employee_sales`, `daily_sales`, `sales_amounts` and `transactions`, which the Window Function Foundations lessons and final assessment use. |
+| **Cycle Depot** | 609 | Small synthetic lab, hand-built for tutorials. Twenty tables. The SQL lessons, their practice tasks and the module quizzes use it. |
 | **Ergast Formula 1** | 701,439 | Racing stats (1950-2024). Standardized snake_case IDs. |
 | **Marvel Networks** | 207,727 | JSON arrays flattened into mechanical SQL tables. |
-| **Olist** | 1.5M | Real Brazilian e-commerce snapshot (2016-2018). |
+| **Olist** | 1,550,922 | Real Brazilian e-commerce snapshot (2016-2018). |
 | **Cosmetics Shop** | 184,099 | 48-hour slice of Kaggle dataset. |
-| **ShopFlow** | 85,070 | Synthetic operations lab generated via deterministic seed. |
+| **ShopFlow** | 88,315 | Synthetic operations lab generated via deterministic seed. |
 
 > [!NOTE]  
 > SQLite is not a dataset or engine here. It is supported purely as an import utility for a learner's own `.sqlite` files.

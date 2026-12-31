@@ -1,6 +1,8 @@
 # StackBlueprint MongoDB track roadmap
 
-The roadmap contains 13 modules and 128 lesson topics. Each module ends with a Final Quiz card followed by a Cheatsheet card. All 154 cards open the standard coming-soon page.
+The roadmap contains 13 modules and 128 lesson topics. Each module ends with a Final Quiz card followed by a Cheatsheet card. That is 154 cards. Published so far: the first five lessons and the final quiz of chapter 1. Every other card opens the standard coming-soon page.
+
+This page is a summary. The source is `src/lessons/mongodb/curriculum.ts`.
 
 ## MongoDB Foundations
 
