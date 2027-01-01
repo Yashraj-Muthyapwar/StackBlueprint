@@ -1,7 +1,28 @@
 import type { LessonContent, Section } from "../types";
 
 export type GitSection =
-  Section | { kind: "git-visual"; id: "time-machine" | "pipeline-recovery"; caption: string };
+  | Section
+  | { kind: "git-visual"; id: "time-machine" | "pipeline-recovery"; caption: string }
+  /** An analogy beside the same step in Git. */
+  | {
+      kind: "git-analogy";
+      id: "library" | "notebook" | "camera" | "cabinet" | "tray" | "register" | "album";
+      caption: string;
+    }
+  /** Commands or commits, step by step. */
+  | {
+      kind: "git-commands";
+      id:
+        | "offline-team"
+        | "commit-to-pr"
+        | "set-identity"
+        | "init-repository"
+        | "stage-and-commit"
+        | "file-states"
+        | "commit-object";
+      caption: string;
+    }
+  | { kind: "references"; items: { title: string; href: string }[] };
 
 export type GitModule = {
   slug: string;
