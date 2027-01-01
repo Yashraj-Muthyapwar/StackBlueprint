@@ -14,6 +14,8 @@ type Props = {
   mapPath: string;
   passedBefore: boolean;
   lastScore?: number;
+  /** What carries the learner's progress on this track's map. */
+  traveler?: string;
 };
 
 /** Sits above a final quiz: states what passing opens, then responds to the result. */
@@ -25,6 +27,7 @@ export function QuizGate({
   mapPath,
   passedBefore,
   lastScore,
+  traveler = "explorer",
 }: Props) {
   const { result, needed, passed, short, revisit } = useQuizGate(questions, lessons, passedBefore);
 
@@ -55,7 +58,7 @@ export function QuizGate({
           <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
             {result
               ? passed
-                ? `You answered ${result.score} of ${result.total} correctly. Your explorer is ready to move on.`
+                ? `You answered ${result.score} of ${result.total} correctly. Your ${traveler} is ready to move on.`
                 : `You answered ${result.score} of ${result.total} correctly. ${short} more correct ${short === 1 ? "answer opens" : "answers open"} the gate, and you can retake the quiz as often as you like.`
               : `You need ${needed} of ${questions.length} correct answers (${PASS_MARK}%).${
                   !passedBefore && lastScore !== undefined

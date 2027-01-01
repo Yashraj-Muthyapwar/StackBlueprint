@@ -32,6 +32,7 @@ const SOURCES = {
     DATABRICKS_MODULES: "ModuleOutline[]",
     DATABRICKS_SECTIONS: "RoadmapSection[]",
   },
+  "git-github/curriculum": { GIT_MODULES: "ModuleOutline[]", GIT_SECTIONS: "RoadmapSection[]" },
   "mongodb/curriculum": { MONGODB_CURRICULUM: "CurriculumOutline[]" },
   "mongodb/nosql-concepts-content": { MONGODB_TOPICS: "TopicOutlines" },
   "rust/curriculum": { RUST_MODULES: "ModuleOutline[]", RUST_ROADMAP_SECTIONS: "RoadmapSection[]" },

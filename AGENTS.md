@@ -34,8 +34,8 @@ Follow `.agents/skills/track-creation/SKILL.md` for every new track, and for any
 Whenever you are asked to add, create, or rewrite a lesson (from any module or track), you MUST automatically complete the following checklist to ensure the new content is visible, routes correctly, and renders perfectly:
 - [ ] **Content Registry (`src/lessons/[track-name]/`)**: Add the lesson content, with the same `slug` as the roadmap. Some tracks have one content file for each module, and others have a `curriculum.ts`.
 - [ ] **Outline (`src/lessons/outline/`)**: Generated from the content files. Never edit it by hand. The dev server and the build update it, or run `npm run lessons:outline`. The sidebar, search, track pages and page titles read it.
-- [ ] **Global Roadmap (`src/lessons/roadmap.ts`)**: Tracks with a `curriculum.ts` (Databricks, MongoDB, Rust) fill the roadmap from the outline, so check the result and do not add the lesson twice. For the other tracks, add the lesson slug, title and exact `path` (e.g. `path: "/python/file-handling/file-basics"`).
-- [ ] **Track Index**: Most track pages read the roadmap and need no change. Git and GitHub, Pandas, Python, System Design, Terraform and Web Scraping keep their own list of modules in `src/routes/[track-name]/index.tsx`, and SQL keeps its list in `src/components/sql/journey/SqlTrackList.tsx`. For those tracks, update that list too, and include the `path` data its cards need.
+- [ ] **Global Roadmap (`src/lessons/roadmap.ts`)**: Tracks with a `curriculum.ts` (Databricks, MongoDB, Git and GitHub, Rust) fill the roadmap from the outline, so check the result and do not add the lesson twice. For the other tracks, add the lesson slug, title and exact `path` (e.g. `path: "/python/file-handling/file-basics"`).
+- [ ] **Track Index**: Most track pages read the roadmap and need no change. Pandas, Python, System Design, Terraform and Web Scraping keep their own list of modules in `src/routes/[track-name]/index.tsx`, and SQL keeps its list in `src/components/sql/journey/SqlTrackList.tsx`. For those tracks, update that list too, and include the `path` data its cards need.
 - [ ] **Section Renderer (`src/components/[track-name]/SectionRenderer.tsx`)**: Ensure the track's `SectionRenderer` properly implements all required section types used in your content (especially `quiz`, `image-carousel`, `takeaways`). Do not assume they are implemented by default; verify and add them if they are missing.
 
 ### 5. SQL Lesson Template (follow for every SQL lesson, based on `group-by-vs-window`)
@@ -120,3 +120,12 @@ Claude writes the MongoDB lesson content itself; do not wait for the user to sup
 **Images:** each image goes in its own module's folder, `src/images/mongodb/<module>/`, where `<module>` is the module slug (for example `nosql-concepts`). Ship compressed JPGs.
 
 **Components:** `src/components/mongodb/<module>/`. Do not change SQL or Databricks files for MongoDB work.
+
+### 8. Git and GitHub Lesson Template
+Follow `.agents/skills/git-github-lesson-structure/SKILL.md` for the full rules. This is the short form.
+
+**Order:** the same sections as Databricks and MongoDB: opening definition, `1. WHY`, `2. INTUITION`, `3. HOW`, `4. EXAMPLE`, `5. TRADE-OFFS`, `6. PRACTICE` when it fits, `takeaways`, then `quiz` last.
+
+**Files:** content in `src/lessons/git-github/<module>-content.ts`, components in `src/components/git-github/<module>/`, images in `src/images/git-github/<module>/`. Every slug starts with `git-`.
+
+**Practice:** terminal tasks in a new throwaway repository, each with an expected result. Never include a real token, key or email address, and warn before any command that can lose work.

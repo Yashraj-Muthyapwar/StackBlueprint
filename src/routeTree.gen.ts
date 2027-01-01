@@ -54,6 +54,8 @@ import { Route as DockerAdvancedTopicRouteImport } from './routes/docker/advance
 import { Route as DockerFoundationsTopicRouteImport } from './routes/docker/foundations/$topic'
 import { Route as DockerNetworkingTopicRouteImport } from './routes/docker/networking/$topic'
 import { Route as DockerOrchestrationTopicRouteImport } from './routes/docker/orchestration/$topic'
+import { Route as GitGithubTopicIndexRouteImport } from './routes/git-github/$topic/index'
+import { Route as GitGithubTopicLessonRouteImport } from './routes/git-github/$topic/$lesson'
 import { Route as MongodbTopicIndexRouteImport } from './routes/mongodb/$topic/index'
 import { Route as MongodbTopicLessonRouteImport } from './routes/mongodb/$topic/$lesson'
 import { Route as PandasTopicIndexRouteImport } from './routes/pandas/$topic/index'
@@ -343,6 +345,16 @@ const DockerOrchestrationTopicRoute =
     path: '/docker/orchestration/$topic',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GitGithubTopicIndexRoute = GitGithubTopicIndexRouteImport.update({
+  id: '/git-github/$topic/',
+  path: '/git-github/$topic/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GitGithubTopicLessonRoute = GitGithubTopicLessonRouteImport.update({
+  id: '/git-github/$topic/$lesson',
+  path: '/git-github/$topic/$lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MongodbTopicIndexRoute = MongodbTopicIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -686,6 +698,7 @@ export interface FileRoutesByFullPath {
   '/docker/foundations/$topic': typeof DockerFoundationsTopicRouteWithChildren
   '/docker/networking/$topic': typeof DockerNetworkingTopicRouteWithChildren
   '/docker/orchestration/$topic': typeof DockerOrchestrationTopicRouteWithChildren
+  '/git-github/$topic/$lesson': typeof GitGithubTopicLessonRoute
   '/mongodb/$topic/$lesson': typeof MongodbTopicLessonRoute
   '/pandas/$topic/$lesson': typeof PandasTopicLessonRoute
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
@@ -705,6 +718,7 @@ export interface FileRoutesByFullPath {
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic/': typeof DataEngineeringTopicIndexRoute
   '/databricks/$topic/': typeof DatabricksTopicIndexRoute
+  '/git-github/$topic/': typeof GitGithubTopicIndexRoute
   '/mongodb/$topic/': typeof MongodbTopicIndexRoute
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
@@ -774,6 +788,7 @@ export interface FileRoutesByTo {
   '/aws-cloud-practitioner/$topic/$lesson': typeof AwsCloudPractitionerTopicLessonRoute
   '/data-engineering/$topic/$lesson': typeof DataEngineeringTopicLessonRoute
   '/databricks/$topic/$lesson': typeof DatabricksTopicLessonRoute
+  '/git-github/$topic/$lesson': typeof GitGithubTopicLessonRoute
   '/mongodb/$topic/$lesson': typeof MongodbTopicLessonRoute
   '/pandas/$topic/$lesson': typeof PandasTopicLessonRoute
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
@@ -785,6 +800,7 @@ export interface FileRoutesByTo {
   '/aws-cloud-practitioner/$topic': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic': typeof DataEngineeringTopicIndexRoute
   '/databricks/$topic': typeof DatabricksTopicIndexRoute
+  '/git-github/$topic': typeof GitGithubTopicIndexRoute
   '/mongodb/$topic': typeof MongodbTopicIndexRoute
   '/pandas/$topic': typeof PandasTopicIndexRoute
   '/patterns/$pattern': typeof PatternsPatternIndexRoute
@@ -867,6 +883,7 @@ export interface FileRoutesById {
   '/docker/foundations/$topic': typeof DockerFoundationsTopicRouteWithChildren
   '/docker/networking/$topic': typeof DockerNetworkingTopicRouteWithChildren
   '/docker/orchestration/$topic': typeof DockerOrchestrationTopicRouteWithChildren
+  '/git-github/$topic/$lesson': typeof GitGithubTopicLessonRoute
   '/mongodb/$topic/$lesson': typeof MongodbTopicLessonRoute
   '/pandas/$topic/$lesson': typeof PandasTopicLessonRoute
   '/patterns/$pattern/$lesson': typeof PatternsPatternLessonRoute
@@ -886,6 +903,7 @@ export interface FileRoutesById {
   '/aws-cloud-practitioner/$topic/': typeof AwsCloudPractitionerTopicIndexRoute
   '/data-engineering/$topic/': typeof DataEngineeringTopicIndexRoute
   '/databricks/$topic/': typeof DatabricksTopicIndexRoute
+  '/git-github/$topic/': typeof GitGithubTopicIndexRoute
   '/mongodb/$topic/': typeof MongodbTopicIndexRoute
   '/pandas/$topic/': typeof PandasTopicIndexRoute
   '/patterns/$pattern/': typeof PatternsPatternIndexRoute
@@ -969,6 +987,7 @@ export interface FileRouteTypes {
     | '/docker/foundations/$topic'
     | '/docker/networking/$topic'
     | '/docker/orchestration/$topic'
+    | '/git-github/$topic/$lesson'
     | '/mongodb/$topic/$lesson'
     | '/pandas/$topic/$lesson'
     | '/patterns/$pattern/$lesson'
@@ -988,6 +1007,7 @@ export interface FileRouteTypes {
     | '/aws-cloud-practitioner/$topic/'
     | '/data-engineering/$topic/'
     | '/databricks/$topic/'
+    | '/git-github/$topic/'
     | '/mongodb/$topic/'
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
@@ -1057,6 +1077,7 @@ export interface FileRouteTypes {
     | '/aws-cloud-practitioner/$topic/$lesson'
     | '/data-engineering/$topic/$lesson'
     | '/databricks/$topic/$lesson'
+    | '/git-github/$topic/$lesson'
     | '/mongodb/$topic/$lesson'
     | '/pandas/$topic/$lesson'
     | '/patterns/$pattern/$lesson'
@@ -1068,6 +1089,7 @@ export interface FileRouteTypes {
     | '/aws-cloud-practitioner/$topic'
     | '/data-engineering/$topic'
     | '/databricks/$topic'
+    | '/git-github/$topic'
     | '/mongodb/$topic'
     | '/pandas/$topic'
     | '/patterns/$pattern'
@@ -1149,6 +1171,7 @@ export interface FileRouteTypes {
     | '/docker/foundations/$topic'
     | '/docker/networking/$topic'
     | '/docker/orchestration/$topic'
+    | '/git-github/$topic/$lesson'
     | '/mongodb/$topic/$lesson'
     | '/pandas/$topic/$lesson'
     | '/patterns/$pattern/$lesson'
@@ -1168,6 +1191,7 @@ export interface FileRouteTypes {
     | '/aws-cloud-practitioner/$topic/'
     | '/data-engineering/$topic/'
     | '/databricks/$topic/'
+    | '/git-github/$topic/'
     | '/mongodb/$topic/'
     | '/pandas/$topic/'
     | '/patterns/$pattern/'
@@ -1247,6 +1271,7 @@ export interface RootRouteChildren {
   DockerFoundationsTopicRoute: typeof DockerFoundationsTopicRouteWithChildren
   DockerNetworkingTopicRoute: typeof DockerNetworkingTopicRouteWithChildren
   DockerOrchestrationTopicRoute: typeof DockerOrchestrationTopicRouteWithChildren
+  GitGithubTopicLessonRoute: typeof GitGithubTopicLessonRoute
   PandasTopicLessonRoute: typeof PandasTopicLessonRoute
   PatternsCategoryCategoryRoute: typeof PatternsCategoryCategoryRoute
   PythonTopicLessonRoute: typeof PythonTopicLessonRoute
@@ -1260,6 +1285,7 @@ export interface RootRouteChildren {
   SystemDesignFundamentalsTopicRoute: typeof SystemDesignFundamentalsTopicRouteWithChildren
   WebScrapingFoundationsTopicRoute: typeof WebScrapingFoundationsTopicRouteWithChildren
   DatabricksTopicIndexRoute: typeof DatabricksTopicIndexRoute
+  GitGithubTopicIndexRoute: typeof GitGithubTopicIndexRoute
   PandasTopicIndexRoute: typeof PandasTopicIndexRoute
   PythonTopicIndexRoute: typeof PythonTopicIndexRoute
   RustTopicIndexRoute: typeof RustTopicIndexRoute
@@ -1584,6 +1610,20 @@ declare module '@tanstack/react-router' {
       path: '/docker/orchestration/$topic'
       fullPath: '/docker/orchestration/$topic'
       preLoaderRoute: typeof DockerOrchestrationTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/git-github/$topic/': {
+      id: '/git-github/$topic/'
+      path: '/git-github/$topic'
+      fullPath: '/git-github/$topic/'
+      preLoaderRoute: typeof GitGithubTopicIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/git-github/$topic/$lesson': {
+      id: '/git-github/$topic/$lesson'
+      path: '/git-github/$topic/$lesson'
+      fullPath: '/git-github/$topic/$lesson'
+      preLoaderRoute: typeof GitGithubTopicLessonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mongodb/$topic/': {
@@ -2307,6 +2347,7 @@ const rootRouteChildren: RootRouteChildren = {
   DockerFoundationsTopicRoute: DockerFoundationsTopicRouteWithChildren,
   DockerNetworkingTopicRoute: DockerNetworkingTopicRouteWithChildren,
   DockerOrchestrationTopicRoute: DockerOrchestrationTopicRouteWithChildren,
+  GitGithubTopicLessonRoute: GitGithubTopicLessonRoute,
   PandasTopicLessonRoute: PandasTopicLessonRoute,
   PatternsCategoryCategoryRoute: PatternsCategoryCategoryRoute,
   PythonTopicLessonRoute: PythonTopicLessonRoute,
@@ -2324,6 +2365,7 @@ const rootRouteChildren: RootRouteChildren = {
   WebScrapingFoundationsTopicRoute:
     WebScrapingFoundationsTopicRouteWithChildren,
   DatabricksTopicIndexRoute: DatabricksTopicIndexRoute,
+  GitGithubTopicIndexRoute: GitGithubTopicIndexRoute,
   PandasTopicIndexRoute: PandasTopicIndexRoute,
   PythonTopicIndexRoute: PythonTopicIndexRoute,
   RustTopicIndexRoute: RustTopicIndexRoute,
