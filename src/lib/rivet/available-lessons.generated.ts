@@ -74,6 +74,7 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "docker/what-is-a-docker-image",
   "docker/why-docker-exists",
   "docker/your-first-container",
+  "git-github/git-version-control-systems-vcs",
   "hash-map/hash-functions-collisions",
   "hash-map/hash-set-membership",
   "hash-map/set-vs-dict",

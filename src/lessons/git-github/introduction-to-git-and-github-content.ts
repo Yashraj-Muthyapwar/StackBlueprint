@@ -1,16 +1,12 @@
 import type { GitModule } from "./types";
+import { versionControlSystems } from "./introduction-to-git-and-github/version-control-systems";
 
 export const introduction: GitModule = {
   slug: "introduction-to-git-and-github",
   title: "Introduction to Git and GitHub",
   blurb: "Understand the fundamental concepts of version control.",
   lessons: [
-    {
-      slug: "git-version-control-systems-vcs",
-      title: "Version Control Systems (VCS)",
-      subtitle: "",
-      sections: [],
-    },
+    versionControlSystems,
     {
       slug: "git-centralized-vs-distributed-version-control",
       title: "Centralized vs. Distributed Version Control",

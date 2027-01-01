@@ -1,6 +1,7 @@
 import type { LessonContent, Section } from "../types";
 
-export type GitSection = Section;
+export type GitSection =
+  Section | { kind: "git-visual"; id: "time-machine" | "pipeline-recovery"; caption: string };
 
 export type GitModule = {
   slug: string;
