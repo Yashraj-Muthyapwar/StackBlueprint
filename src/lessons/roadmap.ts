@@ -71,6 +71,7 @@ import transformersLogo from "@/images/logos/transformers-logo.svg";
 import { patterns } from "./outline/patterns";
 import { MONGODB_CURRICULUM } from "./outline/mongodb/curriculum";
 import { DATABRICKS_SECTIONS } from "./outline/databricks/curriculum";
+import { GIT_SECTIONS } from "./outline/git-github/curriculum";
 import { RUST_ROADMAP_SECTIONS } from "./outline/rust/curriculum";
 import { FOUNDATIONS_TOPICS } from "./outline/system-design/foundations-content";
 import { DISTRIBUTED_SYSTEMS_TOPICS } from "./outline/system-design/distributed-systems";
@@ -2798,65 +2799,10 @@ export const roadmap: RoadmapCategory[] = [
     icon: gitLogo,
     locked: false,
     overviewPath: "/git-github",
-    blurb: "Version control, branching strategies, and collaboration workflows.",
+    blurb:
+      "Learn Git from your first commit to rebasing and recovery, then run real projects on GitHub with pull requests, Actions, security and Copilot.",
     patterns: [],
-    sections: [
-      {
-        title: "Git Fundamentals",
-        patterns: [
-          lockedPattern(
-            "Git Fundamentals",
-            "git-fundamentals",
-            "Commits, history, and the working tree.",
-          ),
-          lockedPattern(
-            "Branching & Merging",
-            "branching-merging",
-            "Parallel development and combining work with merges.",
-          ),
-          lockedPattern(
-            "Remotes & Collaboration",
-            "remotes",
-            "Working with remote repositories and fetch vs pull.",
-          ),
-          lockedPattern(
-            "Rewriting History",
-            "rewriting-history",
-            "Interactive rebase, amend, and squashing commits.",
-          ),
-          lockedPattern(
-            "Undoing Mistakes",
-            "undoing-things",
-            "Resetting, reverting, and using the reflog.",
-          ),
-          lockedPattern(
-            "Detective Work",
-            "detective-work",
-            "Finding bugs with git bisect and git blame.",
-          ),
-          lockedPattern(
-            "Pull Requests & Review",
-            "pull-requests",
-            "Collaborating on code with branch protection and CODEOWNERS.",
-          ),
-          lockedPattern(
-            "GitHub Actions",
-            "github-actions",
-            "Automating tests and deployments with CI/CD pipelines.",
-          ),
-          lockedPattern(
-            "Team Workflows",
-            "workflows",
-            "GitHub Flow, GitFlow, and trunk-based development strategies.",
-          ),
-          lockedPattern(
-            "Capstone",
-            "capstone",
-            "Simulate a real-world team project: branching, reviewing, and releasing.",
-          ),
-        ],
-      },
-    ],
+    sections: GIT_SECTIONS,
   },
   {
     title: "Pandas",
