@@ -1,0 +1,4 @@
+interface:
+  display_name: "MongoDB Lesson Template"
+  short_description: "Write or format a MongoDB lesson in the standard structure"
+  default_prompt: "Use $mongodb-lesson-revamp to build this MongoDB lesson: definition, WHY, INTUITION with animation, HOW, EXAMPLE, TRADE-OFFS, practice as a quiz or an Atlas exercise, takeaways, and quiz."

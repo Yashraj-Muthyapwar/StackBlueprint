@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight, Container, Layers, Terminal, CheckCircle2 } from "lucide-react";
-import { FOUNDATIONS_TOPICS } from "@/lessons/system-design/foundations-content";
+import { FOUNDATIONS_TOPICS } from "@/lessons/outline/system-design/foundations-content";
 import { useProgress } from "@/hooks/use-progress";
 
 const ICONS = { container: Container, layers: Layers, terminal: Terminal } as const;

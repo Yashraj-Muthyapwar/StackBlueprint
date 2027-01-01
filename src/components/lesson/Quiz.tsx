@@ -12,6 +12,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { InteractivePythonBlock } from "./InteractivePythonBlock";
 import { emitQuizResults, QUIZ_STARTED_EVENT, type QuizReviewItem } from "@/lib/rivet/quiz";
 import { runPython, stoppedMessage } from "@/lib/python-sandbox";
@@ -185,6 +186,7 @@ function parsePythonError(errorText: string): { coreIssue: string; hint: string 
 export type QuizData = {
   questions: QuizQuestion[];
   isFinalQuiz?: boolean;
+  compact?: boolean;
 };
 
 /**
@@ -825,6 +827,7 @@ function FinalQuiz({
   data: QuizData;
   onActiveChange?: (active: boolean) => void;
 }) {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [commandAnswers, setCommandAnswers] = useState<Record<number, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -965,6 +968,13 @@ function FinalQuiz({
     setScore(calculatedScore);
     setIsEvaluating(false);
     setIsSubmitted(true);
+    if (data.compact)
+      setCurrentQuestion(
+        Math.max(
+          0,
+          review.findIndex((item) => !item.correct),
+        ),
+      );
     window.scrollTo({ top: 0, behavior: "smooth" });
     emitQuizResults(review);
 
@@ -977,12 +987,17 @@ function FinalQuiz({
     }
   };
 
-  const allAnswered = shuffledQuestions.every((q, i) => {
+  const answeredCount = shuffledQuestions.filter((q, i) => {
     if (q.interactiveCode || q.commandAnswer) {
       return Boolean(commandAnswers[i]?.trim());
     }
     return selectedAnswers[i] !== undefined;
-  });
+  }).length;
+  const allAnswered = answeredCount === shuffledQuestions.length;
+  const compact = Boolean(data.compact);
+  const displayedQuestions = shuffledQuestions
+    .map((q, qIndex) => ({ q, qIndex }))
+    .filter(({ qIndex }) => !compact || qIndex === currentQuestion);
 
   return (
     <div className="mt-8 w-full max-w-3xl mx-auto">
@@ -999,9 +1014,68 @@ function FinalQuiz({
         </div>
       )}
 
-      <div className="space-y-16">
-        {shuffledQuestions.map((q, qIndex) => (
-          <div key={qIndex} className="relative border-b border-hairline/70 pb-16 last:border-b-0">
+      {compact && (
+        <div className="mb-6 space-y-3 rounded-xl border border-hairline bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium">
+            <span>
+              {isSubmitted
+                ? "Review answers"
+                : `Question ${currentQuestion + 1} of ${shuffledQuestions.length}`}
+            </span>
+            <span className="text-muted-foreground">
+              {isSubmitted
+                ? `${score} correct · ${shuffledQuestions.length - score} incorrect`
+                : `${answeredCount}/${shuffledQuestions.length} answered`}
+            </span>
+          </div>
+          <Progress
+            value={(100 * (isSubmitted ? score : answeredCount)) / shuffledQuestions.length}
+            aria-label={isSubmitted ? "Final score" : "Questions answered"}
+          />
+          <nav aria-label="Question navigation" className="flex flex-wrap gap-1.5">
+            {shuffledQuestions.map((q, i) => {
+              const answered =
+                selectedAnswers[i] !== undefined || Boolean(commandAnswers[i]?.trim());
+              const correct = q.shuffledOptions[selectedAnswers[i]]?.isCorrect;
+              return (
+                <Button
+                  key={q.id}
+                  type="button"
+                  size="sm"
+                  variant={currentQuestion === i ? "default" : "outline"}
+                  aria-current={currentQuestion === i ? "step" : undefined}
+                  aria-label={`Question ${i + 1}, ${isSubmitted ? (correct ? "correct" : "incorrect") : answered ? "answered" : "unanswered"}`}
+                  onClick={() => setCurrentQuestion(i)}
+                  className={cn(
+                    "size-9 p-0 tabular-nums",
+                    currentQuestion !== i &&
+                      (isSubmitted
+                        ? correct
+                          ? "border-mint text-mint"
+                          : "border-rose-500 text-rose-500"
+                        : answered && "border-mint/50 bg-mint/10 text-mint"),
+                  )}
+                >
+                  {i + 1}
+                </Button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+      <div
+        className={
+          compact ? "space-y-5 [&_code]:whitespace-normal [&_code]:break-words" : "space-y-16"
+        }
+      >
+        {displayedQuestions.map(({ q, qIndex }) => (
+          <div
+            key={qIndex}
+            className={cn(
+              "relative border-b border-hairline/70 last:border-b-0",
+              compact ? "pb-4" : "pb-16",
+            )}
+          >
             <div className="flex items-start gap-4 md:gap-6">
               <span className="mt-1 shrink-0 font-mono text-sm font-medium text-muted-foreground md:text-base">
                 {qIndex + 1}.
@@ -1014,7 +1088,12 @@ function FinalQuiz({
                     Coding challenge
                   </div>
                 )}
-                <h3 className="mb-7 max-w-4xl text-xl font-medium leading-[1.55] tracking-tight text-foreground md:text-2xl">
+                <h3
+                  className={cn(
+                    "max-w-4xl font-medium leading-[1.55] tracking-tight text-foreground",
+                    compact ? "mb-4 text-lg" : "mb-7 text-xl md:text-2xl",
+                  )}
+                >
                   {renderInlineCode(q.question)}
                 </h3>
 
@@ -1096,8 +1175,10 @@ function FinalQuiz({
                           key={oIndex}
                           onClick={() => handleSelectOption(qIndex, oIndex)}
                           disabled={isSubmitted}
+                          aria-pressed={isSelected}
                           className={cn(
-                            "group flex w-full items-start gap-5 rounded-xl px-5 py-4 text-left transition-all duration-200",
+                            "group flex w-full items-start rounded-xl text-left transition-all duration-200",
+                            compact ? "gap-3 px-3 py-3" : "gap-5 px-5 py-4",
                             rowClass,
                           )}
                         >
@@ -1242,8 +1323,34 @@ function FinalQuiz({
         ))}
       </div>
 
+      {compact && (
+        <div className="mt-4 flex flex-wrap justify-between gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={currentQuestion === 0}
+            onClick={() => setCurrentQuestion((i) => i - 1)}
+          >
+            Previous question
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={currentQuestion === shuffledQuestions.length - 1}
+            onClick={() => setCurrentQuestion((i) => i + 1)}
+          >
+            Next question <ArrowRight />
+          </Button>
+        </div>
+      )}
+
       {!isSubmitted && (
-        <div className="mt-16 flex items-center justify-center gap-3 pt-8">
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-center gap-3 pt-8",
+            compact ? "mt-4" : "mt-16",
+          )}
+        >
           {isEvaluating && (
             <Button
               variant="outline"
@@ -1255,6 +1362,11 @@ function FinalQuiz({
             >
               Stop evaluation
             </Button>
+          )}
+          {compact && !allAnswered && (
+            <p className="w-full text-center text-sm text-muted-foreground">
+              Answer every question to submit.
+            </p>
           )}
           <button
             onClick={handleSubmit}

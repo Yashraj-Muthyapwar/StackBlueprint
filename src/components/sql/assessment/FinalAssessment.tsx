@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Play, RotateCcw, XCircle } from "lucide-react";
 import { QUIZ_STARTED_EVENT, emitQuizResults, type QuizReviewItem } from "@/lib/rivet/quiz";
+import { emitAssessmentResult } from "./result";
 import {
   B1_CODE,
   B1_EXPLAIN,
@@ -158,6 +159,22 @@ export default function FinalAssessment() {
       },
     ];
     emitQuizResults(items);
+    emitAssessmentResult({
+      points: total,
+      total: POINTS.total,
+      passScore: POINTS.passScore,
+      passed,
+      open: [
+        ...(cValid ? [] : ["Valid PostgreSQL in Section C"]),
+        ...critical.filter((c) => !c.ok).map((c) => c.text),
+      ],
+      missed: [
+        ...allQuestions.filter((q) => !isCorrect(q.id)).map((q) => q.id),
+        ...(b1Values === B1_ROWS.length ? [] : ["b1"]),
+        ...(b2Values === B2_EXPECTED.length * POINTS.pairValue ? [] : ["b2"]),
+        ...(cPoints === SECTION_MAX.C ? [] : ["c"]),
+      ].map((id) => `window:${id}`),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section]);
 

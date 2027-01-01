@@ -15,11 +15,11 @@ import linuxNamespacesImg from "@/images/docker/foundations/linux-namespaces.jpg
 import linuxCgroupsImg from "@/images/docker/foundations/linux-cgroups.jpg";
 import dockerIntroImg from "@/images/docker/foundations/docker-intro.jpg";
 import dockerAnalogyImg from "@/images/docker/foundations/docker-analogy.jpg";
-import dockerDesktopImg from "@/images/docker/foundations/docker-desktop.png";
+import dockerDesktopImg from "@/images/docker/foundations/docker-desktop.jpg";
 import startupSequencesImg from "@/images/docker/foundations/startup-sequences.jpg";
 import dockerDesktopHelloWorldImg from "@/images/docker/foundations/docker-desktop-hello-world.jpg";
 import howDockerWorksImg from "@/images/docker/foundations/how-docker-works.jpg";
-import understandPortsImg from "@/images/docker/foundations/understand_ports.png";
+import understandPortsImg from "@/images/docker/foundations/understand_ports.jpg";
 
 export type FoundationTopicMeta = {
   slug: string;

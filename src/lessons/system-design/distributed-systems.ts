@@ -1,6 +1,6 @@
 import { type LessonContent, type Section } from "@/lessons/types";
-import capImg from "@/images/system-design/distributed-systems/cap.png";
-import pacelcImg from "@/images/system-design/distributed-systems/pacelc.png";
+import capImg from "@/images/system-design/distributed-systems/cap.jpg";
+import pacelcImg from "@/images/system-design/distributed-systems/pacelc.jpg";
 export type DistributedSystemsTopicMeta = {
   slug: string;
   title: string;

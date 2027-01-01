@@ -18,7 +18,7 @@ Read [course-creation](../course-creation/SKILL.md) first. It owns the site-wide
 ## Before editing
 
 1. Read the lesson's neighbors in its module. Do not teach a topic that belongs to a later lesson.
-2. Look in `src/images/databricks/` for a supplied lesson image and open it.
+2. Look in the module's folder in `src/images/databricks/` for a supplied lesson image and open it.
 3. Check APIs and product names against official Databricks documentation. Prioritize Azure Databricks and give the AWS equivalent where relevant.
 4. Say when a paid or enterprise feature is needed. Prefer Databricks Free Edition.
 
@@ -49,7 +49,7 @@ Quiz: include an output-shape question, a pick-the-approach question, a pick-the
 
 ## Images
 
-- Put images in `src/images/databricks/`. Import them into the content file.
+- Put each image in a folder for its module: `src/images/databricks/<module>/`. Module 1 uses `foundations`; other modules use the module slug. Import images into the content file.
 - Ship a compressed JPG, not a multi-megabyte PNG. With `ffmpeg`: `ffmpeg -i in.png -vf scale=2560:-2 -q:v 2 out.jpg`.
 - Check that small text in the image is still sharp.
 
@@ -80,9 +80,15 @@ Save it as `public/notebooks/databricks/<module>-<lesson>-<name>.py`, in Databri
 ## Registration
 
 - Content: `src/lessons/databricks/<module>-content.ts`. Replace the placeholder whose topic matches; keep placeholders as `sections: []`.
-- `curriculum.ts` builds the sidebar, roadmap, paths and lesson numbers from these files. Do not number titles by hand.
+- `curriculum.ts` builds the paths and lesson numbers from these files. Do not number titles by hand. The sidebar, roadmap and 3D view read a copy in `src/lessons/outline/databricks/`, which the dev server and the build generate. Do not edit that copy.
 - The last two lessons of a module are the final quiz and the cheatsheet. Keep new lessons before them.
 - For those two, follow [sql-module-quiz](../sql-module-quiz/SKILL.md) and [sql-module-cheatsheet](../sql-module-cheatsheet/SKILL.md) for structure, with Databricks content.
+
+## Module and lesson pages
+
+The lesson route already adds the background (`ZoneBackdrop`), the solid sheet behind the text and the Data Quality Gate above a final quiz. Do not add them in a lesson. A new module also needs three `objectives` in `src/components/databricks/journey/theme.ts` and a machine in the 3D view. For any change to those pages or the roadmap, follow [track-creation](../track-creation/SKILL.md).
+
+The final quiz slug ends in `-final-quiz`. Passing it with 80% opens the next level.
 
 ## Verify
 

@@ -104,6 +104,7 @@ const KEYWORDS = new Set([
   "DESCRIBE",
   "HISTORY",
   "DETAIL",
+  "AS",
 ]);
 
 function tokenize(text: string): ReactNode[] {

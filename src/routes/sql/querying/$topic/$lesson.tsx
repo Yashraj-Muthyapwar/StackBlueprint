@@ -1,13 +1,11 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { LessonLayout } from "@/components/learning-paths/LessonLayout";
+import { createFileRoute } from "@tanstack/react-router";
 import { QUERYING_TOPICS } from "@/lessons/sql/querying-content";
-import { SectionRenderer } from "@/components/sql/SectionRenderer";
-import { useProgress } from "@/hooks/use-progress";
+import { QUERYING_TOPICS as QUERYING_TOPICS_OUTLINE } from "@/lessons/outline/sql/querying-content";
+import { SqlLessonPage } from "@/components/sql/journey/SqlLessonPage";
 
 export const Route = createFileRoute("/sql/querying/$topic/$lesson")({
   head: ({ params }) => {
-    const t = QUERYING_TOPICS[params.topic];
+    const t = QUERYING_TOPICS_OUTLINE[params.topic];
     const l = t?.lessons.find((x) => x.slug === params.lesson);
     if (!t || !l) return { meta: [{ title: "Lesson — SQL Mastery" }] };
     return {
@@ -24,47 +22,12 @@ export const Route = createFileRoute("/sql/querying/$topic/$lesson")({
 
 function LessonPage() {
   const { topic, lesson } = Route.useParams();
-  const t = QUERYING_TOPICS[topic];
-  const { isCompleted, markComplete, markIncomplete } = useProgress();
-  const idx = t?.lessons.findIndex((x) => x.slug === lesson) ?? -1;
-  const l = idx >= 0 ? t!.lessons[idx] : undefined;
-
-  if (!t || !l) {
-    return (
-      <div className="px-6 py-16 text-center text-muted-foreground">
-        Lesson not found.{" "}
-        <Link to="/sql" className="text-mint underline-offset-4 hover:underline">
-          Back to SQL Mastery
-        </Link>
-      </div>
-    );
-  }
-
-  const prev = idx > 0 ? t.lessons[idx - 1] : undefined;
-  const next = idx < t.lessons.length - 1 ? t.lessons[idx + 1] : undefined;
-
-  const hasQuiz = l.sections.some((s) => s.kind === "quiz");
-
-  useEffect(() => {
-    const handleQuizPassed = () => {
-      markComplete(l.slug);
-    };
-    window.addEventListener("quiz-passed", handleQuizPassed);
-    return () => window.removeEventListener("quiz-passed", handleQuizPassed);
-  }, [l.slug, markComplete]);
-
   return (
-    <LessonLayout
-      trackTitle="SQL Mastery"
-      trackPath="/sql"
+    <SqlLessonPage
+      topics={QUERYING_TOPICS}
+      topicSlug={topic}
+      lessonSlug={lesson}
       basePath="/sql/querying"
-      topic={t as any}
-      lesson={l}
-      hasQuiz={hasQuiz}
-      isCompleted={isCompleted(l.slug)}
-      onToggleComplete={() => isCompleted(l.slug) ? markIncomplete(l.slug) : markComplete(l.slug)}
-      sections={l.sections}
-      renderSection={(s, onQuizActiveChange) => <SectionRenderer section={s} onQuizActiveChange={onQuizActiveChange} />}
     />
   );
 }

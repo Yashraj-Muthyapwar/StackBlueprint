@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Layers } from "lucide-react";
-import { TrackIndexLayout } from "@/components/learning-paths/TrackIndexLayout";
+import { LakehouseRun } from "@/components/databricks/journey/LakehouseRun";
 import { CATEGORY_BY_SLUG } from "@/lessons/roadmap";
 
 export const Route = createFileRoute("/databricks/")({
@@ -14,16 +13,5 @@ export const Route = createFileRoute("/databricks/")({
 });
 
 function DatabricksTrackPage() {
-  const category = CATEGORY_BY_SLUG.databricks;
-
-  return (
-    <TrackIndexLayout
-      title={category.title}
-      blurb={category.blurb}
-      icon={Layers}
-      iconColor={category.iconColor}
-      sections={category.sections}
-      basePath="/databricks"
-    />
-  );
+  return <LakehouseRun category={CATEGORY_BY_SLUG.databricks} />;
 }

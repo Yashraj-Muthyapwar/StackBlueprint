@@ -3,13 +3,14 @@ import { useEffect } from "react";
 import { useProgress } from "@/hooks/use-progress";
 import { CATEGORY_BY_SLUG, sectionPatterns } from "@/lessons/roadmap";
 import { AI_ENGINEERING_TOPICS } from "@/lessons/ai-engineering/core-concepts-content";
+import { AI_ENGINEERING_TOPICS as AI_ENGINEERING_TOPICS_OUTLINE } from "@/lessons/outline/ai-engineering/core-concepts-content";
 import { SectionRenderer } from "@/components/ai-engineering/SectionRenderer";
 import { LessonLayout } from "@/components/learning-paths/LessonLayout";
 
 export const Route = createFileRoute("/ai-engineering/$topic/$lesson")({
   head: ({ params }) => {
-    const content = AI_ENGINEERING_TOPICS[
-      params.topic as keyof typeof AI_ENGINEERING_TOPICS
+    const content = AI_ENGINEERING_TOPICS_OUTLINE[
+      params.topic as keyof typeof AI_ENGINEERING_TOPICS_OUTLINE
     ]?.lessons.find((item) => item.slug === params.lesson);
     return {
       meta: content

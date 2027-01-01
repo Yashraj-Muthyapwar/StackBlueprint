@@ -1,6 +1,6 @@
 ---
 name: python-lesson-structure
-description: Create or revamp DataVizCore Python lessons with the standard runnable code blocks, animations, practice, quizzes, and navigation.
+description: Create or revamp StackBlueprint Python lessons with the standard runnable code blocks, animations, practice, quizzes, and navigation.
 ---
 
 # Python Lesson Creation, Structure & Animation Guidelines

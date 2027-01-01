@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ChapterIndexLayout } from "@/components/learning-paths/ChapterIndexLayout";
 import { useProgress } from "@/hooks/use-progress";
-import { RUST_MODULES } from "@/lessons/rust/curriculum";
+import { RUST_MODULES } from "@/lessons/outline/rust/curriculum";
 
 export const Route = createFileRoute("/rust/$topic/")({
   loader: ({ params }) => {

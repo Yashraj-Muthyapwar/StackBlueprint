@@ -2,9 +2,9 @@
 
 The hardening changes fix the reproduced application defects. Release approval still requires the deployed provider and hosting checks below. A passing local build cannot verify account credentials or hosting configuration.
 
-## Push the files
+## Check the code
 
-The delivery ZIP contains the changed source files with repository-relative paths. Extract it into your Git checkout, review the changes, and commit only the files in `FILES_TO_PUSH.txt`. Do not push `dist`, `node_modules`, local audit output, or the ZIP itself. This working folder has no Git metadata, so no commit or push was made here.
+Release through a branch and a pull request into `staging`. Do not commit `dist`, `node_modules` or local audit output.
 
 Run these checks from the repository root with Node 22:
 

@@ -1,19 +1,19 @@
 import { type LessonContent, type Section } from "@/lessons/types";
 import { CORE_CONCEPTS_LESSONS } from "./core-concepts";
-import keyComponentsImg from "@/images/system-design/Foundations/key-components.png";
-import deliveryFrameworkEvolutionImg from "@/images/system-design/Foundations/delivery-framework-evolution.png";
-import deliveryFrameworkFlowImg from "@/images/system-design/Foundations/delivery-framework-flow.png";
-import estimationCheatSheetMapImg from "@/images/system-design/Foundations/estimation-cheat-sheet-map.png";
-import funcVsNonFuncImg from "@/images/system-design/Foundations/functional-vs-non-functional.png";
-import backOfTheEnvelopeImg from "@/images/system-design/Foundations/back-of-the-envelope.png";
-import internetProtocolImg from "@/images/system-design/Foundations/internet-protocol.png";
-import osiModelImg from "@/images/system-design/Foundations/OSI-Model.png";
-import tcpVsUdpImg from "@/images/system-design/Foundations/tcp-vs-udp.png";
-import natImg from "@/images/system-design/Foundations/nat.png";
-import portsImg from "@/images/system-design/Foundations/ports.png";
-import vpcCidrSubnetImg from "@/images/system-design/Foundations/vpc-cidr-subnet.png";
-import httpVsHttpsImg from "@/images/system-design/Foundations/http-vs-https.png";
-import dnsImg from "@/images/system-design/Foundations/dns.png";
+import keyComponentsImg from "@/images/system-design/Foundations/key-components.jpg";
+import deliveryFrameworkEvolutionImg from "@/images/system-design/Foundations/delivery-framework-evolution.jpg";
+import deliveryFrameworkFlowImg from "@/images/system-design/Foundations/delivery-framework-flow.jpg";
+import estimationCheatSheetMapImg from "@/images/system-design/Foundations/estimation-cheat-sheet-map.jpg";
+import funcVsNonFuncImg from "@/images/system-design/Foundations/functional-vs-non-functional.jpg";
+import backOfTheEnvelopeImg from "@/images/system-design/Foundations/back-of-the-envelope.jpg";
+import internetProtocolImg from "@/images/system-design/Foundations/internet-protocol.jpg";
+import osiModelImg from "@/images/system-design/Foundations/OSI-Model.jpg";
+import tcpVsUdpImg from "@/images/system-design/Foundations/tcp-vs-udp.jpg";
+import natImg from "@/images/system-design/Foundations/nat.jpg";
+import portsImg from "@/images/system-design/Foundations/ports.jpg";
+import vpcCidrSubnetImg from "@/images/system-design/Foundations/vpc-cidr-subnet.jpg";
+import httpVsHttpsImg from "@/images/system-design/Foundations/http-vs-https.jpg";
+import dnsImg from "@/images/system-design/Foundations/dns.jpg";
 
 export type { Section };
 
@@ -785,7 +785,7 @@ export const scaledLesson: LessonContent = {
 
 // Keep your existing imports at the top of this file:
 //   import { type LessonContent } from "@/lessons/types";
-//   import funcVsNonFuncImg from "@/images/system-design/Foundations/functional-vs-non-functional.png";
+//   import funcVsNonFuncImg from "@/images/system-design/Foundations/functional-vs-non-functional.jpg";
 export const functionalVsNonFunctional: LessonContent = {
   slug: "functional-vs-non-functional-requirements",
   title: "Functional vs Non-Functional Requirements",
