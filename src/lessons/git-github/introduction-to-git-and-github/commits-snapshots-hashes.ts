@@ -109,7 +109,13 @@ git rev-parse HEAD`,
     {
       kind: "prose",
       heading: "6. PRACTICE: Inspect a real commit and find its ID",
+      body: ["Solve two short missions. Use the history to find a commit by its ID."],
+    },
+    { kind: "git-lab", missions: ["full-id", "find-change"] },
+    {
+      kind: "prose",
       body: [
+        "### Now on your computer",
         "Use the practice repository with at least one committed file. Your IDs will be different from the ones here, because your name, email and time are part of each commit.",
         "If a long result opens in a pager, press `q` to close it.",
         "**1.** Run `git log --oneline` to see abbreviated IDs and messages.",

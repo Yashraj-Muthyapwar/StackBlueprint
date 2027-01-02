@@ -106,7 +106,13 @@ git status`,
     {
       kind: "prose",
       heading: "6. PRACTICE: Inspect the structure of a local repository",
+      body: ["Create a repository in the lab first. Watch what changes, and what does not."],
+    },
+    { kind: "git-lab", missions: ["create-repository"] },
+    {
+      kind: "prose",
       body: [
+        "### Now on your computer",
         "**1.** In a new empty folder, run the example commands. If the folder exists, choose a different unused name.",
       ],
     },

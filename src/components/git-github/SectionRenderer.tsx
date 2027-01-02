@@ -8,6 +8,7 @@ import type { GitSection } from "@/lessons/git-github/types";
 import { References } from "./References";
 import { ANALOGIES } from "./introduction-to-git-and-github/analogies";
 import { COMMAND_FLOWS } from "./introduction-to-git-and-github/command-flows";
+import { GitLab } from "./lab/GitLab";
 import { PairFlow } from "./introduction-to-git-and-github/PairFlow";
 import { PipelineRecoveryFlow } from "./introduction-to-git-and-github/PipelineRecoveryFlow";
 import { TimeMachineFlow } from "./introduction-to-git-and-github/TimeMachineFlow";
@@ -38,6 +39,8 @@ export function SectionRenderer({
       return <PairFlow pair={ANALOGIES[section.id]} caption={section.caption} />;
     case "git-commands":
       return <FlowPlayer scene={COMMAND_FLOWS[section.id]} caption={section.caption} />;
+    case "git-lab":
+      return <GitLab missions={section.missions} />;
     case "cheatsheet": {
       const loading = <div className="h-96 animate-pulse rounded-2xl bg-surface-2/40" />;
       return (
