@@ -7,6 +7,7 @@ import { repositoriesAndDotGit } from "./introduction-to-git-and-github/reposito
 import { gitArchitecture } from "./introduction-to-git-and-github/git-architecture";
 import { fileLifecycle } from "./introduction-to-git-and-github/file-lifecycle";
 import { commitsSnapshotsHashes } from "./introduction-to-git-and-github/commits-snapshots-hashes";
+import { introductionFinalQuiz } from "./introduction-to-git-and-github/final-quiz";
 
 export const introduction: GitModule = {
   slug: "introduction-to-git-and-github",
@@ -21,17 +22,12 @@ export const introduction: GitModule = {
     gitArchitecture,
     fileLifecycle,
     commitsSnapshotsHashes,
-    {
-      slug: "git-introduction-to-git-and-github-final-quiz",
-      title: "Introduction to Git and GitHub: Final Quiz",
-      subtitle: "",
-      sections: [],
-    },
+    introductionFinalQuiz,
     {
       slug: "git-introduction-to-git-and-github-cheatsheet",
       title: "Introduction to Git and GitHub: Cheatsheet",
-      subtitle: "",
-      sections: [],
+      subtitle: "The eight lessons of this module on one page.",
+      sections: [{ kind: "cheatsheet", cheatsheetId: "introduction" }],
     },
   ],
 };

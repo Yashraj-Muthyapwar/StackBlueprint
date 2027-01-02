@@ -1,3 +1,6 @@
+import { Suspense, lazy } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+
 import { SectionRenderer as DataSectionRenderer } from "@/components/data-engineering/SectionRenderer";
 import { FlowPlayer } from "@/components/databricks/fundamentals/FlowPlayer";
 import type { GitSection } from "@/lessons/git-github/types";
@@ -8,6 +11,10 @@ import { COMMAND_FLOWS } from "./introduction-to-git-and-github/command-flows";
 import { PairFlow } from "./introduction-to-git-and-github/PairFlow";
 import { PipelineRecoveryFlow } from "./introduction-to-git-and-github/PipelineRecoveryFlow";
 import { TimeMachineFlow } from "./introduction-to-git-and-github/TimeMachineFlow";
+
+const IntroductionCheatsheet = lazy(
+  () => import("./introduction-to-git-and-github/IntroductionCheatsheet"),
+);
 
 const VISUALS = {
   "time-machine": TimeMachineFlow,
@@ -31,6 +38,16 @@ export function SectionRenderer({
       return <PairFlow pair={ANALOGIES[section.id]} caption={section.caption} />;
     case "git-commands":
       return <FlowPlayer scene={COMMAND_FLOWS[section.id]} caption={section.caption} />;
+    case "cheatsheet": {
+      const loading = <div className="h-96 animate-pulse rounded-2xl bg-surface-2/40" />;
+      return (
+        <ClientOnly fallback={loading}>
+          <Suspense fallback={loading}>
+            <IntroductionCheatsheet />
+          </Suspense>
+        </ClientOnly>
+      );
+    }
     case "references":
       return <References items={section.items} />;
     default:

@@ -79,6 +79,8 @@ export const AVAILABLE_LESSONS: readonly string[] = [
   "git-github/git-commits-snapshots-and-commit-hashes",
   "git-github/git-file-lifecycle-untracked-modified-staged-committed",
   "git-github/git-installation-and-configuration",
+  "git-github/git-introduction-to-git-and-github-cheatsheet",
+  "git-github/git-introduction-to-git-and-github-final-quiz",
   "git-github/git-repositories-and-the-dot-git-directory",
   "git-github/git-version-control-systems-vcs",
   "git-github/git-vs-github",

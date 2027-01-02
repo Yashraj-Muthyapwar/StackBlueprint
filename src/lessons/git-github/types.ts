@@ -22,6 +22,7 @@ export type GitSection =
         | "commit-object";
       caption: string;
     }
+  | { kind: "cheatsheet"; cheatsheetId: "introduction" }
   | { kind: "references"; items: { title: string; href: string }[] };
 
 export type GitModule = {
