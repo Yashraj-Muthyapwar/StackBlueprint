@@ -1,64 +1,33 @@
 import type { GitModule } from "./types";
+import { versionControlSystems } from "./introduction-to-git-and-github/version-control-systems";
+import { centralizedVsDistributed } from "./introduction-to-git-and-github/centralized-vs-distributed";
+import { gitVsGithub } from "./introduction-to-git-and-github/git-vs-github";
+import { installationAndConfiguration } from "./introduction-to-git-and-github/installation-and-configuration";
+import { repositoriesAndDotGit } from "./introduction-to-git-and-github/repositories-and-dot-git";
+import { gitArchitecture } from "./introduction-to-git-and-github/git-architecture";
+import { fileLifecycle } from "./introduction-to-git-and-github/file-lifecycle";
+import { commitsSnapshotsHashes } from "./introduction-to-git-and-github/commits-snapshots-hashes";
+import { introductionFinalQuiz } from "./introduction-to-git-and-github/final-quiz";
 
 export const introduction: GitModule = {
   slug: "introduction-to-git-and-github",
   title: "Introduction to Git and GitHub",
   blurb: "Understand the fundamental concepts of version control.",
   lessons: [
-    {
-      slug: "git-version-control-systems-vcs",
-      title: "Version Control Systems (VCS)",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-centralized-vs-distributed-version-control",
-      title: "Centralized vs. Distributed Version Control",
-      subtitle: "",
-      sections: [],
-    },
-    { slug: "git-vs-github", title: "Git vs. GitHub", subtitle: "", sections: [] },
-    {
-      slug: "git-installation-and-configuration",
-      title: "Git Installation and Configuration",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-repositories-and-the-dot-git-directory",
-      title: "Repositories and the .git Directory",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-architecture-working-tree-staging-area-repository",
-      title: "Git Architecture: Working Tree, Staging Area, Repository",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-file-lifecycle-untracked-modified-staged-committed",
-      title: "File Lifecycle: Untracked, Modified, Staged, Committed",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-commits-snapshots-and-commit-hashes",
-      title: "Commits, Snapshots, and Commit Hashes",
-      subtitle: "",
-      sections: [],
-    },
-    {
-      slug: "git-introduction-to-git-and-github-final-quiz",
-      title: "Introduction to Git and GitHub: Final Quiz",
-      subtitle: "",
-      sections: [],
-    },
+    versionControlSystems,
+    centralizedVsDistributed,
+    gitVsGithub,
+    installationAndConfiguration,
+    repositoriesAndDotGit,
+    gitArchitecture,
+    fileLifecycle,
+    commitsSnapshotsHashes,
+    introductionFinalQuiz,
     {
       slug: "git-introduction-to-git-and-github-cheatsheet",
       title: "Introduction to Git and GitHub: Cheatsheet",
-      subtitle: "",
-      sections: [],
+      subtitle: "The eight lessons of this module on one page.",
+      sections: [{ kind: "cheatsheet", cheatsheetId: "introduction" }],
     },
   ],
 };
