@@ -22,6 +22,21 @@ export type GitSection =
         | "commit-object";
       caption: string;
     }
+  /** Missions in the browser, with a simulated terminal. See `components/git-github/lab`. */
+  | {
+      kind: "git-lab";
+      missions: readonly (
+        | "create-repository"
+        | "one-file"
+        | "stage-again"
+        | "two-commits"
+        | "new-file"
+        | "two-letters"
+        | "all-clean"
+        | "full-id"
+        | "find-change"
+      )[];
+    }
   | { kind: "cheatsheet"; cheatsheetId: "introduction" }
   | { kind: "references"; items: { title: string; href: string }[] };
 

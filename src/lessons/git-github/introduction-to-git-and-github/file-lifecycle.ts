@@ -110,6 +110,14 @@ git status --short`,
       kind: "prose",
       heading: "6. PRACTICE: Observe each file state",
       body: [
+        "Solve three short missions. Compare each status code with the three copies of the file.",
+      ],
+    },
+    { kind: "git-lab", missions: ["new-file", "two-letters", "all-clean"] },
+    {
+      kind: "prose",
+      body: [
+        "### Now on your computer",
         "Use the practice repository from Lessons 1.5 and 1.6. Confirm that `lifecycle.py` does not already exist.",
         "Run the commands one at a time. After each status command, identify the state of `lifecycle.py`. If `pipeline.py` is still untracked from Lesson 1.6, you also see `?? pipeline.py` each time.",
         "**1.** Create the file, then stage it.",

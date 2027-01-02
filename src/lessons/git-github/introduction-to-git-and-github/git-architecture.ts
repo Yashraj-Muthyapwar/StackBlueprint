@@ -98,6 +98,14 @@ git status`,
       kind: "prose",
       heading: "6. PRACTICE: Separate edits, staged content and committed history",
       body: [
+        "Solve three short missions. Type the commands, and watch which copy of each file changes.",
+      ],
+    },
+    { kind: "git-lab", missions: ["one-file", "stage-again", "two-commits"] },
+    {
+      kind: "prose",
+      body: [
+        "### Now on your computer",
         "Use the new practice repository from Lesson 1.5. Verify your author identity first.",
         "Run the example only in the disposable training folder. Both files must be new, because the commands replace files with the same names.",
         "**1.** Create the two files and stage `README.md`. Leave `pipeline.py` unstaged.",

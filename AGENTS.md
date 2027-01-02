@@ -126,6 +126,11 @@ Follow `.agents/skills/git-github-lesson-structure/SKILL.md` for the full rules.
 
 **Order:** the same sections as Databricks and MongoDB: opening definition, `1. WHY`, `2. INTUITION`, `3. HOW`, `4. EXAMPLE`, `5. TRADE-OFFS`, `6. PRACTICE` when it fits, `takeaways`, then `quiz` last.
 
-**Files:** content in `src/lessons/git-github/<module>-content.ts`, components in `src/components/git-github/<module>/`, images in `src/images/git-github/<module>/`. Every slug starts with `git-`.
+**Files:** content in `src/lessons/git-github/<module>-content.ts`, components in `src/components/git-github/<module>/`, images in `src/images/git/<module>/` (module 1 uses `foundations`). Every slug starts with `git-`.
 
-**Practice:** terminal tasks in a new throwaway repository, each with an expected result. Never include a real token, key or email address, and warn before any command that can lose work.
+**Practice:** choose by lesson and tell the user which.
+- **Git lab** (`git-lab`) for commands that change or inspect files, commits, branches or history: one to three missions, then "Now on your computer" with the same skills in real Git. References: lessons 1.5 to 1.8.
+- **Computer steps only** for installation, identity, SSH and sign-in. **A real GitHub repository** for GitHub features. **Quiz only** for ideas and comparisons.
+- There is one lab, in `src/components/git-github/lab/`, with one fixed size. Add missions to it, and do not build another. Run `npm run test:git-lab`: it checks the size limits, the security cases and every command against real Git.
+
+Computer tasks use a new throwaway repository, each with an expected result. Never include a real token, key or email address, and warn before any command that can lose work.
